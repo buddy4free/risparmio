@@ -2086,11 +2086,13 @@ const APP_PLAY = '2.3.4', APP_PLAY_URL = 'https://play.google.com/store/apps/det
 const appVer = () => { try { return window.B4FNative && window.B4FNative.version ? String(window.B4FNative.version() || '') : ''; } catch(e) { return ''; } };
 const verLess = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0; } return false; };
 const appOld = () => { const v = appVer(); return !!v && /^\d+(\.\d+)*$/.test(v) && verLess(v, APP_PLAY); };
-function appUpdNotice(){
-  if (S.demo || !appOld() || S.updX === APP_PLAY) return '';
-  return '<div class="card" id="updnote" style="border-color:var(--yellow)"><b>' + ic('sparkle') + ' È disponibile l\'app ' + APP_PLAY + '</b><p class="small muted">Sul telefono hai la ' + esc(appVer()) + '. Le schermate sono già aggiornate; l\'aggiornamento del Play Store porta le correzioni della parte del telefono (impronta, icona, notifiche).</p><div class="row"><a class="btn sm" id="upd-go" href="' + APP_PLAY_URL + '" target="_blank" rel="noopener">Aggiorna dal Play Store</a><button class="textlink" id="upd-later">Più tardi</button></div></div>';
-}
-function bindUpdNotice(){ const l = document.getElementById('upd-later'); if (l) l.onclick = () => { S.updX = APP_PLAY; save(); renderHome(); }; }
+/* finestra all'apertura in Home, al massimo una volta al giorno finché non si aggiorna */
+function appUpdAsk(){
+  if (S.demo || !S.setup || !appOld() || S.updSnooze === today() || R.screen !== 'home' || document.querySelector('.psheet') || document.getElementById('lock')) return false;
+  catPop('<b style="font-size:1.15rem">' + ic('sparkle') + ' È disponibile l\'app ' + APP_PLAY + '</b><p class="small" style="margin:0">Sul telefono hai la <b>' + esc(appVer()) + '</b>. Le schermate sono già aggiornate; dal Play Store arrivano le correzioni della parte del telefono (impronta, icona, notifiche).</p><p class="small muted" style="margin:0">L\'app in prova non si trova cercandola nel Play Store: il tasto qui sotto apre direttamente la sua pagina.</p><a class="btn wide" id="upd-go" href="' + APP_PLAY_URL + '" target="_blank" rel="noopener">Aggiorna dal Play Store</a><button class="textlink" id="upd-later" style="align-self:center">Più tardi</button>', (o, close) => {
+    o.querySelector('#upd-go').addEventListener('click', () => { S.updSnooze = today(); save(); setTimeout(close, 300); });
+    o.querySelector('#upd-later').onclick = () => { S.updSnooze = today(); save(); close(); }; });
+  return true; }
 function backupNotice(){
   if (S.demo || !S.setup || S.tx.length < 10) return '';
   const last = S.lastBackup, days = last ? daysBetween(last, today()) : 999;
@@ -2163,7 +2165,7 @@ function renderHome(){
   const s = viewYM > curYM() ? fcStats(viewYM) : stats(viewYM), mv = nextMove(), ins = insights(viewYM);
   const sp = viewYM === curYM() ? splitPlan() : [];
   const nCat = Object.keys(s.byCat).length;
-  view.innerHTML = '<div class="sec" style="gap:24px">' + demoBar() + monthNav() + reviewTop() + rateHero(s) + appUpdNotice() + discHTML() + oldRecNotice() + backupNotice() +
+  view.innerHTML = '<div class="sec" style="gap:24px">' + demoBar() + monthNav() + reviewTop() + rateHero(s) + discHTML() + oldRecNotice() + backupNotice() +
     '<div class="card"><div class="spread"><span class="label">Dove vanno i tuoi soldi</span>' + (nCat > 4 ? '<span class="small muted">scorri ↓</span>' : '') + '</div><div class="catscroll">' + catBars(s, 99) + '</div><button class="textlink small" data-allout style="align-self:flex-start">Vedi tutte le uscite del mese</button></div>' +
     goalsCarousel() + wbCard() + coachHTML() +
     '<div class="card"><span class="label">La tua prossima mossa</span><h3>' + mv.t + '</h3><p class="muted">' + mv.d + '</p>' +
@@ -2171,8 +2173,8 @@ function renderHome(){
       '<button class="btn sm" style="align-self:flex-start" ' + nav$(mv.go) + '>Apri</button></div>' +
     '<div class="sec"><span class="label">Oggi</span>' + todayList() + '</div>' +
   '</div>';
-  bindMonth(); bindDemo(); bindOldRec(); bindBackupNotice(); bindUpdNotice(); bindDisc();
-  if (viewYM === curYM()) setTimeout(() => { if (R.screen === 'home' && !payAsk()) payOffer(); }, 900);
+  bindMonth(); bindDemo(); bindOldRec(); bindBackupNotice(); bindDisc();
+  if (viewYM === curYM()) setTimeout(() => { if (R.screen === 'home' && !appUpdAsk() && !payAsk()) payOffer(); }, 900);
   const rl = document.getElementById('rv-later'); if (rl) rl.onclick = () => { S.reviewLater = addMonths(curYM(), -1); save(); renderHome(); };
   view.querySelectorAll('.catscroll .hbar:not([data-dnp]), [data-allout]').forEach(b => { b.removeAttribute('data-nav'); b.onclick = () => { txFilter = 'out'; nav({screen:'tx'}); }; });
   guidePopup(); supportPopup();

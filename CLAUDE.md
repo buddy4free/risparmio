@@ -78,6 +78,9 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - App Android 2.3 (v14, preparata il 22/11/2026, da compilare con "compila"): impronta chiesta subito dalla parte nativa all'apertura (`bioSubito`, `bioPre`, `lockState` con tempo "dopo"; la pagina la consuma in `showLock`), schermata con l'icona tenuta finché la pagina è pronta (Android 12+, max 3 s). In "Segnala un problema" il tempo di avvio della pagina.
 - In Home per tutti: schede "Scopri l'app" (`DISC`) per le funzioni non ancora usate; si tolgono con la X (`S.discX`). Escluse dallo scorrimento tra schermate.
 
+## Termini e Informativa (regola di Lorenzo del 29/11/2026)
+- A ogni modifica che cambia ciò che Termini (`TERMS`, `TERMS_V`, `TERMS_DATE`) o Informativa (`PRIVACY`, `PRIVACY_V`) descrivono, aggiornarli SENZA chiedere a Lorenzo e metterli in coda alla pubblicazione insieme alla modifica: nuova versione e data, testo, riepilogo del popup di nuova accettazione (alzare `TERMS_V` lo chiede a tutti), fumetto NEWS e riga NOVITA. Poi rigenerare `terms.html` e `privacy.html` con `node sorgente/gen_legal.js` (pagina servita su localhost:8765). Termini 1.2 del 29/11/2026: backup automatico cifrato e Drive, tassi BCE, Connessione Salute, aggiornamenti firmati, notifiche native.
+
 ## Aggiornamento dell'app Android (29/11/2026)
 - `APP_PLAY` in `sorgente/fin-app.html` = ultima versione pubblicata sul test chiuso (oggi 2.3.4). Se l'app installata è più vecchia (`B4FNative.version()`), in Home compare "È disponibile l'app X" con il link alla pagina del Play Store (in test chiuso l'app non si trova cercandola); in Impostazioni → Informazioni la versione installata. Alzare `APP_PLAY` ogni volta che Lorenzo promuove una versione nuova al test chiuso.
 

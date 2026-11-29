@@ -77,6 +77,13 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => nav({screen:'tags', cmp:'Viaggio Grecia|Viaggio Spagna'})); await p.waitForTimeout(400);
   ok('etichette: il confronto mostra totali e differenza', await p.evaluate(() => document.querySelectorAll('#view .tgb').length >= 4 && /\+100/.test(document.getElementById('view').innerText)));
 
+  // 3f. app Android vecchia: avviso con il link al Play Store; nessun avviso fuori dall'app
+  await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); delete S.updX; nav({screen:'home'}); }); await p.waitForTimeout(300);
+  ok('aggiornamento: nessun avviso nel browser', await p.evaluate(() => !document.getElementById('updnote')));
+  await p.evaluate(() => { window.B4FNative = {version:() => '2.0.0'}; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(400);
+  ok('aggiornamento: avviso con link al Play Store se l\'app è vecchia', await p.evaluate(() => { const n = document.getElementById('updnote'); return !!n && n.querySelector('a').href.startsWith('https://play.google.com/store/apps/details?id=com.buddy4free.risparmio'); }));
+  await p.evaluate(() => { delete window.B4FNative; });
+
   // 4. tutte le schermate si aprono senza errori
   const scr = ['home', 'tx', 'charts', 'stats', 'an', 'review', 'pillars', 'goals', 'sim', 'debts', 'gym', 'missions', 'learn', 'well', 'rec', 'dues', 'tags', 'cats', 'pay', 'notif', 'legend', 'howto', 'support', 'privacy', 'terms'];
   const vuote = [];

@@ -83,6 +83,9 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => { window.__yt = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, ...r) { window.__yt.push(String(s)); return f.call(this, s, ...r); }; window.__ys = null; downloads.save = async o => { window.__ys = o.filename; }; });
   await p.click('#yr-share'); await p.waitForTimeout(1500);
   ok('il tuo anno: immagine salvata, senza importi', await p.evaluate(() => !!window.__ys && window.__yt.length > 4 && !window.__yt.some(s => s.includes('€'))), await p.evaluate(() => JSON.stringify(window.__yt)));
+  await p.evaluate(() => { const y = curYM().slice(0, 4), py = String(+y - 1), ms = Array.from({length:12}, (_, i) => y + '-' + String(i + 1).padStart(2, '0')).filter(m => m <= curYM());
+    S.tx.push(...[].concat(...ms.map(m => monthTx(m))).filter(x => !x.plan && x.d <= today()).map((x, i) => Object.assign({}, x, {id:'pz' + i, d:py + x.d.slice(4), rec:undefined}))); save(); nav({screen:'stats'}); nav({screen:'year', y}); }); await p.waitForTimeout(500);
+  ok('il tuo anno: confronto con lo stesso periodo dell\'anno prima', await p.evaluate(() => [...document.querySelectorAll('.yslide .label')].some(l => /^Rispetto al /i.test(l.textContent)) && document.querySelectorAll('.yvs').length >= 2));
   // 3f. app Android vecchia: finestra con il link al Play Store all'apertura; niente nel browser
   await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); delete S.updSnooze; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
   ok('aggiornamento: nessuna finestra nel browser', await p.evaluate(() => !document.getElementById('upd-go')));

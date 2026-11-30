@@ -83,6 +83,15 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => { window.__yt = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, ...r) { window.__yt.push(String(s)); return f.call(this, s, ...r); }; window.__ys = null; downloads.save = async o => { window.__ys = o.filename; }; });
   await p.click('#yr-share'); await p.waitForTimeout(1500);
   ok('il tuo anno: immagine salvata, senza importi', await p.evaluate(() => !!window.__ys && window.__yt.length > 4 && !window.__yt.some(s => s.includes('€'))), await p.evaluate(() => JSON.stringify(window.__yt)));
+  // 3f. app Android vecchia: finestra con il link al Play Store all'apertura; niente nel browser
+  await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); delete S.updSnooze; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
+  ok('aggiornamento: nessuna finestra nel browser', await p.evaluate(() => !document.getElementById('upd-go')));
+  await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); window.B4FNative = {version:() => '2.0.0'}; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
+  ok('aggiornamento: finestra con link al Play Store se l\'app è vecchia', await p.evaluate(() => { const a = document.getElementById('upd-go'); return !!a && !!a.closest('.psheet') && a.href.startsWith('https://play.google.com/store/apps/details?id=com.buddy4free.risparmio'); }));
+  await p.click('#upd-later'); await p.waitForTimeout(300);
+  await p.evaluate(() => { nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
+  ok('aggiornamento: «Più tardi» non la ripropone lo stesso giorno', await p.evaluate(() => !document.getElementById('upd-go')));
+  await p.evaluate(() => { delete window.B4FNative; });
 
   // 4. tutte le schermate si aprono senza errori
   const scr = ['home', 'tx', 'charts', 'stats', 'an', 'review', 'pillars', 'goals', 'sim', 'debts', 'gym', 'missions', 'learn', 'well', 'rec', 'dues', 'tags', 'cats', 'pay', 'notif', 'legend', 'howto', 'support', 'privacy', 'terms'];

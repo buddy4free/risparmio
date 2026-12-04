@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202611301945">
+<meta name="b4f-build" content="202612041943">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EqMJAntZ/YMjLxNlq2EBgG4qduRpW/R7+xDw4UQVbKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y0WexxLl1NgWjTytEy9oM+TbOAFoYfub3GXZQ0W549w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -1769,8 +1769,10 @@ function renderSupport(){
   view.innerHTML = '<div class="sec" style="gap:18px">' + backBtn('Home', {screen:'home'}) + '<div class="intro"><span class="marker y" style="font-size:1.1rem">Tutto gratis</span><h2>Sostieni Buddy4Free</h2></div><div class="card supcard">' + supportHTML() + '</div></div>';
   bindShare(view);
 }
-/* una volta al mese, mai nei primi 3 giorni */
+/* una volta al mese, mai nei primi 3 giorni. SPENTO finché l'app non è pubblica (Lorenzo, 2/12/2026): rimettere true all'uscita pubblica */
+const SUPPORT_POP = false;
 function supportPopup(){
+  if (!SUPPORT_POP) return;
   const now = today(); S.since = S.since || now;
   if (S.demo || document.getElementById('suppop') || document.getElementById('guidepop') || daysBetween(S.since, now) < 3 || (S.supportSeen && daysBetween(S.supportSeen, now) < 30)) return;
   S.supportSeen = now; save();
@@ -1784,8 +1786,8 @@ function freePopup(go){
   const o = document.createElement('div'); o.className = 'psheet pcenter'; o.id = 'freepop';
   o.innerHTML = '<div class="pin" style="text-align:center;align-items:center"><span class="marker y" style="font-size:1.6rem">Tutto gratis</span>' +
     '<p style="margin:0;font-size:1.05rem">Buddy4Free Risparmio è <b class="y">gratuita</b>: niente pubblicità, niente abbonamenti, niente funzioni a pagamento. Come tutto quello che nasce da Buddy4Free.</p>' +
-    '<p class="muted" style="margin:0">Usala, e falla girare a chi pensi ne abbia bisogno. Se vuoi sostenere il progetto, iscriviti al canale YouTube.</p>' +
-    '<button class="btn wide" data-go>Iniziamo</button><a class="btn ghost wide" href="' + YT_URL + '" target="_blank" rel="noopener">' + ic('play') + 'Il canale Buddy4Free</a></div>';
+    '<p class="muted" style="margin:0">Usala, e falla girare a chi pensi ne abbia bisogno.' + (SUPPORT_POP ? ' Se vuoi sostenere il progetto, iscriviti al canale YouTube.' : '') + '</p>' +
+    '<button class="btn wide" data-go>Iniziamo</button>' + (SUPPORT_POP ? '<a class="btn ghost wide" href="' + YT_URL + '" target="_blank" rel="noopener">' + ic('play') + 'Il canale Buddy4Free</a>' : '') + '</div>';
   document.body.appendChild(o);
   o.querySelector('[data-go]').onclick = () => { o.remove(); go(); };
   o.onclick = e => { if (e.target === o) o.remove(); };

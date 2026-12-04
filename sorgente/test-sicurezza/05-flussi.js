@@ -80,6 +80,7 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   // 3e. «Il tuo anno»: schede e immagine da condividere senza importi
   await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); nav({screen:'year'}); }); await p.waitForTimeout(500);
   ok('il tuo anno: almeno 3 schede', await p.evaluate(() => document.querySelectorAll('.ycard .slide').length >= 3));
+  ok('il tuo anno: «Da dove sei partito» con le barre prima/ora', await p.evaluate(() => { const s = document.querySelector('.yk8'); return !!s && s.querySelectorAll('.prb').length >= 6; }));
   await p.evaluate(() => { window.__yt = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, ...r) { window.__yt.push(String(s)); return f.call(this, s, ...r); }; window.__ys = null; downloads.save = async o => { window.__ys = o.filename; }; });
   await p.click('#yr-share'); await p.waitForTimeout(1500);
   ok('il tuo anno: immagine salvata, senza importi', await p.evaluate(() => !!window.__ys && window.__yt.length > 4 && !window.__yt.some(s => s.includes('€'))), await p.evaluate(() => JSON.stringify(window.__yt)));

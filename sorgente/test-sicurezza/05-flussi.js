@@ -86,6 +86,10 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => { nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
   ok('aggiornamento: «Più tardi» non la ripropone lo stesso giorno', await p.evaluate(() => !document.getElementById('upd-go')));
   await p.evaluate(() => { delete window.B4FNative; });
+  // 3g. tasso a gradini: nomi positivi, rosso solo sotto zero, prossimo gradino in Home
+  ok('tasso: gradini «Si parte / In cammino / Solido / Libero», rosso solo se negativo', await p.evaluate(() => [-5, 5, 18, 30, 45].map(r => band(r).l).join('|') === 'Spendi più di quanto entra|Si parte|In cammino|Solido|Libero' && band(-1).c === 'var(--critical)' && [0, 5, 18, 30, 45].every(r => band(r).c !== 'var(--critical)')), await p.evaluate(() => [-5, 5, 18, 30, 45].map(r => band(r).l).join('|')));
+  await p.evaluate(() => nav({screen:'home'})); await p.waitForTimeout(400);
+  ok('tasso: in Home la scala dei gradini e il prossimo gradino', await p.evaluate(() => !!document.querySelector('.hero .steps') && (!prevMonthsWithData(1).length || !!document.getElementById('stepn'))), await p.evaluate(() => (document.querySelector('.hero') || {}).innerText));
 
   // 4. tutte le schermate si aprono senza errori
   const scr = ['home', 'tx', 'charts', 'stats', 'an', 'review', 'pillars', 'goals', 'sim', 'debts', 'gym', 'missions', 'learn', 'well', 'rec', 'dues', 'tags', 'cats', 'pay', 'notif', 'legend', 'howto', 'support', 'privacy', 'terms'];

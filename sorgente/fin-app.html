@@ -97,8 +97,9 @@ i.lg{display:inline-block;width:12px;height:10px;border-radius:3px;background:va
 .payrow{display:grid;grid-template-columns:34px 1fr 76px;gap:8px;align-items:center}.paytrack{position:relative;height:14px;background:var(--soft2);border-radius:7px}
 .paytrack i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}.paytrack b{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--fg);border-radius:2px}
 .steps{display:flex;justify-content:space-between;gap:4px;font-size:.72rem;color:var(--muted)}.steps .on{color:var(--fg);font-weight:800}
+.scale .sgrad{grid-column:1/-1;border-radius:99px!important;background:linear-gradient(90deg,var(--serious) 0%,var(--warn) 17%,var(--good) 33%,var(--good) 100%)}
+.stepmid{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
 .stepn{font-size:.88rem;background:var(--soft2);border-radius:12px;padding:10px 12px;margin:0}
-.lev{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;text-align:center;font-size:.76rem;margin-top:8px;color:var(--muted)}.lev div{background:var(--bg);border-radius:10px;padding:7px 3px}.lev b{display:block;font-size:.92rem;color:var(--fg)}
 .scale-lbl{position:relative;height:1.1em;font-size:.7rem;color:var(--muted)}
 .scale-lbl span{position:absolute;transform:translateX(-50%)}
 .scale-lbl span:first-child{transform:none}
@@ -1357,25 +1358,33 @@ function band(rate){
   if (rate === null) return {k:'none', c:'var(--soft2)', l:'Nessuna entrata'};
   /* gradini con nomi positivi (deciso con Lorenzo il 4/12/2026): il rosso solo quando si spende più di quanto entra */
   if (rate < 0) return {k:'critical', c:'var(--critical)', l:'Spendi più di quanto entra', s:-1};
+  rate = Math.round(rate); /* come la percentuale scritta: il 10,4% resta «Si parte» */
   if (rate >= 40) return {k:'good', c:'var(--good)', l:'Libero', s:3};
   if (rate >= 26) return {k:'good', c:'var(--good)', l:'Solido', s:2};
   if (rate > 10) return {k:'warn', c:'var(--warn)', l:'In cammino', s:1};
   return {k:'serious', c:'var(--serious)', l:'Si parte', s:0};
 }
 const STEPS = [['Si parte', 0], ['In cammino', 11], ['Solido', 26], ['Libero', 40]];
-/* prossimo gradino e traguardo: sulla media degli ultimi 3 mesi con dati (il mese in corso è a metà), solo descrizione */
-function stepBox(){
-  const M = prevMonthsWithData(3).map(ym => stats(ym)).filter(x => x.inc > 0); if (!M.length) return '';
-  const inc = M.reduce((t, x) => t + x.inc, 0) / M.length, out = M.reduce((t, x) => t + x.out, 0) / M.length, sv = inc - out, r = sv / inc * 100, b = band(r);
-  const up = v => Math.max(5, Math.ceil(v / 5) * 5), per = M.length === 1 ? 'Il mese scorso' : 'Media degli ultimi ' + M.length + ' mesi', lev = (a, h, c) => '<div class="lev"><div>Entrate<b class="num">+' + eur(up(a)) + '</b></div><div>Metà e metà<b class="num">+' + eur(up(h)) + ' / −' + eur(up(h)) + '</b></div><div>Spese<b class="num">−' + eur(up(c)) + '</b></div></div>';
+/* prossimo gradino (rivisto con Lorenzo l'8/12/2026): la fotografia è del mese che si guarda. Nel mese in corso conta come
+   chiuderebbe il mese con i movimenti programmati (stipendio compreso), dichiarato come previsione. Nell'immediato la leva
+   sono le spese; le entrate sono la leva di medio periodo, scritta a parte. Solo descrizione, nessun consiglio. */
+function stepBox(s0){
+  if (viewYM > curYM()) return '';
+  const cur = viewYM === curYM(), f = cur ? fcStats(curYM()) : s0, fcst = cur && f.n > s0.n, s = fcst ? f : s0;
+  if (!(s.inc > 0)) return '';
+  const inc = s.inc, sv = inc - s.out, r = sv / inc * 100, b = band(r), up = v => Math.max(5, Math.ceil(v / 5) * 5);
+  /* la percentuale prevista è già scritta sotto (planLine): qui solo il gradino e la distanza */
+  const head = fcst ? 'Previsione di fine mese, con i movimenti programmati: «' + esc(b.l) + '».' : '';
+  const when = cur ? 'da qui a fine mese' : 'in quel mese';
   let h = '';
-  if (r < 0) h = '<div class="note stepn" id="stepn">' + per + ': <b>uscite oltre le entrate di circa ' + eur(-sv) + ' al mese</b>. Per tornare in pari servirebbero, da una leva o da tutte e due:' + lev(-sv, -sv / 2, -sv) + '</div>';
+  if (r < 0) h = (head ? head + ' ' : '') + '<b>Per ' + (cur ? 'chiudere' : 'chiudere quel mese') + ' in pari servirebbero circa ' + eur(up(-sv)) + ' di spese in meno</b> ' + when + '.<span class="stepmid">Nel medio periodo, con le entrate: +' + eur(up(-sv)) + ' al mese.</span>';
   else if (b.s < 3) { const [n, t] = STEPS[b.s + 1], T = t / 100;
-    h = '<div class="note stepn" id="stepn">' + per + ': <b>' + Math.round(r) + '%</b> · ' + esc(b.l) + '. <b>Prossimo gradino «' + n + '» (' + t + '%)</b>: servirebbero circa, al mese,' + lev(out / (1 - T) - inc, (T * inc - sv) / (2 - T), T * inc - sv) + '</div>'; }
-  else h = '<div class="note stepn" id="stepn">' + per + ': <b>' + Math.round(r) + '%</b>, il gradino più alto, «Libero».</div>';
+    h = (head ? head + ' ' : '') + '<b>Per ' + (cur ? 'chiudere il mese' : 'chiudere quel mese') + ' su «' + n + '» (' + t + '%) servirebbero circa ' + eur(up(T * inc - sv)) + ' di spese in meno</b> ' + when + '.<span class="stepmid">Nel medio periodo, con le entrate: circa +' + eur(up(s.out / (1 - T) - inc)) + ' al mese per lo stesso gradino.</span>'; }
+  else h = fcst ? 'Previsione di fine mese, con i movimenti programmati: il gradino più alto, «Libero».' : (cur ? 'Il mese è' : 'Quel mese era') + ' sul gradino più alto, «Libero».';
+  h = '<div class="note stepn" id="stepn">' + h + '</div>';
   const et = pilTarget('emerg'), eb = Math.max(0, pilBalance('emerg'));
-  if (et > 0 && sv > 0) { const k = Math.ceil((et - eb) / sv);
-    h += '<p class="small muted" id="stepgoal" style="margin:0">🎯 ' + (eb >= et ? 'Il <b style="color:var(--fg)">fondo di emergenza</b> è pieno: al ritmo attuale restano circa <b>' + eur(sv) + ' al mese</b> per obiettivi e investimenti.' : 'Al ritmo attuale (circa ' + eur(sv) + ' al mese) il <b style="color:var(--fg)">fondo di emergenza</b> sarebbe pieno ' + (k <= 1 ? '<b>entro un mese</b>' : 'tra <b>' + (k > 120 ? 'più di 10 anni' : k + ' mesi') + '</b>') + '; dopo, il risparmio resterebbe libero per obiettivi e investimenti.') + '</p>'; }
+  if (cur && et > 0 && sv > 0) { const k = Math.ceil((et - eb) / sv);
+    h += '<p class="small muted" id="stepgoal" style="margin:0">🎯 ' + (eb >= et ? 'Il <b style="color:var(--fg)">fondo di emergenza</b> è pieno: un mese come questo lascia circa <b>' + eur(sv) + '</b> per obiettivi e investimenti.' : 'Con mesi come questo (circa ' + eur(sv) + ' messi da parte) il <b style="color:var(--fg)">fondo di emergenza</b> sarebbe pieno ' + (k <= 1 ? '<b>entro un mese</b>' : 'tra <b>' + (k > 120 ? 'più di 10 anni' : k + ' mesi') + '</b>') + '; dopo, il risparmio resterebbe libero per obiettivi e investimenti.') + '</p>'; }
   return h;
 }
 function avgMonths(fn, n){
@@ -1941,7 +1950,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
-  {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quanto servirebbe al mese per il gradino successivo, dalle entrate, dalle spese o da tutte e due, e quando il fondo di emergenza sarebbe pieno al ritmo attuale.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino, con le due leve.'},
+  {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo (contando i movimenti programmati) e quando il fondo di emergenza sarebbe pieno con mesi come questo.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
   {k:'n2611-cerchio', d:'2026-11-23', t:'Grafici a cerchio più chiari', x:'Ogni voce ha il nome accanto con una freccia. Tocca uno spicchio: al centro vedi importo e percentuale, sotto «Movimenti» e «Dettaglio» aprono una finestra solo per quella voce. Si apre anche «Altro».', go:{screen:'stats'}, el:'.donut svg:has(circle[data-dk])', h:'Tocca uno spicchio, poi «Movimenti» o «Dettaglio». Trascinando sull\'anello il cerchio gira.'},
   {k:'n2611-barre', d:'2026-11-23', t:'Categorie a colpo d\'occhio', x:'In Home, in «Dove vanno i tuoi soldi», tocca una categoria: si apre la finestra veloce con l\'andamento del mese, i suoi movimenti e come si divide.', go:{screen:'home'}, el:'.catscroll .hbar[data-dnp]', h:'Tocca una categoria per aprire la finestra veloce.'},
   {k:'n2911-termini', d:'2026-11-29', t:'Termini e condizioni 1.2', x:'Abbiamo aggiornato i Termini per descrivere funzioni già presenti: copia cifrata nel backup Google del telefono, salvataggio su Drive, tassi di cambio, Connessione Salute e aggiornamenti dell\'app Android. I tuoi dati restano tuoi.', go:{screen:'terms'}, el:'#view h2', h:'Qui trovi il testo completo.'},
@@ -2092,8 +2101,8 @@ function rateHero(s){
   return '<div class="hero"><span class="label">' + (viewYM === curYM() ? 'Questo mese risparmi' : viewYM > curYM() ? 'Previsto per ' + ymLabel(viewYM, {month:'long'}) : 'Risparmio di ' + ymLabel(viewYM, {month:'long'})) + '</span>' +
     '<div class="rate"><span class="big num">' + (s.rate === null ? '–' : Math.round(s.rate) + '%') + '</span><span class="status" style="background:' + b.c + '">' + b.l + (fc ? ' oggi' : '') + '</span>' + (fc ? '<span class="status fcst">previsto ' + Math.round(fc.rate) + '%</span>' : '') + '</div>' +
     '<p class="num" style="font-size:1.05rem"><b>' + eur(s.save) + '</b> <span class="muted">' + (s.save >= 0 ? 'rimasti' : 'oltre le entrate') + ' su ' + eur(s.inc) + ' di entrate</span></p>' +
-    '<div class="sec" style="gap:5px"><div class="scale" role="img" aria-label="Gradini: Si parte fino al 10%, In cammino fino al 25%, Solido dal 26%, Libero dal 40%"><span style="background:var(--serious)"></span><span style="background:var(--warn)"></span><span style="background:var(--good);opacity:.75"></span><span style="background:var(--good)"></span>' + (s.rate === null ? '' : '<i style="left:' + pos + '%"></i>') + (fc ? '<i class="fc" style="left:' + fpos + '%;background:' + band(fc.rate).c + '" title="Previsione di fine mese"></i>' : '') + '</div>' +
-    '<div class="steps">' + STEPS.map(([n, t], i) => '<span' + (b.s === i ? ' class="on"' : '') + '>' + n + (t > 11 ? ' ' + t + '%' : '') + '</span>').join('') + '</div></div>' + (viewYM === curYM() ? stepBox() : '') +
+    '<div class="sec" style="gap:5px"><div class="scale" role="img" aria-label="Gradini: Si parte fino al 10%, In cammino fino al 25%, Solido dal 26%, Libero dal 40%"><span class="sgrad"></span>' + (s.rate === null ? '' : '<i style="left:' + pos + '%"></i>') + (fc ? '<i class="fc" style="left:' + fpos + '%;background:' + band(fc.rate).c + '" title="Previsione di fine mese"></i>' : '') + '</div>' +
+    '<div class="steps">' + STEPS.map(([n, t], i) => '<span' + (b.s === i ? ' class="on"' : '') + '>' + n + (t > 11 ? ' ' + t + '%' : '') + '</span>').join('') + '</div></div>' + stepBox(s) +
     '<div class="io"><div><span class="label">Entrate</span><b style="color:' + IN_COL + '">' + eur(s.inc) + '</b></div><div><span class="label">Uscite</span><b style="color:' + OUT_COL + '">' + eur(s.out) + '</b></div></div>' + planLine(s) + '</div>';
 }
 /* previsione di fine mese: i numeri sopra sono reali a oggi, qui si aggiungono i movimenti programmati */

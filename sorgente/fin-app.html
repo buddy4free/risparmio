@@ -99,6 +99,7 @@ i.lg{display:inline-block;width:12px;height:10px;border-radius:3px;background:va
 .steps{display:flex;justify-content:space-between;gap:4px;font-size:.72rem;color:var(--muted)}.steps .on{color:var(--fg);font-weight:800}
 .scale .sgrad{grid-column:1/-1;border-radius:99px!important;background:linear-gradient(90deg,var(--serious) 0%,var(--warn) 17%,var(--good) 33%,var(--good) 100%)}
 .stepmid{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
+.status.arr{color:var(--fg);border:1.5px dashed var(--muted)}
 .stepn{font-size:.88rem;background:var(--soft2);border-radius:12px;padding:10px 12px;margin:0}
 .scale-lbl{position:relative;height:1.1em;font-size:.7rem;color:var(--muted)}
 .scale-lbl span{position:absolute;transform:translateX(-50%)}
@@ -1444,6 +1445,17 @@ function fcStats(ym){
   const inc = s.inc + P.reduce((t, x) => t + x.a, 0), save = inc - s.out;
   return Object.assign({}, s, {inc, save, rate:inc > 0 ? save / inc * 100 : null, n:s.n + P.length, payP:P});
 }
+/* previsione del mese in corso con TUTTI i movimenti programmati (ricorrenti, scadenze, il mio stipendio): stessa base in Home e Statistiche (9/12/2026) */
+function fcNow(ym){ if (ym !== curYM()) return null; const f = fcStats(ym); return f.n > stats(ym).n ? f : null; }
+const fcWords = f => f && f.payP && f.payP.length ? payWords() + ' più i movimenti programmati' : 'i movimenti programmati';
+/* sotto zero solo perché l'entrata (stipendio) non è ancora arrivata: etichetta neutra, il rosso resta se anche la previsione è sotto zero */
+function bandNow(s, f){
+  if (f && f.inc > s.inc && (s.rate === null || s.rate < 0) && f.rate !== null && f.rate >= 0) {
+    const pay = (f.payP && f.payP.length) || f.L.some(x => x.plan && x.t === 'in' && ['stipendio', 'pensione'].includes(x.c));
+    return {k:'arr', c:'var(--soft2)', l:pay ? 'Stipendio in arrivo' : 'Entrate in arrivo', s:-2, arr:true}; }
+  return band(s.rate);
+}
+const stBadge = (b, txt) => '<span class="status' + (b.arr ? ' arr' : '') + '" style="background:' + b.c + '">' + txt + '</span>';
 function payWhen(d){ const dd = Math.round((new Date(d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 864e5); return dd > 1 ? ' (tra ' + dd + ' giorni)' : dd === 1 ? ' (domani)' : dd === 0 ? ' (oggi)' : ''; }
 function payDueLine(P){
   return pays().map(p => { const Q = P.filter(x => x.pid === p.id); if (!Q.length) return '';
@@ -1561,9 +1573,9 @@ function payOffer(){
     o.querySelector('#po-go').onclick = () => { close(); nav({screen:'pay', pid:'new', rec:r.id}); }; }, true);
 }
 /* barre del riepilogo con la previsione: pieno = reale a oggi, a righe = previsto a fine mese */
-function fcBarsHTML(rows, mx){
+function fcBarsHTML(rows, mx, fw){
   return '<div class="hbars">' + rows.map(r => '<div class="hbar" title="' + esc(r.n) + ': ' + eur2(r.v) + '">' + r.tile + '<span class="t"><span>' + esc(r.n) + '</span><span class="track fctrack"><i class="fcf" style="width:' + (Math.max(0, r.f) / mx * 100) + '%;--c:' + r.fc + '"></i><i style="width:' + (Math.max(0, r.v) / mx * 100) + '%;background:' + r.c + '"></i></span><span class="small muted">previsto a fine mese: ' + eur(r.f) + (r.fs || '') + '</span></span><span class="v">' + eur(r.v) + (r.sub ? '<small>' + r.sub + '</small>' : '') + '</span></div>').join('') + '</div>' +
-    '<p class="small muted fclegend" style="margin:0"><i class="lg"></i> reale a oggi <i class="lg fcf" style="--c:var(--muted)"></i> previsto a fine mese, con ' + payWords() + ' più i movimenti programmati</p>';
+    '<p class="small muted fclegend" style="margin:0"><i class="lg"></i> reale a oggi <i class="lg fcf" style="--c:var(--muted)"></i> previsto a fine mese, con ' + (fw || 'i movimenti programmati') + '</p>';
 }
 /* Analisi, anno: quanto era previsto e quanto è arrivato, mese per mese (tutti gli stipendi insieme) */
 function payYearHTML(y){
@@ -1950,7 +1962,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
-  {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo (contando i movimenti programmati) e quando il fondo di emergenza sarebbe pieno con mesi come questo.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
+  {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo e quando il fondo di emergenza sarebbe pieno con mesi come questo. In Home e in Statistiche la previsione del mese conta tutti i movimenti programmati; prima che arrivi lo stipendio compare «Stipendio in arrivo» invece del rosso.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
   {k:'n2611-cerchio', d:'2026-11-23', t:'Grafici a cerchio più chiari', x:'Ogni voce ha il nome accanto con una freccia. Tocca uno spicchio: al centro vedi importo e percentuale, sotto «Movimenti» e «Dettaglio» aprono una finestra solo per quella voce. Si apre anche «Altro».', go:{screen:'stats'}, el:'.donut svg:has(circle[data-dk])', h:'Tocca uno spicchio, poi «Movimenti» o «Dettaglio». Trascinando sull\'anello il cerchio gira.'},
   {k:'n2611-barre', d:'2026-11-23', t:'Categorie a colpo d\'occhio', x:'In Home, in «Dove vanno i tuoi soldi», tocca una categoria: si apre la finestra veloce con l\'andamento del mese, i suoi movimenti e come si divide.', go:{screen:'home'}, el:'.catscroll .hbar[data-dnp]', h:'Tocca una categoria per aprire la finestra veloce.'},
   {k:'n2911-termini', d:'2026-11-29', t:'Termini e condizioni 1.2', x:'Abbiamo aggiornato i Termini per descrivere funzioni già presenti: copia cifrata nel backup Google del telefono, salvataggio su Drive, tassi di cambio, Connessione Salute e aggiornamenti dell\'app Android. I tuoi dati restano tuoi.', go:{screen:'terms'}, el:'#view h2', h:'Qui trovi il testo completo.'},
@@ -2095,14 +2107,14 @@ function loadDemo(){
 
 /* ---------- home ---------- */
 function rateHero(s){
-  const b = band(s.rate), pos = s.rate === null ? 0 : Math.max(0, Math.min(100, s.rate));
-  /* con lo stipendio inserito: accanto al dato reale, la previsione (etichetta tratteggiata e tacca sulla barra) */
-  const f = payOn() && viewYM === curYM() ? fcStats(curYM()) : null, fc = f && f.payP && f.rate !== null ? f : null, fpos = fc ? Math.max(0, Math.min(100, fc.rate)) : 0;
+  /* con movimenti programmati nel mese: accanto al dato reale, la previsione (etichetta tratteggiata e tacca sulla barra) */
+  const f = viewYM === curYM() ? fcNow(curYM()) : null, fc = f && f.rate !== null ? f : null, fpos = fc ? Math.max(0, Math.min(100, fc.rate)) : 0;
+  const b = bandNow(s, fc), pos = s.rate === null ? 0 : Math.max(0, Math.min(100, s.rate));
   return '<div class="hero"><span class="label">' + (viewYM === curYM() ? 'Questo mese risparmi' : viewYM > curYM() ? 'Previsto per ' + ymLabel(viewYM, {month:'long'}) : 'Risparmio di ' + ymLabel(viewYM, {month:'long'})) + '</span>' +
-    '<div class="rate"><span class="big num">' + (s.rate === null ? '–' : Math.round(s.rate) + '%') + '</span><span class="status" style="background:' + b.c + '">' + b.l + (fc ? ' oggi' : '') + '</span>' + (fc ? '<span class="status fcst">previsto ' + Math.round(fc.rate) + '%</span>' : '') + '</div>' +
+    '<div class="rate"><span class="big num">' + (s.rate === null ? '–' : Math.round(s.rate) + '%') + '</span>' + stBadge(b, b.l + (fc && !b.arr ? ' oggi' : '')) + (fc ? '<span class="status fcst">previsto ' + Math.round(fc.rate) + '%</span>' : '') + '</div>' +
     '<p class="num" style="font-size:1.05rem"><b>' + eur(s.save) + '</b> <span class="muted">' + (s.save >= 0 ? 'rimasti' : 'oltre le entrate') + ' su ' + eur(s.inc) + ' di entrate</span></p>' +
     '<div class="sec" style="gap:5px"><div class="scale" role="img" aria-label="Gradini: Si parte fino al 10%, In cammino fino al 25%, Solido dal 26%, Libero dal 40%"><span class="sgrad"></span>' + (s.rate === null ? '' : '<i style="left:' + pos + '%"></i>') + (fc ? '<i class="fc" style="left:' + fpos + '%;background:' + band(fc.rate).c + '" title="Previsione di fine mese"></i>' : '') + '</div>' +
-    '<div class="steps">' + STEPS.map(([n, t], i) => '<span' + (b.s === i ? ' class="on"' : '') + '>' + n + (t > 11 ? ' ' + t + '%' : '') + '</span>').join('') + '</div></div>' + stepBox(s) +
+    '<div class="steps">' + STEPS.map(([n, t], i) => '<span' + ((b.arr && fc ? band(fc.rate).s : b.s) === i ? ' class="on"' : '') + '>' + n + (t > 11 ? ' ' + t + '%' : '') + '</span>').join('') + '</div></div>' + stepBox(s) +
     '<div class="io"><div><span class="label">Entrate</span><b style="color:' + IN_COL + '">' + eur(s.inc) + '</b></div><div><span class="label">Uscite</span><b style="color:' + OUT_COL + '">' + eur(s.out) + '</b></div></div>' + planLine(s) + '</div>';
 }
 /* previsione di fine mese: i numeri sopra sono reali a oggi, qui si aggiungono i movimenti programmati */
@@ -3142,13 +3154,13 @@ function renderStats(){
   const prevLabel = ST.mode === 'm' ? ymLabel(prevM[0], {month:'long'}) : ST.mode === 'y' ? 'gli stessi mesi del ' + (ST.y - 1) : 'i ' + months.length + ' mesi prima';
   const outRows = Object.entries(byCat).sort((a, c) => c[1] - a[1]).map(([c, a]) => { const k = catOf('out', c); return {id:c, disc:!!k.disc, n:k.n, v:a, c:catColor('out', k), tile:catTile('out', k), dnp:months.length ? dnp$('out', c, months[0], months[months.length - 1]) : null}; });
   const inRows = Object.entries(byIn).sort((a, c) => c[1] - a[1]).map(([c, a]) => { const k = catOf('in', c); return {id:c, n:k.n, v:a, c:catColor('in', k), tile:catTile('in', k), dnp:months.length ? dnp$('in', c, months[0], months[months.length - 1]) : null}; });
-  const fcR = payOn() && ST.mode === 'm' && months[0] === curYM() ? (f => f.payP ? f : null)(fcStats(curYM())) : null;
+  const fcR = ST.mode === 'm' && months[0] === curYM() ? fcNow(curYM()) : null, bn = bandNow({inc, rate}, fcR);
   view.innerHTML = '<div class="sec" style="gap:20px">' + demoBar() + '<div class="intro"><h2>Statistiche</h2></div>' + (n => '<div class="row"><button class="readcard" ' + nav$({screen:'tags'}) + '><span class="t"><b>' + ic('list') + ' Etichette</b><span>' + (n ? n + (n === 1 ? ' etichetta' : ' etichette') + ': viaggi, eventi, progetti' : 'Spese di categorie diverse sotto un nome, come «Vacanza Grecia»') + '</span></span>' + ic('right') + '</button></div>')(tagsAll().length) +
     statViews('stats') + stPeriodHTML() +
-    '<div class="card"><div class="spread"><span class="label">Riepilogo · ' + label + '</span>' + (fcR ? '' : '<span class="status" style="background:' + b.c + '">' + (rate === null ? 'Nessuna entrata' : Math.round(rate) + '% · ' + b.l) + '</span>') + '</div>' +
-      (fcR ? '<div class="row" style="justify-content:space-between;gap:8px"><span class="status" style="background:' + b.c + '">' + (rate === null ? 'Nessuna entrata' : Math.round(rate) + '% · ' + b.l + ' oggi') + '</span>' + (fcR.rate !== null ? '<span class="status fcst">previsto ' + Math.round(fcR.rate) + '%</span>' : '') + '</div>' : '') +
-      '<div class="carousel"><div class="slide">' + (fcR ? fcBarsHTML([{n:'Entrate totali', v:inc, f:fcR.inc, c:IN_COL, fc:IN_COL, tile:'<span class="ic" style="background:' + IN_COL + '">' + ic('plus') + '</span>', fs:' (con ' + payWords() + ')'}, {n:'Uscite totali', v:out, f:fcR.out, c:OUT_COL, fc:OUT_COL, tile:'<span class="ic" style="background:' + OUT_COL + '">' + ic('cart') + '</span>'}, {n:'Risparmio', v:sv, f:fcR.save, c:b.c, fc:band(fcR.rate).c, tile:'<span class="ic" style="background:' + b.c + '">' + ic('coins') + '</span>', sub:rate === null ? '–' : Math.round(rate) + '%', fs:fcR.rate === null ? '' : ' · ' + Math.round(fcR.rate) + '%'}], Math.max(1, fcR.inc, fcR.out, inc, out)) : hbarsHTML([{n:'Entrate totali', v:inc, c:IN_COL, tile:'<span class="ic" style="background:' + IN_COL + '">' + ic('plus') + '</span>'}, {n:'Uscite totali', v:out, c:OUT_COL, tile:'<span class="ic" style="background:' + OUT_COL + '">' + ic('cart') + '</span>'}, {n:'Risparmio', v:sv, c:b.c, tile:'<span class="ic" style="background:' + b.c + '">' + ic('coins') + '</span>', sub:rate === null ? '–' : Math.round(rate) + '%'}])) + '</div><div class="slide">' + (inc > 0 || out > 0 ? donutHTML(sv >= 0 ? [{n:'Uscite', v:out, c:OUT_COL}, {n:'Risparmio', v:sv, c:b.c}] : [{n:'Entrate', v:inc, c:IN_COL}, {n:'Uscite oltre le entrate', v:-sv, c:'#E5484D'}], sv >= 0 ? inc : inc - sv) : '<p class="small muted">Nessun movimento nel periodo.</p>') + '</div></div><div class="dots"><i class="on"></i><i></i></div>' +
-      (!payOn() && !S.demo && !S.payInv && ST.mode === 'm' && months[0] === curYM() ? '<p class="small muted" style="margin:0" id="pay-inv"><button class="textlink small" ' + nav$({screen:'pay'}) + '>Aggiungi il tuo stipendio</button> per vedere la previsione del mese · <button class="textlink small" id="pay-inv-x">non mi interessa</button></p>' : '') + '</div>' +
+    '<div class="card"><div class="spread"><span class="label">Riepilogo · ' + label + '</span>' + (fcR ? '' : stBadge(b, rate === null ? 'Nessuna entrata' : Math.round(rate) + '% · ' + b.l)) + '</div>' +
+      (fcR ? '<div class="row" style="justify-content:space-between;gap:8px">' + stBadge(bn, bn.arr ? bn.l : rate === null ? 'Nessuna entrata' : Math.round(rate) + '% · ' + bn.l + ' oggi') + (fcR.rate !== null ? '<span class="status fcst">previsto ' + Math.round(fcR.rate) + '%</span>' : '') + '</div>' : '') +
+      '<div class="carousel"><div class="slide">' + (fcR ? fcBarsHTML([{n:'Entrate totali', v:inc, f:fcR.inc, c:IN_COL, fc:IN_COL, tile:'<span class="ic" style="background:' + IN_COL + '">' + ic('plus') + '</span>', fs:fcR.payP && fcR.payP.length ? ' (con ' + payWords() + ')' : ' (con i programmati)'}, {n:'Uscite totali', v:out, f:fcR.out, c:OUT_COL, fc:OUT_COL, tile:'<span class="ic" style="background:' + OUT_COL + '">' + ic('cart') + '</span>'}, {n:'Risparmio', v:sv, f:fcR.save, c:bn.arr ? 'var(--muted)' : b.c, fc:band(fcR.rate).c, tile:'<span class="ic" style="background:' + (bn.arr ? 'var(--muted)' : b.c) + '">' + ic('coins') + '</span>', sub:rate === null ? '–' : Math.round(rate) + '%', fs:fcR.rate === null ? '' : ' · ' + Math.round(fcR.rate) + '%'}], Math.max(1, fcR.inc, fcR.out, inc, out), fcWords(fcR)) : hbarsHTML([{n:'Entrate totali', v:inc, c:IN_COL, tile:'<span class="ic" style="background:' + IN_COL + '">' + ic('plus') + '</span>'}, {n:'Uscite totali', v:out, c:OUT_COL, tile:'<span class="ic" style="background:' + OUT_COL + '">' + ic('cart') + '</span>'}, {n:'Risparmio', v:sv, c:b.c, tile:'<span class="ic" style="background:' + b.c + '">' + ic('coins') + '</span>', sub:rate === null ? '–' : Math.round(rate) + '%'}])) + '</div><div class="slide">' + (inc > 0 || out > 0 ? donutHTML(sv >= 0 ? [{n:'Uscite', v:out, c:OUT_COL}, {n:'Risparmio', v:sv, c:b.c}] : [{n:'Entrate', v:inc, c:IN_COL}, {n:'Uscite oltre le entrate', v:-sv, c:'#E5484D'}], sv >= 0 ? inc : inc - sv) : '<p class="small muted">Nessun movimento nel periodo.</p>') + '</div></div><div class="dots"><i class="on"></i><i></i></div>' +
+      (!payOn() && !fcR && !S.demo && !S.payInv && ST.mode === 'm' && months[0] === curYM() ? '<p class="small muted" style="margin:0" id="pay-inv"><button class="textlink small" ' + nav$({screen:'pay'}) + '>Aggiungi il tuo stipendio</button> per vedere la previsione del mese · <button class="textlink small" id="pay-inv-x">non mi interessa</button></p>' : '') + '</div>' +
     '<div class="card"><div class="spread"><span class="label">Patrimonio nei 4 pilastri</span><b class="num" style="font-family:var(--display);font-size:1.3rem">' + eur(totP) + '</b></div>' +
       '<div class="carousel"><div class="slide">' + hbarsHTML(pil.map(x => ({n:x.p.n, v:x.v, c:x.p.c, tile:'<span class="ic" style="background:' + x.p.c + '">' + ic(x.p.i) + '</span>', sub:(x.v - x.v0 >= 0 ? '+' : '−') + eur(Math.abs(x.v - x.v0)), go:{screen:'pillar', id:x.p.id}}))) + '</div><div class="slide">' + (totP > 0 ? donutHTML(pil.filter(x => x.v > 0).map(x => ({n:x.p.short || x.p.n, v:x.v, c:x.p.c})), pil.reduce((t, x) => t + Math.max(0, x.v), 0)) : '<p class="small muted">Ancora nessun saldo nei pilastri.</p>') + '</div></div><div class="dots"><i class="on"></i><i></i></div>' +
       (d => { const endD = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); },

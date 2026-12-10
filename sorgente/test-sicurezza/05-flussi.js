@@ -89,7 +89,7 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   // 3g. tasso a gradini: nomi positivi, rosso solo sotto zero, prossimo gradino in Home
   ok('tasso: gradini «Si parte / In cammino / Solido / Libero», rosso solo se negativo', await p.evaluate(() => [-5, 5, 18, 30, 45].map(r => band(r).l).join('|') === 'Spendi più di quanto entra|Si parte|In cammino|Solido|Libero' && band(10.4).l === 'Si parte' && band(-1).c === 'var(--critical)' && [0, 5, 18, 30, 45].every(r => band(r).c !== 'var(--critical)')), await p.evaluate(() => [-5, 5, 18, 30, 45].map(r => band(r).l).join('|')));
   await p.evaluate(() => nav({screen:'home'})); await p.waitForTimeout(400);
-  ok('tasso: in Home la scala dei gradini e il prossimo gradino', await p.evaluate(() => !!document.querySelector('.hero .steps') && (!(Math.max(fcStats(curYM()).inc, stats(curYM()).inc) > 0) || !!document.getElementById('stepn'))), await p.evaluate(() => (document.querySelector('.hero') || {}).innerText));
+  ok('tasso: in Home la scala dei gradini e il prossimo gradino', await p.evaluate(() => !!document.querySelector('.hero .slbl') && (!(Math.max(fcStats(curYM()).inc, stats(curYM()).inc) > 0) || !!document.getElementById('stepn'))), await p.evaluate(() => (document.querySelector('.hero') || {}).innerText));
   // previsione con un'entrata ricorrente (senza «Il mio stipendio»): in Statistiche le barre a righe, e «Stipendio in arrivo» invece del rosso
   const fcT = await p.evaluate(() => { const bk = JSON.stringify({tx:S.tx, rec:S.rec, pays:S.pays}); const oc = S.tx.find(x => x.t === 'out').c;
     S.pays = []; S.tx = S.tx.filter(x => ymOf(x.d) !== curYM()); S.tx.push({id:'fcx1', t:'in', a:100, c:'altro_in', d:today(), n:'x'}, {id:'fcx2', t:'out', a:600, c:oc, d:today(), n:'x'});

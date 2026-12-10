@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612100326">
+<meta name="b4f-build" content="202612101029">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-W3rPUGbEUCCbZQ7ya4ryDirUUvuaMrLQH+NywZvn4Lg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ah/f/6AWB/fPOx6bGSQro1f/4T1RhReNSW/lO8l2E24='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -112,7 +112,10 @@ i.lg{display:inline-block;width:12px;height:10px;border-radius:3px;background:va
 .payrow{display:grid;grid-template-columns:34px 1fr 76px;gap:8px;align-items:center}.paytrack{position:relative;height:14px;background:var(--soft2);border-radius:7px}
 .paytrack i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}.paytrack b{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--fg);border-radius:2px}
 .steps{display:flex;justify-content:space-between;gap:4px;font-size:.72rem;color:var(--muted)}.steps .on{color:var(--fg);font-weight:800}
-.scale .sgrad{grid-column:1/-1;border-radius:99px!important;background:linear-gradient(90deg,var(--serious) 0%,var(--warn) 17%,var(--good) 33%,var(--good) 100%)}
+.scale .sgrad{grid-column:1/-1;border-radius:99px!important}
+.slbl{position:relative;height:1.15em;font-size:.68rem;color:var(--muted)}.slbl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.slbl .tk.end{right:0;transform:none}.slbl.nm{font-size:.72rem}.slbl.nm span:first-child{transform:translateX(-50%)}.slbl .on{color:var(--fg);font-weight:800}
+i.lgf{display:inline-block;width:10px;height:12px;border-radius:3px;border:2.5px solid var(--fg);background:var(--soft2);vertical-align:middle;margin:0 2px;box-sizing:border-box}
 .stepmid{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
 .status.arr{color:var(--fg);border:1.5px dashed var(--muted)}
 .stepn{font-size:.88rem;background:var(--soft2);border-radius:12px;padding:10px 12px;margin:0}
@@ -2139,13 +2142,22 @@ function loadDemo(){
 /* ---------- home ---------- */
 function rateHero(s){
   /* con movimenti programmati nel mese: accanto al dato reale, la previsione (etichetta tratteggiata e tacca sulla barra) */
-  const f = viewYM === curYM() ? fcNow(curYM()) : null, fc = f && f.rate !== null ? f : null, fpos = fc ? Math.max(0, Math.min(100, fc.rate)) : 0;
-  const b = bandNow(s, fc), pos = s.rate === null ? 0 : Math.max(0, Math.min(100, s.rate));
+  const f = viewYM === curYM() ? fcNow(curYM()) : null, fc = f && f.rate !== null ? f : null;
+  const b = bandNow(s, fc);
+  /* barra dinamica (10/12/2026): parte da 0 e arriva almeno al 50%, così i gradini 10/25/40 si leggono; si allunga (fino al 100%)
+     se il dato di oggi o il previsto vanno oltre. Scritte e sfumature stanno nel punto vero dei gradini. */
+  const mx = Math.min(100, Math.max(50, Math.ceil((Math.max(s.rate || 0, fc ? fc.rate : 0) + 5) / 10) * 10)), P = v => Math.max(0, Math.min(100, v / mx * 100));
+  const pos = s.rate === null ? 0 : P(s.rate), fpos = fc ? P(fc.rate) : 0, onS = b.arr && fc ? band(fc.rate).s : b.s;
+  const grad = 'linear-gradient(90deg,var(--serious) 0%,var(--serious) ' + P(7) + '%,var(--warn) ' + P(13) + '%,var(--warn) ' + P(22) + '%,var(--good) ' + P(29) + '%,var(--good) 100%)';
+  const segs = [0, 10, 25, 40, mx].map(P), W = 330;
+  const scLbl = '<div class="slbl">' + [10, 25, 40].map(t => '<span class="tk" style="left:' + P(t) + '%">' + t + '%</span>').join('') + (mx < 100 ? '<span class="tk end">' + mx + '%</span>' : '<span class="tk end">100%</span>') + '</div>' +
+    '<div class="slbl nm">' + STEPS.map(([n], i) => { const w = (segs[i + 1] - segs[i]) / 100 * W, fit = w >= n.length * 6.2;
+      return fit || onS === i ? '<span' + (onS === i ? ' class="on"' : '') + ' style="left:' + ((segs[i] + segs[i + 1]) / 2) + '%">' + n + '</span>' : ''; }).join('') + '</div>';
   return '<div class="hero"><span class="label">' + (viewYM === curYM() ? 'Questo mese risparmi' : viewYM > curYM() ? 'Previsto per ' + ymLabel(viewYM, {month:'long'}) : 'Risparmio di ' + ymLabel(viewYM, {month:'long'})) + '</span>' +
     '<div class="rate"><span class="big num">' + (s.rate === null ? '–' : Math.round(s.rate) + '%') + '</span>' + stBadge(b, b.l + (fc && !b.arr ? ' oggi' : '')) + (fc ? '<span class="status fcst">previsto ' + Math.round(fc.rate) + '%</span>' : '') + '</div>' +
     '<p class="num" style="font-size:1.05rem"><b>' + eur(s.save) + '</b> <span class="muted">' + (s.save >= 0 ? 'rimasti' : 'oltre le entrate') + ' su ' + eur(s.inc) + ' di entrate</span></p>' +
-    '<div class="sec" style="gap:5px"><div class="scale" role="img" aria-label="Gradini: Si parte fino al 10%, In cammino fino al 25%, Solido dal 26%, Libero dal 40%"><span class="sgrad"></span>' + (s.rate === null ? '' : '<i style="left:' + pos + '%"></i>') + (fc ? '<i class="fc" style="left:' + fpos + '%;background:' + band(fc.rate).c + '" title="Previsione di fine mese"></i>' : '') + '</div>' +
-    '<div class="steps">' + STEPS.map(([n, t], i) => '<span' + ((b.arr && fc ? band(fc.rate).s : b.s) === i ? ' class="on"' : '') + '>' + n + (t > 11 ? ' ' + t + '%' : '') + '</span>').join('') + '</div></div>' + stepBox(s) +
+    '<div class="sec" style="gap:5px"><div class="scale" role="img" aria-label="Gradini: Si parte fino al 10%, In cammino fino al 25%, Solido dal 26%, Libero dal 40%"><span class="sgrad" style="background:' + grad + '"></span>' + (s.rate === null ? '' : '<i style="left:' + pos + '%"></i>') + (fc ? '<i class="fc" style="left:' + fpos + '%;background:' + band(fc.rate).c + '" title="Previsione di fine mese"></i>' : '') + '</div>' +
+    scLbl + (fc ? '<p class="small muted fclegend" style="margin:0"><i class="lgt"></i> oggi <i class="lgf"></i> previsto a fine mese</p>' : '') + '</div>' + stepBox(s) +
     '<div class="io"><div><span class="label">Entrate</span><b style="color:' + IN_COL + '">' + eur(s.inc) + '</b></div><div><span class="label">Uscite</span><b style="color:' + OUT_COL + '">' + eur(s.out) + '</b></div></div>' + planLine(s) + '</div>';
 }
 /* previsione di fine mese: i numeri sopra sono reali a oggi, qui si aggiungono i movimenti programmati */

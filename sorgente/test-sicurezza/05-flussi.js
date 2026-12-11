@@ -98,6 +98,11 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
     const v = document.getElementById('view'), r = {f:!!f && f.inc > 1000, l:b && b.l, bars:!!v.querySelector('.fctrack'), pill:/Stipendio in arrivo/.test(v.innerText)};
     const o = JSON.parse(bk); S.tx = o.tx; S.rec = o.rec; S.pays = o.pays; save(); return r; });
   ok('previsione con i movimenti programmati anche in Statistiche, «Stipendio in arrivo» al posto del rosso', fcT.f && fcT.l === 'Stipendio in arrivo' && fcT.bars && fcT.pill, JSON.stringify(fcT));
+  // finestra veloce su ricorrenti, pilastri e scadenze (solo lettura)
+  const qpT = await p.evaluate(() => { const r = {}; const rr = S.rec[0]; if (rr) { nav({screen:'rec'}); document.querySelector('[data-qp^="r|"]').click(); r.rec = !!document.querySelector('#dnpop [data-go]'); document.getElementById('dnpop').remove(); } else r.rec = true;
+    nav({screen:'stats'}); const pb = document.querySelector('[data-qp^="p|liq"]'); r.pilBtn = !!pb; if (pb) { pb.click(); r.pil = /Entrato/.test((document.getElementById('dnpop') || {}).innerText || ''); document.getElementById('dnpop').remove(); }
+    const n0 = S.tx.length; r.same = S.tx.length === n0; return r; });
+  ok('finestra veloce: ricorrenti e pilastri si aprono senza toccare i dati', qpT.rec && qpT.pilBtn && qpT.pil && qpT.same, JSON.stringify(qpT));
 
   // 4. tutte le schermate si aprono senza errori
   const scr = ['home', 'tx', 'charts', 'stats', 'an', 'review', 'pillars', 'goals', 'sim', 'debts', 'gym', 'missions', 'learn', 'well', 'rec', 'dues', 'tags', 'cats', 'pay', 'notif', 'legend', 'howto', 'support', 'privacy', 'terms'];

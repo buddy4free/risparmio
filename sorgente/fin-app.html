@@ -1606,7 +1606,7 @@ function txEffects(){
   const key = S.savedAt + ':' + S.tx.length + ':' + S.rec.length + ':' + today() + ':' + pilFrom();
   if (_eff && _effKey === key) return _eff;
   const from = pilFrom(), out = [];
-  for (let ym = [ymOf(from)].concat(S.tx.filter(x => x.f).map(x => ymOf(x.d))).sort()[0]; ym <= curYM(); ym = addMonths(ym, 1)) monthTx(ym).forEach(x => { if (x.imp || (x.d < from && !x.f) || x.d > today()) return; out.push({d:x.d, k:x.p || 'liq', a:x.t === 'in' ? x.a : -x.a, n:(x.t === 'in' ? 'Entrata: ' : x.a < 0 ? 'Rimborso: ' : 'Uscita: ') + catOf(x.t, x.c).n + (x.n ? ' · ' + x.n : ''), tx:true}); });
+  for (let ym = [ymOf(from)].concat(S.tx.filter(x => x.f).map(x => ymOf(x.d))).sort()[0]; ym <= curYM(); ym = addMonths(ym, 1)) monthTx(ym).forEach(x => { if (x.imp || (x.d < from && !x.f) || x.d > today()) return; out.push({d:x.d, k:x.p || 'liq', a:x.t === 'in' ? x.a : -x.a, n:(x.t === 'in' ? 'Entrata: ' : x.a < 0 ? 'Rimborso: ' : 'Uscita: ') + catOf(x.t, x.c).n + (x.n ? ' · ' + x.n : ''), tx:true, txid:x.id}); });
   _eff = out; _effKey = key; return out;
 }
 const effSum = k => txEffects().filter(e => e.k === k).reduce((t, e) => t + e.a, 0);
@@ -1965,6 +1965,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
+  {k:'n1112-finestra', d:'2026-12-12', t:'Finestra veloce su ricorrenti e pilastri', x:'In Ricorrenti tocca una voce: vedi quanto è costata negli ultimi 12 mesi, se l\'importo è cambiato e i singoli movimenti; da lì la modifichi. In Statistiche, in «Patrimonio nei 4 pilastri», tocca un pilastro: entrate, uscite e saldo nel periodo. Nelle Scadenze, le spese della stessa categoria degli ultimi 12 mesi.', go:{screen:'stats'}, el:'.hbar[data-qp]', h:'Tocca un pilastro per la finestra veloce.'},
   {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo e quando il fondo di emergenza sarebbe pieno con mesi come questo. In Home e in Statistiche la previsione del mese conta tutti i movimenti programmati; prima che arrivi lo stipendio compare «Stipendio in arrivo» invece del rosso.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
   {k:'n2611-cerchio', d:'2026-11-23', t:'Grafici a cerchio più chiari', x:'Ogni voce ha il nome accanto con una freccia. Tocca uno spicchio: al centro vedi importo e percentuale, sotto «Movimenti» e «Dettaglio» aprono una finestra solo per quella voce. Si apre anche «Altro».', go:{screen:'stats'}, el:'.donut svg:has(circle[data-dk])', h:'Tocca uno spicchio, poi «Movimenti» o «Dettaglio». Trascinando sull\'anello il cerchio gira.'},
   {k:'n2611-barre', d:'2026-11-23', t:'Categorie a colpo d\'occhio', x:'In Home, in «Dove vanno i tuoi soldi», tocca una categoria: si apre la finestra veloce con l\'andamento del mese, i suoi movimenti e come si divide.', go:{screen:'home'}, el:'.catscroll .hbar[data-dnp]', h:'Tocca una categoria per aprire la finestra veloce.'},
@@ -3037,6 +3038,60 @@ function dnPop(t, k, mode, part, per){
     const pr = e.target.closest('[data-part]'); if (pr) return grp && tg === null ? dnPop(t, idOf[pr.dataset.part], 'list', null, P) : dnPop(t, k, 'list', pr.dataset.part, P);
     const ed = e.target.closest('[data-ed]'); if (ed) { close(); nav({screen:'add', edit:ed.dataset.ed}); } };
 }
+/* finestra veloce anche per ricorrenti e pilastri (11/12/2026): stesso aspetto della finestra delle categorie, solo lettura.
+   data-qp="r|id" = un movimento ricorrente (ultimi 12 mesi); data-qp="p|id|da|a" = un pilastro nel periodo */
+const qp$ = (...a) => 'data-qp="' + a.map(v => esc(String(v))).join('|') + '"';
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-qp]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const [k, id, a, z] = b.dataset.qp.split('|'); if (k === 'r') recPop(id); else if (k === 'p') pilPop(id, a, z); }, true);
+function qpSheet(head, sub, body){
+  const old = document.getElementById('dnpop'); if (old) old.remove();
+  const o = document.createElement('div'); o.className = 'psheet'; o.id = 'dnpop';
+  o.innerHTML = '<div class="pin dnpin"><div class="spread"><span class="row" style="gap:10px">' + head + '</span><button class="textlink" data-x>Chiudi</button></div><span class="small muted" style="margin-top:-8px">' + sub + '</span>' + body + '</div>';
+  document.body.appendChild(o); histPush();
+  const close = () => o.remove();
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-x]')) return close();
+    const ed = e.target.closest('[data-ed]'); if (ed) { close(); nav({screen:'add', edit:ed.dataset.ed}); return; }
+    const g = e.target.closest('[data-go]'); if (g) { close(); nav(JSON.parse(g.dataset.go)); } };
+  return o;
+}
+/* andamento: una linea a gradini (cumulata) come nella finestra delle categorie; con segno per i pilastri */
+function qpLine(pts, d0, d1, col, fmt){
+  const T0 = new Date(d0 + 'T12:00'), span = Math.max(1, (new Date(d1 + 'T12:00') - T0) / 864e5), X = d => 30 + Math.max(0, Math.min(1, (new Date(d + 'T12:00') - T0) / 864e5 / span)) * 300;
+  const vs = pts.map(p => p.v).concat([0]), lo = Math.min(...vs), hi = Math.max(...vs), Y = v => 112 - (v - lo) / Math.max(1, hi - lo) * 96, dd = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+  let L = [[30, Y(pts.length ? pts[0].v0 : 0)]]; pts.forEach(p => { const x = X(p.d); L.push([x, Y(p.v0)], [x, Y(p.v)]); }); L.push([330, Y(pts.length ? pts[pts.length - 1].v : 0)]);
+  const line = L.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ');
+  return '<svg class="dncum" viewBox="0 0 340 134" role="img" aria-label="Andamento nel periodo"><polygon points="30,' + Y(lo).toFixed(1) + ' ' + line + ' 330,' + Y(lo).toFixed(1) + '" fill="' + col + '" opacity=".18"/><polyline points="' + line + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round"/>' + (lo < 0 ? '<line x1="30" y1="' + Y(0).toFixed(1) + '" x2="330" y2="' + Y(0).toFixed(1) + '" stroke="var(--line)" stroke-dasharray="3 3"/>' : '') + '<line x1="30" y1="112" x2="330" y2="112" stroke="var(--line)"/><text x="30" y="11" font-size="11" fill="var(--muted)">' + fmt(hi) + '</text><text x="30" y="128" font-size="11" fill="var(--muted)">' + dd(d0) + '</text><text x="330" y="128" text-anchor="end" font-size="11" fill="var(--muted)">' + dd(d1) + '</text></svg>';
+}
+function recPop(id){
+  const r = S.rec.find(x => x.id === id); if (!r) return;
+  const c = catOf(r.t, r.c), col = catColor(r.t, c), z = curYM(), a = addMonths(z, -11), L = [];
+  for (let m = a < r.from ? r.from : a; m <= z; m = addMonths(m, 1)) monthTx(m).forEach(x => { if (x.rec === id && !x.plan) L.push(x); });
+  L.sort((p, q) => p.d.localeCompare(q.d));
+  const tot = L.reduce((t, x) => t + x.a, 0), nx = recNext(r), amts = [...new Set(L.map(x => x.a))];
+  let cum = 0; const pts = L.map(x => { const v0 = cum; cum += x.a; return {d:x.d, v0, v:cum}; });
+  const ch = amts.length > 1 ? (() => { let k = L.length - 1; while (k > 0 && L[k - 1].a === L[k].a) k--; return '<p class="small" style="margin:0">L\'importo è cambiato: da <b>' + eur2(L[k - 1].a) + '</b> a <b>' + eur2(L[k].a) + '</b> dal ' + dshort(L[k].d) + ' (' + (L[k].a > L[k - 1].a ? '+' : '') + Math.round((L[k].a / L[k - 1].a - 1) * 100) + '%).</p>'; })() : '';
+  const body = (L.length ? qpLine(pts, L[0].d, today(), col, eur) : '') +
+    '<div class="spread"><span class="small muted">' + movN(L.length) + (L.length ? ' dal ' + dshort(L[0].d) : '') + '</span><span>Totale <b style="color:' + (r.t === 'in' ? IN_COL : 'var(--fg)') + '">' + eur2(tot) + '</b></span></div>' +
+    (L.length ? '<p class="small muted" style="margin:0">In un anno fanno circa <b style="color:var(--fg)">' + eur(recMonthly(r) * 12) + '</b>' + (nx ? ' · prossima ' + dshort(nx) : ' · terminata') + '.</p>' : '<p class="small muted" style="margin:0">Ancora nessun movimento negli ultimi 12 mesi' + (nx ? ': la prima è il ' + dshort(nx) : '') + '.</p>') + ch +
+    '<div class="list">' + L.slice().reverse().map(x => '<button class="item" data-ed="' + esc(x.id) + '">' + catTile(r.t, c) + '<span class="t"><b>' + esc(x.n || x.s || c.n) + '</b><span class="sub">' + dshort(x.d) + ' ' + x.d.slice(0, 4) + '</span></span>' + txAmt(x) + '</button>').join('') + '</div>' +
+    '<button class="btn ghost" data-go="' + esc(JSON.stringify({screen:'add', edit:'r:' + r.id + ':' + (nx || recLast(r) || today()), back:'rec'})) + '">' + ic('repeat') + 'Modifica la ricorrente</button>';
+  qpSheet(catTile(r.t, c) + '<b style="font-size:1.1rem">' + esc(r.n || r.s || c.n) + '</b>', 'Ultimi 12 mesi · ' + esc(recFreq(r)), body);
+}
+function pilPop(id, a, z){
+  const p = PILLARS.find(x => x.id === id); if (!p) return;
+  const zz = z > curYM() ? curYM() : z, d0 = a + '-01', d1 = zz === curYM() ? today() : zz + '-' + pad(new Date(+zz.slice(0, 4), +zz.slice(5), 0).getDate());
+  const M = pillarMoves(id).filter(m => !m.hk && m.d >= d0 && m.d <= d1).sort((x, y) => x.d.localeCompare(y.d));
+  const start = pilBalanceAt(id, addMonths(a, -1)), inA = M.filter(m => m.a > 0).reduce((t, m) => t + m.a, 0), outA = M.filter(m => m.a < 0).reduce((t, m) => t - m.a, 0);
+  let cum = start; const pts = M.map(m => { const v0 = cum; cum += m.a; return {d:m.d, v0, v:cum}; });
+  const sg = v => (v >= 0 ? '+' : '−') + eur2(Math.abs(v));
+  const body = qpLine(pts.length ? pts : [{d:d0, v0:start, v:start}], d0, d1, p.c, eur) +
+    '<div class="grid2"><div><span class="small muted">Entrato</span><b class="num" style="display:block;color:' + IN_COL + '">+' + eur2(inA) + '</b></div><div><span class="small muted">Uscito</span><b class="num" style="display:block;color:' + OUT_COL + '">−' + eur2(outA) + '</b></div></div>' +
+    '<p class="small muted" style="margin:0">Saldo da <b style="color:var(--fg)">' + eur(start) + '</b> a <b style="color:var(--fg)">' + eur(cum) + '</b> (' + sg(cum - start) + ').</p>' +
+    '<div class="list">' + M.slice().reverse().slice(0, 300).map(m => '<' + (m.txid ? 'button class="item" data-ed="' + esc(m.txid) + '"' : 'div class="item"') + '><span class="ic" style="background:' + p.c + '">' + ic(p.i) + '</span><span class="t"><b>' + esc(m.n || (m.a > 0 ? 'Versamento' : 'Prelievo')) + '</b><span class="sub">' + dshort(m.d) + ' ' + m.d.slice(0, 4) + '</span></span><span class="amt num" style="color:' + (m.a > 0 ? IN_COL : OUT_COL) + '">' + sg(m.a) + '</span></' + (m.txid ? 'button' : 'div') + '>').join('') + '</div>' +
+    (M.length ? '' : '<p class="small muted" style="margin:0">Nessun movimento in questo periodo.</p>') +
+    '<button class="btn ghost" data-go="' + esc(JSON.stringify({screen:'pillar', id})) + '">' + ic(p.i) + 'Apri il pilastro</button>';
+  qpSheet('<span class="ic" style="background:' + p.c + '">' + ic(p.i) + '</span><b style="font-size:1.1rem">' + esc(p.n) + '</b>', esc(a === zz ? ymLabel(a) : ymLabel(a, {month:'short', year:'numeric'}) + ' – ' + ymLabel(zz, {month:'short', year:'numeric'})), body);
+}
 /* nomi intorno al cerchio con una freccia verso lo spicchio; seguono il cerchio quando lo giri */
 function dnLabels(segs, total, rot){
   const cx = 170, cy = 115, rad = d => (d + rot - 90) * Math.PI / 180, L = [];
@@ -3174,7 +3229,7 @@ function renderStats(){
       '<div class="carousel"><div class="slide">' + (fcR ? fcBarsHTML([{n:'Entrate totali', v:inc, f:fcR.inc, c:IN_COL, fc:IN_COL, tile:'<span class="ic" style="background:' + IN_COL + '">' + ic('plus') + '</span>', fs:fcR.payP && fcR.payP.length ? ' (con ' + payWords() + ')' : ' (con i programmati)'}, {n:'Uscite totali', v:out, f:fcR.out, c:OUT_COL, fc:OUT_COL, tile:'<span class="ic" style="background:' + OUT_COL + '">' + ic('cart') + '</span>'}, {n:'Risparmio', v:sv, f:fcR.save, c:bn.arr ? 'var(--muted)' : b.c, fc:band(fcR.rate).c, tile:'<span class="ic" style="background:' + (bn.arr ? 'var(--muted)' : b.c) + '">' + ic('coins') + '</span>', sub:rate === null ? '–' : Math.round(rate) + '%', fs:fcR.rate === null ? '' : ' · ' + Math.round(fcR.rate) + '%'}], Math.max(1, fcR.inc, fcR.out, inc, out), fcWords(fcR)) : hbarsHTML([{n:'Entrate totali', v:inc, c:IN_COL, tile:'<span class="ic" style="background:' + IN_COL + '">' + ic('plus') + '</span>'}, {n:'Uscite totali', v:out, c:OUT_COL, tile:'<span class="ic" style="background:' + OUT_COL + '">' + ic('cart') + '</span>'}, {n:'Risparmio', v:sv, c:b.c, tile:'<span class="ic" style="background:' + b.c + '">' + ic('coins') + '</span>', sub:rate === null ? '–' : Math.round(rate) + '%'}])) + '</div><div class="slide">' + (inc > 0 || out > 0 ? donutHTML(sv >= 0 ? [{n:'Uscite', v:out, c:OUT_COL}, {n:'Risparmio', v:sv, c:b.c}] : [{n:'Entrate', v:inc, c:IN_COL}, {n:'Uscite oltre le entrate', v:-sv, c:'#E5484D'}], sv >= 0 ? inc : inc - sv) : '<p class="small muted">Nessun movimento nel periodo.</p>') + '</div></div><div class="dots"><i class="on"></i><i></i></div>' +
       (!payOn() && !fcR && !S.demo && !S.payInv && ST.mode === 'm' && months[0] === curYM() ? '<p class="small muted" style="margin:0" id="pay-inv"><button class="textlink small" ' + nav$({screen:'pay'}) + '>Aggiungi il tuo stipendio</button> per vedere la previsione del mese · <button class="textlink small" id="pay-inv-x">non mi interessa</button></p>' : '') + '</div>' +
     '<div class="card"><div class="spread"><span class="label">Patrimonio nei 4 pilastri</span><b class="num" style="font-family:var(--display);font-size:1.3rem">' + eur(totP) + '</b></div>' +
-      '<div class="carousel"><div class="slide">' + hbarsHTML(pil.map(x => ({n:x.p.n, v:x.v, c:x.p.c, tile:'<span class="ic" style="background:' + x.p.c + '">' + ic(x.p.i) + '</span>', sub:(x.v - x.v0 >= 0 ? '+' : '−') + eur(Math.abs(x.v - x.v0)), go:{screen:'pillar', id:x.p.id}}))) + '</div><div class="slide">' + (totP > 0 ? donutHTML(pil.filter(x => x.v > 0).map(x => ({n:x.p.short || x.p.n, v:x.v, c:x.p.c})), pil.reduce((t, x) => t + Math.max(0, x.v), 0)) : '<p class="small muted">Ancora nessun saldo nei pilastri.</p>') + '</div></div><div class="dots"><i class="on"></i><i></i></div>' +
+      '<div class="carousel"><div class="slide">' + hbarsHTML(pil.map(x => ({n:x.p.n, v:x.v, c:x.p.c, tile:'<span class="ic" style="background:' + x.p.c + '">' + ic(x.p.i) + '</span>', sub:(x.v - x.v0 >= 0 ? '+' : '−') + eur(Math.abs(x.v - x.v0)), dnp:qp$('p', x.p.id, months[0], months[months.length - 1])}))) + '</div><div class="slide">' + (totP > 0 ? donutHTML(pil.filter(x => x.v > 0).map(x => ({n:x.p.short || x.p.n, v:x.v, c:x.p.c})), pil.reduce((t, x) => t + Math.max(0, x.v), 0)) : '<p class="small muted">Ancora nessun saldo nei pilastri.</p>') + '</div></div><div class="dots"><i class="on"></i><i></i></div>' +
       (d => { const endD = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); },
         fine = lastYM >= curYM() ? 'oggi' : 'il ' + endD(lastYM), da = 'il ' + endD(firstPrev);
       return '<p class="small muted" style="margin-bottom:0">In totale il tuo patrimonio ' + (Math.abs(d) < 0.5 ? '<span style="white-space:nowrap">è rimasto uguale ' : (d > 0 ? 'è cresciuto di ' : 'è sceso di ') + '<span style="white-space:nowrap"><b style="color:' + (d > 0 ? 'var(--good)' : 'var(--critical)') + '">' + (d > 0 ? '+' : '−') + eur(Math.abs(d)) + '</b> ') + '<button class="infobtn" id="pat-i" aria-label="Come si calcola" aria-expanded="false">i</button></span></p>' +
@@ -3564,9 +3619,9 @@ function renderRec(){
   const all = S.rec.filter(r => RECF === 'all' || r.t === RECF).map(r => ({r, next:recNext(r)}));
   const on = all.filter(x => x.next).sort((a, b) => a.next.localeCompare(b.next)), off = all.filter(x => !x.next).map(x => ({r:x.r, last:recLast(x.r)})).filter(x => x.last).sort((a, b) => b.last.localeCompare(a.last));
   const act = S.rec.filter(r => recNext(r)), mi = act.filter(r => r.t === 'in').reduce((t, r) => t + recMonthly(r), 0), mo = act.filter(r => r.t === 'out').reduce((t, r) => t + recMonthly(r), 0);
-  const row = (r, d, ended) => { const c = catOf(r.t, r.c); return '<button class="item' + (ended ? ' recoff' : '') + '" ' + nav$({screen:'add', edit:'r:' + r.id + ':' + d, back:'rec'}) + '>' + catTile(r.t, c) +
+  const row = (r, d, ended) => { const c = catOf(r.t, r.c); return '<button class="item' + (ended ? ' recoff' : '') + '" ' + qp$('r', r.id) + '>' + catTile(r.t, c) +
     '<span class="t"><b>' + esc(r.n || r.s || c.n) + '</b><span class="sub">' + esc(c.n + (r.s && r.s !== r.n ? ' · ' + r.s : '')) + '</span><span class="sub">' + recFreq(r) + '</span><span class="sub">' + (ended ? 'Terminata · ultima il ' : 'Prossima: ') + dshort(d) + (ended ? ' ' + d.slice(0, 4) : '') + '</span></span>' + txAmt(r) + '</button>'; };
-  view.innerHTML = '<div class="sec" style="gap:18px">' + backBtn('Movimenti', {screen:'tx'}) + '<div class="intro"><h2>Ricorrenti</h2><p class="muted">Le entrate e le uscite che si ripetono da sole. Tocca una voce per cambiarla, saltarla una volta o interromperla.</p></div>' +
+  view.innerHTML = '<div class="sec" style="gap:18px">' + backBtn('Movimenti', {screen:'tx'}) + '<div class="intro"><h2>Ricorrenti</h2><p class="muted">Le entrate e le uscite che si ripetono da sole. Tocca una voce per vedere quanto è costata negli ultimi 12 mesi; da lì puoi cambiarla, saltarla una volta o interromperla.</p></div>' +
     (act.length ? '<div class="card recsum"><span class="label">Ogni mese, in media</span><div class="grid2"><div><span class="small muted">Entrate fisse</span><b class="num" style="color:' + IN_COL + '">+' + eur2(mi) + '</b></div><div><span class="small muted">Uscite fisse</span><b class="num" style="color:' + OUT_COL + '">−' + eur2(mo) + '</b></div></div>' +
       '<span class="small muted">Restano ' + (mi - mo < 0 ? '−' : '') + eur2(Math.abs(mi - mo)) + ' al mese prima delle spese variabili.</span></div>' : '') +
     (S.rec.length ? '<div class="filters">' + [['all', 'Tutte'], ['out', 'Uscite'], ['in', 'Entrate']].map(f => '<button data-rf="' + f[0] + '" aria-pressed="' + (RECF === f[0]) + '">' + f[1] + '</button>').join('') + '</div>' : '') +
@@ -3591,7 +3646,7 @@ function renderDues(){
     const st = dueState(D), cat = catOf('out', D.c);
     body = '<div class="card" style="border-color:' + st.c + '"><div class="spread"><b style="font-size:1.15rem">' + esc(D.n) + '</b><span class="status" style="background:' + st.c + '">' + st.l + '</span></div>' +
       '<p class="num">' + eur2(D.a) + ' ' + FREQ[D.freq][0] + (D.freq !== 'o' && D.freq !== 'y' ? ' · ' + eur(dueYear(D)) + ' all\'anno' : '') + ' · rinnovo il ' + dshort(D.date) + '</p>' +
-      '<span class="label">Prima del rinnovo, le possibilità</span>' + (D.freq !== 'o' ? '<p class="small muted" style="margin:0">' + (cs => cs > 0 ? 'È il ' + Math.round(dueYear(D) / cs * 100) + '% di quanto hai speso in ' + esc(cat.n) + ' negli ultimi 12 mesi (' + eur(cs) + ').' : '')(Array.from({length:12}, (_, i) => stats(addMonths(curYM(), -i)).byCat[D.c] || 0).reduce((t, v) => t + v, 0)) + '</p>' : '') +
+      '<button class="btn ghost sm" style="align-self:flex-start" ' + dnp$('out', D.c, addMonths(curYM(), -11), curYM()) + '>' + ic('list') + 'Spese in ' + esc(cat.n) + ', ultimi 12 mesi</button>' + '<span class="label">Prima del rinnovo, le possibilità</span>' + (D.freq !== 'o' ? '<p class="small muted" style="margin:0">' + (cs => cs > 0 ? 'È il ' + Math.round(dueYear(D) / cs * 100) + '% di quanto hai speso in ' + esc(cat.n) + ' negli ultimi 12 mesi (' + eur(cs) + ').' : '')(Array.from({length:12}, (_, i) => stats(addMonths(curYM(), -i)).byCat[D.c] || 0).reduce((t, v) => t + v, 0)) + '</p>' : '') +
       '<div class="tipi"><span class="tag">Elimina</span><p>Disdire vorrebbe dire ' + eur(dueYear(D)) + ' in meno all\'anno.</p></div>' +
       '<div class="tipi"><span class="tag">Rinegozia</span><p>Con un\'offerta concorrente, molti fornitori adeguano il prezzo: con il 15% in meno sarebbero ' + eur(dueYear(D) * .15) + ' all\'anno.</p></div>' +
       '<div class="tipi"><span class="tag">Sostituisci</span><p>Un altro fornitore o un piano più piccolo. ' + esc(catNote(D.c)) + '</p></div>' +

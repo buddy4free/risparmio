@@ -742,6 +742,7 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 /* ---------- tema chiaro (Impostazioni → Visualizzazione) ---------- */
 :root[data-theme="light"]{--bg:#F5F4EF;--soft:#FFFFFF;--soft2:#ECEAE3;--fg:#17170F;--muted:#6A685F;--line:#E0DDD3;--ytext:#9A6A00;--yic:#FFFFFF;--yring:#9C978A;--yrw:1;--yol:#17170F;--good:#0B8A0B;--warn:#B77900;--serious:#C9562B;--critical:#D23B40;color-scheme:light}
 :root[data-theme="light"],[data-theme="light"] body{background:var(--bg);color:var(--fg)}
+[data-theme="light"] .kpbar .btn.ghost{color:#fff;border-color:#5a5a55}
 [data-theme="light"] .dream{background:var(--soft)}
 [data-theme="light"] body::before{background:var(--bg)}
 [data-theme="light"] .top{background:var(--bg)}
@@ -2595,7 +2596,14 @@ function bindPad(){ const fa = document.getElementById('f-a'); if (!fa) return;
   const open = () => { if (F.kp) return; F.kp = true; F.d = val('f-d') || F.d; F.n = val('f-n'); renderAdd(); };
   fa.onclick = open; const lab = fa.closest('.amount'); if (lab) lab.onclick = open;
   view.querySelectorAll('[data-k2]').forEach(b => keyTap(b, () => padPress(b.dataset.k2)));
+  if (F.kp) ['f-n', 'f-tag'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('focus', padCommit); });
   padShow(); }
+/* toccando Nota o Etichetta con la tastierina aperta: la tastierina lascia il posto a quella del telefono, quindi l'importo
+   si conferma da solo e in basso compare subito Annulla / Salva (prima spariva ogni tasto per salvare) */
+function padCommit(){ const fa = document.getElementById('f-a'), kp = document.getElementById('kpad'); if (!F || !F.kp || !fa || !kp) return;
+  const n = padEval(fa.value.replace(/−/g, '-')); if (n > 0) { fa.value = padFmt(n); padShow(); }
+  F.a = fa.value; F.kp = false; kp.outerHTML = saveBarHTML({screen:R.back || 'tx'});
+  document.body.classList.remove('kpon'); document.body.classList.add('kpsave'); }
 /* anche da tastiera fisica (computer) */
 document.addEventListener('keydown', e => { if (!document.getElementById('kpad') || !F || !F.kp || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && document.activeElement.id !== 'f-a') return;
   const m = {Backspace:'del', Enter:'ok', Escape:'ok', '.':',', ',':',', '+':'+', '-':'-', Delete:'C'}; const k = /^\d$/.test(e.key) ? e.key : m[e.key]; if (!k) return; e.preventDefault(); padPress(k); });

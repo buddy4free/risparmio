@@ -49,6 +49,16 @@ const {BASE, ok, fine} = require('./comune');
   ok('novità: il fumetto compare a chi non l\'ha visto', await p.evaluate(() => !!document.querySelector('.tipb.nwb')));
   await p.click('.tipb.nwb .skip'); await p.waitForTimeout(300);
   ok('novità: "Salta tutte" le segna tutte come viste', await p.evaluate(() => newsTodo().length === 0));
+  // nuova spesa: toccando Nota con la tastierina aperta il Salva resta in basso (prima spariva)
+  await p.evaluate(() => { document.querySelectorAll('.tipb,.psheet').forEach(x => x.remove()); nav({screen:'home'}); }); await p.waitForTimeout(400);
+  await p.click('#fab'); await p.waitForTimeout(300); await p.click('[data-dial="out"]'); await p.waitForTimeout(400);
+  await p.click('[data-cl="alimentari"]'); await p.waitForTimeout(300); await p.click('[data-cs="Supermercato"]'); await p.waitForTimeout(300); await p.click('[data-p="liq"]'); await p.waitForTimeout(400);
+  for (const k of ['1', '2', '+', '3']) await p.tap('[data-k2="' + k + '"]');
+  await p.tap('#f-n'); await p.waitForTimeout(400);
+  const nb = await p.evaluate(() => { const b = document.querySelector('#kpbar [data-savebig]'); return {bar:!!b && b.getBoundingClientRect().height > 0, a:document.getElementById('f-a').value, f:document.activeElement.id}; });
+  ok('nota con la tastierina aperta: l\'importo si conferma e il Salva resta visibile', nb.bar && nb.a === '15' && nb.f === 'f-n', JSON.stringify(nb));
+  await p.keyboard.type('Prova nota'); await p.tap('[data-savebig]'); await p.waitForTimeout(500);
+  ok('nota con la tastierina aperta: la spesa si salva con importo e nota', await p.evaluate(() => S.tx.some(x => x.n === 'Prova nota' && x.a === 15)));
   await ctx.close();
 
   // ---- mouse (computer) ----

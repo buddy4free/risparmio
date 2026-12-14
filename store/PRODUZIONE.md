@@ -75,7 +75,7 @@ Da incollare in inglese. Le parti tra [ ] le conferma Lorenzo.
 **How easy was it to recruit testers?** Neither easy nor difficult [da scegliere]
 
 **Describe the engagement of your testers during the closed test**
-After the first review we kept the closed test running for four more weeks. Testers used the app daily with their own real income and expenses, not sample data. We moved from a web wrapper to a native Android app (2.0 to 2.3.4), and published 21 updates, each with a message to testers. Most testers (16 of 18) are on the latest version and we had 0 ANRs. We stay in touch through the Google Group, a WhatsApp group and the in-app "Report a problem" tool. [conferma gruppo WhatsApp]
+After the first review we kept the closed test running for four more weeks. Testers used the app daily with their own real income and expenses, not sample data. We moved from a web wrapper to a native Android app: 6 Play releases (2.0 to 2.3.4, from 17/11 to 29/11) plus 21 in-app updates delivered from the website, each with a message to testers. Most testers (16 of 18) are on the latest version and we had 0 ANRs. We stay in touch through the Google Group, a WhatsApp group and the in-app "Report a problem" tool. [conferma gruppo WhatsApp]
 
 **Summarize the feedback you received from testers and how you collected it**
 Collected through in-app "Report a problem" (technical details only, no financial data), Play Console feedback and direct messages. Main themes: faster unlock with fingerprint, reliable reminders at a chosen time, safer backups (automatic encrypted backup and saving to Google Drive), easier opening and sharing of PDF reports, more than two salaries or pensions, and a clearer view of the month before payday. [aggiungi/togli]
@@ -93,3 +93,8 @@ Native Android app instead of a browser wrapper; native reminders at the user's 
 
 **How did you decide that your app is ready for production?**
 All issues reported by testers were fixed and verified on real devices. Every update passes automated security tests and flow tests (adding entries, backup and restore, CSV import) before release. The latest Android version (2.3.4) has 0 ANRs, most testers have updated to it, and no blocking issues were reported in recent weeks.
+
+**What did you do differently this time?** (inviata)
+I contacted every tester for feedback and asked them to use the app more often. We moved to a native Android app: 6 Play releases (2.0 to 2.3.4) plus 21 smaller in-app updates, each followed by a request to testers to confirm. We fixed what they reported. 0 ANRs.
+
+Nota: Google vede solo le release Play (6: versionCode 10, 12, 13, 14, 16, 18); i 21 aggiornamenti del sito non li vede.

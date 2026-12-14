@@ -67,3 +67,29 @@ Modalità sicura all'avvio, "Segnala un problema", aggiornamenti senza ritardi, 
 **Come hai deciso che è pronta** (235 caratteri)
 Tutti i problemi segnalati sono stati corretti e verificati anche con oltre 6.000 movimenti. Ogni pubblicazione passa test di sicurezza automatici (backup, cifratura, PIN). Negli ultimi giorni del test non sono emersi errori bloccanti.
 
+
+## Seconda richiesta (14/12/2026, dopo il rifiuto del 15/11 "servono altri test")
+
+Da incollare in inglese. Le parti tra [ ] le conferma Lorenzo.
+
+**How easy was it to recruit testers?** Neither easy nor difficult [da scegliere]
+
+**Describe the engagement of your testers during the closed test**
+After the first review we kept the closed test running for four more weeks. Testers used the app daily with their own real income and expenses, not sample data. We moved from a web wrapper to a native Android app (2.0 to 2.3.4), and published 21 updates, each with a message to testers. Most testers (16 of 18) are on the latest version and we had 0 ANRs. We stay in touch through the Google Group, a WhatsApp group and the in-app "Report a problem" tool. [conferma gruppo WhatsApp]
+
+**Summarize the feedback you received from testers and how you collected it**
+Collected through in-app "Report a problem" (technical details only, no financial data), Play Console feedback and direct messages. Main themes: faster unlock with fingerprint, reliable reminders at a chosen time, safer backups (automatic encrypted backup and saving to Google Drive), easier opening and sharing of PDF reports, more than two salaries or pensions, and a clearer view of the month before payday. [aggiungi/togli]
+
+**Who is the intended audience of your app?**
+Adults in Italy who want to understand where their money goes and save with a simple method, without linking a bank account and without their data leaving the phone. In particular the audience of the Buddy4Free personal finance education YouTube channel.
+
+**Describe how your app provides value to users**
+Free, no ads, no account. Users record income and expenses (also by photographing receipts), see their monthly savings rate with an end-of-month forecast, organise money into 4 pillars, track goals, run simulations and get PDF reports. All data stays on the phone with encrypted backups. It describes data, it gives no financial advice.
+
+**How many installs do you expect in your first year?** [fascia, es. 1.000–10.000]
+
+**What changes did you make to your app based on what you learned during the closed test?**
+Native Android app instead of a browser wrapper; native reminders at the user's chosen time; fingerprint unlock asked at launch; automatic encrypted Android backup and "save to Google Drive"; PDF reports that open or share right away; up to 6 salaries or pensions; savings rate with end-of-month forecast; in-app "What's new" tips; launch screen that follows the phone theme.
+
+**How did you decide that your app is ready for production?**
+All issues reported by testers were fixed and verified on real devices. Every update passes automated security tests and flow tests (adding entries, backup and restore, CSV import) before release. The latest Android version (2.3.4) has 0 ANRs, most testers have updated to it, and no blocking issues were reported in recent weeks.

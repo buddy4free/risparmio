@@ -8,7 +8,7 @@ Buddy4Free Risparmio
 **Descrizione breve** (max 80 caratteri)
 Spese, entrate, 4 pilastri e obiettivi: risparmia senza stress. Gratis.
 
-**Descrizione completa** (max 4000 caratteri)
+**Descrizione completa** (max 4000 caratteri) (aggiornata il 14/12/2026)
 
 I tuoi soldi, sotto controllo. Senza pubblicità, senza abbonamenti, senza registrazione.
 
@@ -18,30 +18,42 @@ Buddy4Free Risparmio nasce dal canale YouTube Buddy4Free, dove parliamo di minim
 
 📊 ENTRATE E USCITE CHIARE
 • Registri un movimento in pochi tocchi, con categorie e sottocategorie già pronte (e personalizzabili)
-• Movimenti ricorrenti: stipendio, affitto, abbonamenti si ripetono da soli, e li ritrovi tutti in un'unica schermata
-• Scontrino in foto (beta): l'app legge totale, data e negozio e ti propone la categoria, direttamente sul telefono
-• Spese programmate: segna oggi il bollo o l'assicurazione del mese prossimo
-• Il tuo tasso di risparmio del mese, con colori che dicono subito come stai andando
-• Statistiche per mese, anno o periodo, con grafici a barre e a cerchio
+• Movimenti ricorrenti e spese programmate: stipendio, affitto, abbonamenti, bollo e assicurazione, tutti in un'unica schermata
+• Scontrino in foto: l'app legge totale, data e negozio e ti propone la categoria, direttamente sul telefono
+• Spese in valuta estera con il cambio BCE del giorno
+• Importi lo storico da un file CSV
+
+💶 IL MIO STIPENDIO
+Inserisci stipendi e pensioni di casa (anche con 13ª e 14ª): l'app mostra il mese previsto prima dell'accredito e il giorno dell'accredito lo confermi con un tocco.
+
+📈 IL TUO TASSO DI RISPARMIO
+Quanto metti da parte ogni mese, su una barra a gradini (Si parte, In cammino, Solido, Libero) e la previsione a fine mese con le entrate e le spese già programmate. Statistiche per mese, anno o periodo, con il confronto con te stesso: mese scorso, tua media, tuoi record. Le spese fuori dal tuo solito le riconosce da sola.
 
 🏛️ I 4 PILASTRI DELLA FINANZA PERSONALE
 Liquidità, fondo di emergenza, salvadanaio per gli obiettivi, investimenti a lungo termine: vedi come si riempiono e come crescono nel tempo.
 
-🎯 OBIETTIVI CHE SI RAGGIUNGONO
-Un viaggio, l'auto, la casa o la cifra che vuoi tu. L'app ti mostra il passo giusto al mese e quando arriverai al ritmo di oggi.
-Con "E se…?" provi cosa cambia con qualche euro in più, tagliando un abbonamento o con un'entrata extra, e immagini cosa potresti permetterti.
+🎯 OBIETTIVI E SIMULAZIONI
+Un viaggio, l'auto, la casa o la cifra che vuoi tu: l'app mostra quanto servirebbe al mese e quando arriveresti al ritmo di oggi. Con "E se…?" vedi cosa cambia con qualche euro in più o un abbonamento in meno. Il simulatore con 1.000 scenari mostra come potrebbe andare un risparmio nel tempo, tra ipotesi buone e meno buone.
+
+📄 RESOCONTO PDF
+Un'analisi dei tuoi soldi in PDF, sintetica, completa o approfondita, anche con le cifre nascoste e a confronto con un altro periodo.
 
 💪 LA PALESTRA DEL RISPARMIO
-21 tappe pratiche, una al giorno, sfide come "7 giorni senza…" o "Arrotonda il resto". In Impara: la domanda del giorno, una lezione nuova al giorno con 5 domande e il libro della settimana.
+21 tappe pratiche, sfide come "7 giorni senza…" o "Arrotonda il resto". In Impara: la domanda del giorno, una lezione al giorno con 5 domande e il libro della settimana.
 
 🏦 FINANZIAMENTI E DEBITI
-Mutuo, prestiti, rate: quanto ti costano davvero, quanto risparmieresti chiudendoli prima e come leggere il TAEG.
+Mutuo, prestiti, rate: quanto costano davvero, quanto cambierebbe chiudendoli prima e come leggere il TAEG.
 
 🧘 BENESSERE
-Stare bene aiuta anche i conti: respirazione guidata, pause, camminate e l'indice di benessere finanziario.
+Stare bene aiuta anche i conti: respirazione guidata, pause, i passi del giorno da Samsung Health o Garmin (tramite Connessione Salute, solo lettura) e l'indice di benessere finanziario.
+
+🔔 PROMEMORIA
+Una notifica all'orario che scegli per segnare le spese della giornata, e il calendario delle scadenze dell'anno.
 
 🔒 I TUOI DATI RESTANO TUOI
-I dati restano sul tuo telefono: nessun account, nessun tracciamento, nessun dato venduto. Puoi fare un backup, esportare in CSV o PDF e cancellare tutto quando vuoi. Funziona anche senza connessione.
+I dati restano sul tuo telefono: nessun account, nessun tracciamento, nessun dato venduto. Blocco con PIN o impronta, backup cifrato (anche automatico con il backup di Android) che puoi salvare dove vuoi, per esempio su Google Drive. Esporti in CSV o PDF e cancelli tutto quando vuoi. Funziona anche senza connessione.
+
+🌗 Tema chiaro, scuro o automatico.
 
 ℹ️ L'app ha scopo educativo e non fornisce consulenza finanziaria: calcoli e simulazioni sono indicativi e le decisioni restano tue.
 

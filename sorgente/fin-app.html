@@ -2581,7 +2581,7 @@ function padShow(){ const fa = document.getElementById('f-a'), x = document.getE
    Il clic resta solo per chi usa la tastiera del computer o un lettore di schermo. */
 let tapAt = 0, tapX = 0, tapY = 0;
 function keyTap(b, f){ const go = () => { f(); if (navigator.vibrate) try { navigator.vibrate(6); } catch(e) {} };
-  b.onpointerdown = e => { if (e.button > 0) return; e.preventDefault(); tapAt = Date.now(); tapX = e.clientX; tapY = e.clientY; go(); }; b.onclick = e => { if (e.detail === 0) go(); }; }
+  b.onpointerdown = e => { if (e.button > 0) return; e.preventDefault(); tapAt = Date.now(); tapX = e.clientX; tapY = e.clientY; go(); }; b.onclick = e => { if (e.detail === 0 && Date.now() - tapAt > 600) go(); }; }
 /* scrivendo in un campo di testo con la tastiera del telefono: si tolgono le barre fisse in basso e il campo sale sopra la tastiera */
 (() => { const txt = el => el && el.matches && el.matches('input:not([readonly]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=date]):not([type=month]):not([type=range]), textarea') && !el.closest('#lock');
   let T = 0; const up = el => { [120, 400, 800].forEach(ms => setTimeout(() => { if (document.activeElement === el) el.scrollIntoView({block:'center', behavior:'smooth'}); }, ms)); };

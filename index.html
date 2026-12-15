@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612142030">
+<meta name="b4f-build" content="202612151054">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YcxrkRYAvIcJQAoVSNTnCAH40K7CCWUuXLJwtd/Y5wc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-h8u+QWkahwYJuLIdtJK3EexIW7IugINVsEBoRvCzqqY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -2612,7 +2612,7 @@ function padShow(){ const fa = document.getElementById('f-a'), x = document.getE
    Il clic resta solo per chi usa la tastiera del computer o un lettore di schermo. */
 let tapAt = 0, tapX = 0, tapY = 0;
 function keyTap(b, f){ const go = () => { f(); if (navigator.vibrate) try { navigator.vibrate(6); } catch(e) {} };
-  b.onpointerdown = e => { if (e.button > 0) return; e.preventDefault(); tapAt = Date.now(); tapX = e.clientX; tapY = e.clientY; go(); }; b.onclick = e => { if (e.detail === 0) go(); }; }
+  b.onpointerdown = e => { if (e.button > 0) return; e.preventDefault(); tapAt = Date.now(); tapX = e.clientX; tapY = e.clientY; go(); }; b.onclick = e => { if (e.detail === 0 && Date.now() - tapAt > 600) go(); }; }
 /* scrivendo in un campo di testo con la tastiera del telefono: si tolgono le barre fisse in basso e il campo sale sopra la tastiera */
 (() => { const txt = el => el && el.matches && el.matches('input:not([readonly]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=date]):not([type=month]):not([type=range]), textarea') && !el.closest('#lock');
   let T = 0; const up = el => { [120, 400, 800].forEach(ms => setTimeout(() => { if (document.activeElement === el) el.scrollIntoView({block:'center', behavior:'smooth'}); }, ms)); };

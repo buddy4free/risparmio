@@ -53,7 +53,7 @@ const {BASE, ok, fine} = require('./comune');
   await p.evaluate(() => { document.querySelectorAll('.tipb,.psheet').forEach(x => x.remove()); nav({screen:'home'}); }); await p.waitForTimeout(400);
   await p.click('#fab'); await p.waitForTimeout(300); await p.click('[data-dial="out"]'); await p.waitForTimeout(400);
   await p.click('[data-cl="alimentari"]'); await p.waitForTimeout(300); await p.click('[data-cs="Supermercato"]'); await p.waitForTimeout(300); await p.click('[data-p="liq"]'); await p.waitForTimeout(400);
-  for (const k of ['1', '2', '+', '3']) await p.tap('[data-k2="' + k + '"]');
+  for (const k of ['1', '2', '+', '3']) { await p.tap('[data-k2="' + k + '"]'); await p.waitForTimeout(150); }
   await p.tap('#f-n'); await p.waitForTimeout(400);
   const nb = await p.evaluate(() => { const b = document.querySelector('#kpbar [data-savebig]'); return {bar:!!b && b.getBoundingClientRect().height > 0, a:document.getElementById('f-a').value, f:document.activeElement.id}; });
   ok('nota con la tastierina aperta: l\'importo si conferma e il Salva resta visibile', nb.bar && nb.a === '15' && nb.f === 'f-n', JSON.stringify(nb));

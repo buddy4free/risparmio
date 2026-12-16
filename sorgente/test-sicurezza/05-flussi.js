@@ -109,6 +109,14 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   // statistiche nei tre periodi
   for (const m of ['m', 'y', 'p']) { await p.evaluate(m => { ST.mode = m; nav({screen:'stats'}); }, m); await p.waitForTimeout(250); }
   ok('statistiche: mese, anno e periodo senza errori', !errs.length, errs.join(' | '));
+  // statistiche → Confronta: scelte rapide, cifre uguali a quelle del mese, durate diverse in media al mese
+  await p.evaluate(() => { CP = {k:'m1'}; nav({screen:'cmp'}); }); await p.waitForTimeout(300);
+  const cmp1 = await p.evaluate(() => { const lm = addMonths(curYM(), -1), t = document.getElementById('view').innerText; return {t:t.slice(0, 400), ok:t.includes('Rispetto a') && t.includes(eur(stats(lm).out)) && t.includes(eur(stats(addMonths(lm, -1)).out)), k:[...document.querySelectorAll('#cp-k option')].map(o => o.value)}; });
+  ok('Confronta: mese scorso e quello prima con le cifre giuste', cmp1.ok, JSON.stringify(cmp1));
+  for (const k of cmp1.k) { await p.selectOption('#cp-k', k); await p.waitForTimeout(200); }
+  await p.evaluate(() => { const l = addMonths(curYM(), -1); CP = {k:'pick', A:{from:addMonths(l, -2), to:l}, B:{from:curYM(), to:curYM()}}; nav({screen:'cmp'}); }); await p.waitForTimeout(300);
+  ok('Confronta: periodi di durata diversa in media al mese', await p.evaluate(() => document.getElementById('view').innerText.includes('medie al mese')), '');
+  ok('Confronta senza errori', !errs.length, errs.join(' | '));
   ok('nessun errore in tutto il percorso', !errs.length, errs.join(' | '));
   ok('nessun codice eseguito o iniettato', !hits.length, hits.join(' | '));
   await b.close(); fine();

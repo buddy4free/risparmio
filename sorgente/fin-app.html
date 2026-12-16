@@ -5,7 +5,7 @@
 <style>
 /* Layout: phone-first column with a fixed bottom tab bar (Home, Movimenti, Pilastri, Palestra). Single dark look on purpose: the Buddy4Free logo is yellow on black */
 :root{
-  --bg:#000000; --soft:#141414; --soft2:#1F1F1F; --fg:#FFFFFF; --muted:#A3A39E; --line:#2A2A2A;
+  --bg:#000000; --soft:#141414; --soft2:#1F1F1F; --fg:#FFFFFF; --muted:#A3A39E; --line:#2A2A2A; --cmpa:#8A8A85; --cmpb:#F2B705;
   --yellow:#FFC90A; --ytext:#FFC90A; --yic:#141414; --yring:#FFC90A; --yrw:2; --yol:transparent; --red:#FF453A;
   --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --critical:#e5484d;
   --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -740,7 +740,7 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 .planhead{display:flex;flex-direction:column;gap:2px;margin:22px 0 2px;padding-top:14px;border-top:2px dashed var(--line)}
 .updbar{position:fixed;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top, 0px));z-index:70;display:flex;align-items:center;gap:10px;background:var(--soft);border:2px solid var(--yellow);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:.9rem}.updbar span{flex:1}.updbar .updx{background:none;border:0;color:var(--muted);font-size:1.4rem;line-height:1;padding:4px 6px;cursor:pointer}
 /* ---------- tema chiaro (Impostazioni → Visualizzazione) ---------- */
-:root[data-theme="light"]{--bg:#F5F4EF;--soft:#FFFFFF;--soft2:#ECEAE3;--fg:#17170F;--muted:#6A685F;--line:#E0DDD3;--ytext:#9A6A00;--yic:#FFFFFF;--yring:#9C978A;--yrw:1;--yol:#17170F;--good:#0B8A0B;--warn:#B77900;--serious:#C9562B;--critical:#D23B40;color-scheme:light}
+:root[data-theme="light"]{--bg:#F5F4EF;--soft:#FFFFFF;--soft2:#ECEAE3;--fg:#17170F;--muted:#6A685F;--line:#E0DDD3;--ytext:#9A6A00;--yic:#FFFFFF;--yring:#9C978A;--yrw:1;--yol:#17170F;--good:#0B8A0B;--warn:#B77900;--serious:#C9562B;--critical:#D23B40;--cmpa:#B5B2A8;--cmpb:#C98500;color-scheme:light}
 :root[data-theme="light"],[data-theme="light"] body{background:var(--bg);color:var(--fg)}
 [data-theme="light"] .kpbar .btn.ghost{color:#fff;border-color:#5a5a55}
 [data-theme="light"] .dream{background:var(--soft)}
@@ -1739,7 +1739,7 @@ window.addEventListener('popstate', () => {
   phoneBack();
 });
 const TABS = [['home','Home','house'],['tx','Movimenti','list'],['stats','Statistiche','chart'],['pillars','Pilastri','pillars'],['gym','Palestra','dumbbell'],['well','Benessere','leaf']];
-const TAB_OF = {import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'gym', mission:'gym', learn:'gym', lesson:'gym', wbi:'home', dues:'tx', an:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', gym:'gym', read:'gym', champ:'gym', well:'well', breath:'well'};
+const TAB_OF = {import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'gym', mission:'gym', learn:'gym', lesson:'gym', wbi:'home', dues:'tx', an:'stats', cmp:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', gym:'gym', read:'gym', champ:'gym', well:'well', breath:'well'};
 function backBtn(label, r){ return '<button class="back" ' + nav$(r) + '>' + ic('left') + esc(label) + '</button>'; }
 let TABQ = null;
 function render(){
@@ -1754,7 +1754,7 @@ function render(){
   document.getElementById('topbar').hidden = R.screen === 'welcome' || R.screen === 'add';
   document.getElementById('gear').hidden = true; document.getElementById('help').hidden = true;
   ({welcome:renderWelcome, setup:renderSetup, home:renderHome, tx:renderTx, charts:renderStats, stats:renderStats, add:renderAdd, pillars:renderPillars, pillar:renderPillar, goal:renderGoal,
-    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, notif:renderNotif, legend:renderLegend, howto:renderHowto, sim:renderSim, dues:renderDues, rec:renderRec, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
+    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, cmp:renderCmp, notif:renderNotif, legend:renderLegend, howto:renderHowto, sim:renderSim, dues:renderDues, rec:renderRec, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
   postRender(); bindCarousels();
 }
 function demoBar(){ return S.demo ? '<div class="demo"><span>Stai guardando dati di esempio.</span><button id="demo-end">Inizia con i tuoi dati</button></div>' : ''; }
@@ -1966,6 +1966,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
+  {k:'n1612-confronta', d:'2026-12-17', t:'Confronta due periodi', x:'In Statistiche c\'è la nuova vista «Confronta»: il mese scorso con quello prima o con lo stesso mese dell\'anno prima, gli ultimi 3 mesi con i 3 prima, l\'anno con l\'anno scorso, oppure due periodi a scelta. Entrate, uscite, risparmio, essenziali ed extra e categorie affiancati, con la differenza accanto a ogni barra. Se i periodi hanno durate diverse, le cifre sono medie al mese.', go:{screen:'stats'}, el:'[data-view="cmp"]', h:'Tocca «Confronta».'},
   {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo e quando il fondo di emergenza sarebbe pieno con mesi come questo. In Home e in Statistiche la previsione del mese conta tutti i movimenti programmati; prima che arrivi lo stipendio compare «Stipendio in arrivo» invece del rosso.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
   {k:'n2611-cerchio', d:'2026-11-23', t:'Grafici a cerchio più chiari', x:'Ogni voce ha il nome accanto con una freccia. Tocca uno spicchio: al centro vedi importo e percentuale, sotto «Movimenti» e «Dettaglio» aprono una finestra solo per quella voce. Si apre anche «Altro».', go:{screen:'stats'}, el:'.donut svg:has(circle[data-dk])', h:'Tocca uno spicchio, poi «Movimenti» o «Dettaglio». Trascinando sull\'anello il cerchio gira.'},
   {k:'n2611-barre', d:'2026-11-23', t:'Categorie a colpo d\'occhio', x:'In Home, in «Dove vanno i tuoi soldi», tocca una categoria: si apre la finestra veloce con l\'andamento del mese, i suoi movimenti e come si divide.', go:{screen:'home'}, el:'.catscroll .hbar[data-dnp]', h:'Tocca una categoria per aprire la finestra veloce.'},
@@ -3117,7 +3118,64 @@ function bindStPeriod(){
   const pp = view.querySelector('#p-prev'); if (pp) { pp.onclick = () => { if (ST.mode === 'm') ST.ym = addMonths(ST.ym, -1); else ST.y--; render(); }; view.querySelector('#p-next').onclick = () => { if (!canNext) return; if (ST.mode === 'm') ST.ym = addMonths(ST.ym, 1); else ST.y++; render(); }; }
   view.querySelectorAll('[data-quick]').forEach(x => x.onclick = () => { const n = +x.dataset.quick; ST.to = curYM(); ST.from = n ? addMonths(curYM(), -(n - 1)) : first; ST.sheet = false; render(); });
 }
-const statViews = cur => '<div class="seg3 views" style="grid-template-columns:1fr 1fr">' + [['stats', 'Panoramica'], ['an', 'Analisi']].map(v => '<button data-view="' + v[0] + '" ' + nav$({screen:v[0]}) + ' aria-pressed="' + (cur === v[0]) + '">' + v[1] + '</button>').join('') + '</div>';
+const statViews = cur => '<div class="seg3 views" style="grid-template-columns:1fr 1fr 1fr">' + [['stats', 'Panoramica'], ['an', 'Analisi'], ['cmp', 'Confronta']].map(v => '<button data-view="' + v[0] + '" ' + nav$({screen:v[0]}) + ' aria-pressed="' + (cur === v[0]) + '">' + v[1] + '</button>').join('') + '</div>';
+/* ---------- Statistiche → Confronta: due periodi affiancati (stessa logica del PDF di confronto). Solo lettura, niente dati nuovi ---------- */
+let CP = {k:'m1'};
+function cmpPresets(first){ const cm = curYM(), lm = addMonths(cm, -1), lmy = +lm.slice(0, 4), ml = ym => ymLabel(ym, {month:'long'});
+  return [['m1', ml(lm) + ' e ' + ml(addMonths(lm, -1)), {from:addMonths(lm, -1), to:addMonths(lm, -1)}, {from:lm, to:lm}],
+    ['my', ml(lm) + ' ' + lmy + ' e ' + ml(lm) + ' ' + (lmy - 1), {from:addMonths(lm, -12), to:addMonths(lm, -12)}, {from:lm, to:lm}],
+    ['q', 'Ultimi 3 mesi e i 3 prima', {from:addMonths(lm, -5), to:addMonths(lm, -3)}, {from:addMonths(lm, -2), to:lm}],
+    ['y', (lm.slice(5) === '12' ? 'Il ' + lmy + ' e il ' : 'Gennaio-' + ml(lm) + ' ' + lmy + ' e ') + (lmy - 1), {from:(lmy - 1) + '-01', to:addMonths(lm, -12)}, {from:lmy + '-01', to:lm}],
+    ['pick', 'Scegli tu…', null, null]].filter(p => !p[2] || p[2].to >= first); }
+function renderCmp(){
+  const cm = curYM(), first = [...S.tx.map(x => ymOf(x.d)), ...S.rec.map(r => r.from)].sort()[0] || cm, PR = cmpPresets(first), pr = PR.find(p => p[0] === CP.k) || PR[0];
+  if (pr[0] !== CP.k) CP.k = pr[0];
+  if (!CP.A) { const l = addMonths(cm, -1), l2 = addMonths(cm, -2); CP.A = {from:l2 < first ? first : l2, to:l2 < first ? first : l2}; CP.B = {from:l, to:l}; }
+  const clamp = P => { let f = P.from > cm ? cm : P.from, t = P.to > cm ? cm : P.to; if (f > t) [f, t] = [t, f]; return {from:f, to:t}; };
+  const A = clamp(pr[2] || CP.A), B = clamp(pr[3] || CP.B), a = cmpAgg(A), b = cmpAgg(B), avg = a.n !== b.n, K = (r, v) => avg ? v / r.n : v;
+  const lab = P => P.from === P.to ? ymLabel(P.from) + (P.from === cm ? ' (a oggi)' : '') : ymLabel(P.from, {month:'short', year:'numeric'}) + ' – ' + ymLabel(P.to, {month:'short', year:'numeric'}) + (P.to === cm ? ' (a oggi)' : '');
+  const CA = 'var(--cmpa)', CB = 'var(--cmpb)', LA = lab(A), LB = lab(B), inP = (P, L) => (P.from === P.to ? 'a ' : 'in ') + L;
+  const dif = (x, y, up) => { const d = y - x; if (Math.abs(d) < 0.5) return '<span class="muted">uguale</span>'; const c = (d > 0) === up ? 'var(--good)' : 'var(--critical)';
+    return '<span style="color:' + c + '">' + (d > 0 ? '+' : '−') + eur(Math.abs(d)) + (x > 0.5 ? ' (' + (d > 0 ? '+' : '−') + Math.abs(Math.round(d / x * 100)) + '%)' : '') + '</span>'; };
+  const bar = (v, m, c, txt) => '<div class="tgb"><span class="track"><i style="width:' + Math.min(100, Math.max(0, v) / m * 100) + '%;background:' + c + '"></i></span><span class="num small">' + txt + '</span></div>';
+  const pair = (x, y, m, up, fmt) => bar(Math.abs(x), m, CA, (fmt || eur)(x)) + bar(Math.abs(y), m, CB, (fmt || eur)(y) + ' · ' + dif(x, y, up));
+  const legend = '<div class="row small" style="flex-wrap:wrap;gap:6px 14px">' + [[CA, LA], [CB, LB]].map(q => '<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:' + q[0] + ';display:inline-block"></i>' + esc(q[1]) + '</span>').join('') + '</div>';
+  const sv = r => r.inc - r.out, ess = r => r.out - r.disc, row = (n, x, y, m, up) => '<div class="sec" style="gap:4px;margin-top:6px"><b>' + n + '</b>' + pair(x, y, m, up) + '</div>';
+  const none = r => !r.ss.some(s2 => s2.n);
+  let h = '';
+  if (none(a) && none(b)) h = '<div class="card"><p class="small muted" style="margin:0">Nessun movimento in questi periodi.</p></div>';
+  else {
+    const I = [K(a, a.inc), K(b, b.inc)], O = [K(a, a.out), K(b, b.out)], V = [K(a, sv(a)), K(b, sv(b))], m1 = Math.max(1, ...I, ...O, ...V.map(Math.abs));
+    const dO = O[1] - O[0], dV = V[1] - V[0], per = avg ? ' al mese' : '';
+    const words = (none(a) ? '<p class="small muted" style="margin:0">' + esc(inP(A, LA)).replace(/^./, c => c.toUpperCase()) + ' non ci sono movimenti: il confronto mostra solo l\'altro periodo.</p>' : '<p style="margin:0">Rispetto a ' + esc(LA) + ', ' + esc(inP(B, LB)) + ' le uscite sono ' + (Math.abs(dO) < 0.5 ? 'rimaste uguali' : (dO < 0 ? 'scese di ' : 'salite di ') + '<b>' + eur(Math.abs(dO)) + per + '</b>') + ' e il risparmio è ' + (Math.abs(dV) < 0.5 ? 'rimasto uguale' : (dV > 0 ? 'cresciuto di ' : 'sceso di ') + '<b>' + eur(Math.abs(dV)) + per + '</b>') + '.</p>') +
+      (avg ? '<p class="small muted" style="margin:0">I periodi hanno durate diverse (' + a.n + ' e ' + b.n + ' mesi): le cifre sono medie al mese.</p>' : '') +
+      (A.to === cm || B.to === cm ? '<p class="small muted" style="margin:0">Il mese in corso conta i movimenti fino a oggi, senza i programmati.</p>' : '');
+    h += '<div class="card"><span class="label">In sintesi' + (avg ? ' · media al mese' : '') + '</span>' + legend + words + row('Entrate', I[0], I[1], m1, true) + row('Uscite', O[0], O[1], m1, false) + row('Risparmio', V[0], V[1], m1, true) + '</div>';
+    if (a.rate !== null || b.rate !== null) { const pc = v => v === null ? '–' : Math.round(v) + '%', ra = a.rate === null ? 0 : a.rate, rb = b.rate === null ? 0 : b.rate, d = Math.round(rb) - Math.round(ra);
+      h += '<div class="card"><span class="label">Tasso di risparmio</span>' + bar(ra, 100, CA, pc(a.rate)) + bar(rb, 100, CB, pc(b.rate) + (a.rate !== null && b.rate !== null ? ' · <span style="color:' + (d === 0 ? 'var(--muted)' : d > 0 ? 'var(--good)' : 'var(--critical)') + '">' + (d === 0 ? 'uguale' : (d > 0 ? '+' : '−') + Math.abs(d) + ' punti') + '</span>' : '')) + '</div>'; }
+    const E = [K(a, ess(a)), K(b, ess(b))], X = [K(a, a.disc), K(b, b.disc)], m2 = Math.max(1, ...E, ...X), C = [K(a, a.inc - ess(a)), K(b, b.inc - ess(b))];
+    h += '<div class="card"><span class="label">Essenziali ed extra</span>' + row('Spese essenziali', E[0], E[1], m2, false) + row('Extra', X[0], X[1], m2, false) +
+      '<p class="small muted" style="margin:6px 0 0">Capacità di risparmio (entrate meno spese essenziali): ' + eur(C[0]) + ' → <b>' + eur(C[1]) + '</b>' + per + '.</p></div>';
+    const cats = {}; [a, b].forEach(r => Object.entries(r.byCat).forEach(([c, v]) => { cats[c] = Math.max(cats[c] || 0, K(r, v)); }));
+    const top = Object.entries(cats).sort((p, q) => q[1] - p[1]).slice(0, 8).map(e => e[0]);
+    if (top.length) { const m3 = Math.max(1, ...top.map(c => cats[c]));
+      h += '<div class="card"><span class="label">Per categoria' + (avg ? ' · media al mese' : '') + '</span>' + legend + top.map(c => { const k = catOf('out', c);
+        return '<div class="sec" style="gap:4px;margin-top:6px"><span style="display:flex;align-items:center;gap:8px">' + catTile('out', k) + '<b>' + esc(k.n) + '</b></span>' + pair(K(a, a.byCat[c] || 0), K(b, b.byCat[c] || 0), m3, false) + '</div>'; }).join('') + '</div>'; }
+    const ins = {}; [a, b].forEach(r => Object.entries(r.byIn).forEach(([c, v]) => { ins[c] = Math.max(ins[c] || 0, K(r, v)); }));
+    const topI = Object.entries(ins).sort((p, q) => q[1] - p[1]).slice(0, 5).map(e => e[0]);
+    if (topI.length > 1) { const m4 = Math.max(1, ...topI.map(c => ins[c]));
+      h += '<div class="card"><span class="label">Entrate per voce</span>' + topI.map(c => { const k = catOf('in', c);
+        return '<div class="sec" style="gap:4px;margin-top:6px"><span style="display:flex;align-items:center;gap:8px">' + catTile('in', k) + '<b>' + esc(k.n) + '</b></span>' + pair(K(a, a.byIn[c] || 0), K(b, b.byIn[c] || 0), m4, true) + '</div>'; }).join('') + '</div>'; }
+  }
+  const months = []; for (let m = cm; m >= first && months.length < 120; m = addMonths(m, -1)) months.push(m); if (!months.length) months.push(cm);
+  const mopt = sel => months.map(m => '<option value="' + m + '"' + (m === sel ? ' selected' : '') + '>' + ymLabel(m, {month:'long', year:'numeric'}) + '</option>').join('');
+  const pick = CP.k !== 'pick' ? '' : '<div class="card" id="cp-pick"><span class="label">Scegli i due periodi</span>' + [['a', 'Primo periodo', CP.A], ['b', 'Secondo periodo', CP.B]].map(q => '<b class="small">' + q[1] + '</b><div class="grid2"><div class="field"><label for="cp-' + q[0] + 'f">Da</label><select id="cp-' + q[0] + 'f">' + mopt(q[2].from) + '</select></div><div class="field"><label for="cp-' + q[0] + 't">A</label><select id="cp-' + q[0] + 't">' + mopt(q[2].to) + '</select></div></div>').join('') + '<button class="btn" id="cp-ok">Confronta</button></div>';
+  view.innerHTML = '<div class="sec" style="gap:18px">' + demoBar() + '<div class="intro"><h2>Statistiche</h2></div>' + statViews('cmp') +
+    '<div class="field"><label for="cp-k">Confronta</label><select id="cp-k">' + PR.map(p => '<option value="' + p[0] + '"' + (p[0] === CP.k ? ' selected' : '') + '>' + esc(p[1]) + '</option>').join('') + '</select></div>' + pick + h + '</div>';
+  bindDemo();
+  view.querySelector('#cp-k').onchange = e => { CP.k = e.target.value; renderCmp(); };
+  const ok = view.querySelector('#cp-ok'); if (ok) ok.onclick = () => { const g = id => view.querySelector('#' + id).value; CP.A = {from:g('cp-af'), to:g('cp-at')}; CP.B = {from:g('cp-bf'), to:g('cp-bt')}; renderCmp(); };
+}
 function renderStats(){
   const {months, first} = stPeriod();
   const per = months.map(ym => ({ym, s:stats(ym)}));
@@ -4284,20 +4342,23 @@ function pdfPop(kind){
 /* che cosa conta come spesa non essenziale: lo dice l'utente nelle categorie */
 function essText(){ if (essMode() === 'auto') return 'Calcolo automatico, senza segnare niente: in ogni voce è essenziale la tua spesa abituale, cioè quanto spendi in un mese normale dei tuoi ultimi 12 (la spesa di base); quello che va oltre le tue abitudini è extra. Casa, bollette, tasse e assicurazioni sono sempre essenziali. Nei primi mesi, finché lo storico non basta, contano le categorie segnate come non essenziali. Nella revisione mensile puoi dire se la parte in più di una spesa insolita era un extra: l\'app impara.'; const nd = S.cats.out.filter(c => c.disc).map(c => c.n); return 'Non essenziali: ' + (nd.length ? nd.join(', ') : 'nessuna categoria') + ', più le sottocategorie Bar e caffè, Delivery e Pranzo fuori. Ogni categoria si può segnare come essenziale o no in Categorie uscite.'; }
 const pdfLib = () => loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-/* ---------- resoconto PDF di confronto: periodo A e periodo B affiancati, tre livelli; le differenze stanno sui grafici ---------- */
-async function exportCompare(A, B, opt){
-  opt = opt || {}; if (!downloads) return toast('Il salvataggio dei file non è disponibile qui');
-  try { await pdfLib(); } catch(e) { return toast('Non riesco a preparare il PDF in questo momento'); }
-  const LV = {s:1, c:2, a:3}[opt.level] || 2, C2 = LV >= 2, A3 = LV >= 3, ANON = !!opt.anon, doc = new window.jspdf.jsPDF({unit:'mm', format:'a4'}), M = 16, Wd = 210 - 2 * M; let y = 18;
-  const rng = (a, b) => { const o = []; for (let m = a; m <= b; m = addMonths(m, 1)) o.push(m); return o; };
-  const per = P => { const ms = rng(P.from, P.to), ss = ms.map(ym => stats(ym)), r = {ms, ss, inc:0, out:0, disc:0, byCat:{}, byIn:{}, cnt:{}, wd:[0, 0, 0, 0, 0, 0, 0], ext:{}, tags:{}};
+/* somme di un periodo (mesi da P.from a P.to) per i confronti: in app (Confronta) e nel PDF */
+function cmpAgg(P){ const rng = (a, b) => { const o = []; for (let m = a; m <= b; m = addMonths(m, 1)) o.push(m); return o; };
+  const ms = rng(P.from, P.to), ss = ms.map(ym => stats(ym)), r = {ms, ss, inc:0, out:0, disc:0, byCat:{}, byIn:{}, cnt:{}, wd:[0, 0, 0, 0, 0, 0, 0], ext:{}, tags:{}};
     ss.forEach((s2, k) => { r.inc += s2.inc; r.out += s2.out; r.disc += s2.disc; Object.entries(s2.byCat).forEach(([c, a]) => r.byCat[c] = (r.byCat[c] || 0) + a);
       s2.L.forEach(x => { if (x.t === 'in') r.byIn[x.c] = (r.byIn[x.c] || 0) + x.a; else if (x.a > 0) { r.cnt[x.c] = (r.cnt[x.c] || 0) + 1; if (!x.rec) r.wd[(new Date(x.d + 'T12:00').getDay() + 6) % 7] += x.a; if (x.tag) r.tags[x.tag] = (r.tags[x.tag] || 0) + x.a; } });
       if (essMode() === 'auto') Object.entries(essSplit(ms[k]).byCat).forEach(([c, v]) => r.ext[c] = (r.ext[c] || 0) + v.ext); });
     const endM = P.to > curYM() ? curYM() : P.to; r.sv = r.inc - r.out; r.rate = r.inc > 0 ? r.sv / r.inc * 100 : null; r.cap = r.inc - (r.out - r.disc); r.n = ms.length;
     r.days = ms.reduce((t, ym) => t + (ym === curYM() ? new Date().getDate() : new Date(+ym.slice(0, 4), +ym.slice(5), 0).getDate()), 0);
     r.pilB = PILLARS.map(q => pilBalanceAt(q.id, endM)); r.pil = r.pilB.reduce((t, v) => t + v, 0); r.pil0 = PILLARS.reduce((t, q) => t + pilBalanceAt(q.id, addMonths(P.from, -1)), 0);
-    r.emerg = pilBalanceAt('emerg', endM) + pilBalanceAt('liq', endM); r.essM = (r.out - r.disc) / r.n; return r; };
+    r.emerg = pilBalanceAt('emerg', endM) + pilBalanceAt('liq', endM); r.essM = (r.out - r.disc) / r.n; return r; }
+/* ---------- resoconto PDF di confronto: periodo A e periodo B affiancati, tre livelli; le differenze stanno sui grafici ---------- */
+async function exportCompare(A, B, opt){
+  opt = opt || {}; if (!downloads) return toast('Il salvataggio dei file non è disponibile qui');
+  try { await pdfLib(); } catch(e) { return toast('Non riesco a preparare il PDF in questo momento'); }
+  const LV = {s:1, c:2, a:3}[opt.level] || 2, C2 = LV >= 2, A3 = LV >= 3, ANON = !!opt.anon, doc = new window.jspdf.jsPDF({unit:'mm', format:'a4'}), M = 16, Wd = 210 - 2 * M; let y = 18;
+  const rng = (a, b) => { const o = []; for (let m = a; m <= b; m = addMonths(m, 1)) o.push(m); return o; };
+  const per = cmpAgg;
   const a = per(A), b = per(B), avg = a.n !== b.n, K = (r, v) => avg ? v / r.n : v;
   const E = n => ANON ? '••• €' : (n < 0 ? '-' : '') + fmtN(Math.abs(n), 2) + ' €', E0 = n => ANON ? '•••' : (n < 0 ? '-' : '') + fmtN(Math.abs(n)) + ' €', P = (x, t) => t ? Math.round(x / t * 100) + '%' : '–';
   const pct = (va, vb) => Math.abs(vb - va) < 0.5 ? '=' : va > 0.5 ? (vb >= va ? '+' : '') + Math.round((vb - va) / va * 100) + '%' : 'nuova';
@@ -4909,7 +4970,7 @@ function postRender(){
 /* scorrimento laterale tra le sezioni principali: la pagina segue il dito */
 (function(){
   let x0 = null, y0 = null, t0 = 0, dx = 0, lock = null, skip = false, busy = false;
-  const SUB = {missions:'gym', learn:'gym', an:'stats'}, cur = () => SUB[R.screen] || R.screen, order = () => TABS.map(t => t[0]), reset = () => { view.style.transition = ''; view.style.transform = ''; view.style.opacity = ''; };
+  const SUB = {missions:'gym', learn:'gym', an:'stats', cmp:'stats'}, cur = () => SUB[R.screen] || R.screen, order = () => TABS.map(t => t[0]), reset = () => { view.style.transition = ''; view.style.transform = ''; view.style.opacity = ''; };
   view.addEventListener('touchstart', e => { if (busy) return; const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = 0; lock = null; skip = !!e.target.closest('.hscroll, input, textarea, select, .carousel, .disc, .psheet') || order().indexOf(cur()) < 0; }, {passive:true});
   view.addEventListener('touchmove', e => {
     if (x0 === null || skip) return; const t = e.touches[0]; dx = t.clientX - x0; const dy = t.clientY - y0;

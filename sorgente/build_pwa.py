@@ -18,8 +18,7 @@ open(D+'fonts/fonts.css','w').write(open(P+'fontface.css').read())
 rep("loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')","loadScript('vendor/jspdf.umd.min.js')")
 # lettore degli scontrini incluso (vendor/ocr), attivo solo nell'app installata
 rep("const OCR_PATH = '';","const OCR_PATH = 'vendor/ocr/';")
-# link dell'app = indirizzo del sito
-rep("APP_URL = 'https://claude.ai/artifact/SKGYXcdzEhsYz7Btngm8hq'","APP_URL = window.B4FNative ? 'https://buddy4free.github.io/risparmio/' : location.origin + location.pathname.replace(/index\\.html$/, '')")
+# link dell'app: APP_URL (Play Store) e WEB_URL (sito) sono già nel sorgente dal 15/12/2026
 rep('value="https://claude.ai/artifact/SKGYXcdzEhsYz7Btngm8hq"','value="\' + APP_URL + \'"')
 rep("Per invitare un amico, condividi l\\'app dal menu Condividi di questa pagina, poi mandagli il link. Ognuno vede solo i propri dati.","Per invitare un amico mandagli questo link. Ognuno vede solo i propri dati, salvati sul proprio telefono.")
 # salvataggio file senza la piattaforma claude.ai

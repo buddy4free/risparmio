@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612160125">
+<meta name="b4f-build" content="202612170849">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-h8u+QWkahwYJuLIdtJK3EexIW7IugINVsEBoRvCzqqY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZhgW3DeITcHEoGjPuP9rXA0AJXn5LZ0hGpBkrO52850='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -1798,7 +1798,7 @@ function bindMonth(){ view.querySelector('#m-prev').onclick = () => { viewYM = a
 const VIDEO_SHORT = '', VIDEO_LONG = '';
 const ideaMail = () => 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Un suggerimento per Buddy4Free Risparmio') + '&body=' + encodeURIComponent('Ciao Lorenzo,\n\nti suggerisco:\n\n\n(Telefono e versione Android, se vuoi: )');
 const videoLinks = () => !VIDEO_SHORT && !VIDEO_LONG ? '' : '<div class="vlinks"><span class="label">Guarda come funziona</span><div class="row">' + (VIDEO_SHORT ? '<a class="btn sm ghost" href="' + VIDEO_SHORT + '" target="_blank" rel="noopener">' + ic('play') + 'In 1 minuto</a>' : '') + (VIDEO_LONG ? '<a class="btn sm ghost" href="' + VIDEO_LONG + '" target="_blank" rel="noopener">' + ic('play') + 'Guida completa</a>' : '') + '</div></div>';
-const YT_URL = 'https://www.youtube.com/@Buddy4Free', APP_URL = window.B4FNative ? 'https://buddy4free.github.io/risparmio/' : location.origin + location.pathname.replace(/index\.html$/, ''), DONATE_URL = '';
+const YT_URL = 'https://www.youtube.com/@Buddy4Free', APP_URL = 'https://play.google.com/store/apps/details?id=com.buddy4free.risparmio', WEB_URL = 'https://buddy4free.github.io/risparmio/', DONATE_URL = '';
 function supportHTML(){
   return '<p>Questa app è <b class="y">gratuita</b>, senza pubblicità e senza abbonamenti, come tutto quello che nasce da Buddy4Free.</p>' +
     '<p class="muted">Usala, e falla girare a chi pensi ne abbia bisogno: un amico che vuole mettere ordine nei conti, un familiare, un collega.</p>' +
@@ -1808,14 +1808,14 @@ function supportHTML(){
     '<button class="btn ghost" data-share>' + ic('users') + 'Condividi l\'app</button>' +
     (DONATE_URL ? '<a class="btn ghost" href="' + DONATE_URL + '" target="_blank" rel="noopener">' + ic('heart') + 'Fai una donazione</a>' : '') + '</div>';
 }
-function bindShare(root){ root.querySelectorAll('[data-share]').forEach(b => b.onclick = () => { const d = {title:'Buddy4Free Risparmio', text:'Un\'app gratuita per tenere sotto controllo i soldi e risparmiare. Te la consiglio!', url:APP_URL};
-  if (navigator.share) navigator.share(d).catch(() => {}); else (navigator.clipboard ? navigator.clipboard.writeText(d.text + ' ' + d.url) : Promise.reject()).then(() => toast('Link copiato: incollalo dove vuoi')).catch(() => toast(d.url)); }); }
+function bindShare(root){ root.querySelectorAll('[data-share]').forEach(b => b.onclick = () => { const d = {title:'Buddy4Free Risparmio', text:'Un\'app gratuita per tenere sotto controllo i soldi e risparmiare. Te la consiglio! Android (Play Store): ' + APP_URL + ' · iPhone (da Safari): ' + WEB_URL};
+  if (navigator.share) navigator.share(d).catch(() => {}); else (navigator.clipboard ? navigator.clipboard.writeText(d.text) : Promise.reject()).then(() => toast('Link copiato: incollalo dove vuoi')).catch(() => toast(APP_URL)); }); }
 function renderSupport(){
   view.innerHTML = '<div class="sec" style="gap:18px">' + backBtn('Home', {screen:'home'}) + '<div class="intro"><span class="marker y" style="font-size:1.1rem">Tutto gratis</span><h2>Sostieni Buddy4Free</h2></div><div class="card supcard">' + supportHTML() + '</div></div>';
   bindShare(view);
 }
-/* una volta al mese, mai nei primi 3 giorni. SPENTO finché l'app non è pubblica (Lorenzo, 2/12/2026): rimettere true all'uscita pubblica */
-const SUPPORT_POP = false;
+/* una volta al mese, mai nei primi 3 giorni. Spento dal 2/12/2026 al test chiuso, riacceso per l'uscita pubblica (15/12/2026) */
+const SUPPORT_POP = true;
 function supportPopup(){
   if (!SUPPORT_POP) return;
   const now = today(); S.since = S.since || now;
@@ -1997,6 +1997,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
+  {k:'n1712-pubblica', d:'2026-12-17', t:'L\'app ora è pubblica', x:'Buddy4Free Risparmio è sul Play Store per tutti: grazie a chi l\'ha provata in questi mesi! Se vuoi farla conoscere, «Condividi l\'app» manda il link del Play Store per Android e quello della versione web per iPhone.', go:{screen:'support'}, el:'[data-share]', h:'Tocca per mandare i due link.'},
   {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo e quando il fondo di emergenza sarebbe pieno con mesi come questo. In Home e in Statistiche la previsione del mese conta tutti i movimenti programmati; prima che arrivi lo stipendio compare «Stipendio in arrivo» invece del rosso.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
   {k:'n2611-cerchio', d:'2026-11-23', t:'Grafici a cerchio più chiari', x:'Ogni voce ha il nome accanto con una freccia. Tocca uno spicchio: al centro vedi importo e percentuale, sotto «Movimenti» e «Dettaglio» aprono una finestra solo per quella voce. Si apre anche «Altro».', go:{screen:'stats'}, el:'.donut svg:has(circle[data-dk])', h:'Tocca uno spicchio, poi «Movimenti» o «Dettaglio». Trascinando sull\'anello il cerchio gira.'},
   {k:'n2611-barre', d:'2026-11-23', t:'Categorie a colpo d\'occhio', x:'In Home, in «Dove vanno i tuoi soldi», tocca una categoria: si apre la finestra veloce con l\'andamento del mese, i suoi movimenti e come si divide.', go:{screen:'home'}, el:'.catscroll .hbar[data-dnp]', h:'Tocca una categoria per aprire la finestra veloce.'},

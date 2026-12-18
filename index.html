@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="b4f-build" content="202612181943">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HSHNCTcq+Ngfxv8YUSPYwVgFkL43lY900i8U5r9Ljbs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R1ReJqeBqYyFL0ih9hX1Etq59FgMPYxsVXnPtRx7SeU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -1997,7 +1997,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
-  {k:'n1612-confronta', d:'2026-12-17', t:'Confronta due periodi', x:'In Statistiche c\'è la nuova vista «Confronta»: il mese scorso con quello prima o con lo stesso mese dell\'anno prima, gli ultimi 3 mesi con i 3 prima, l\'anno con l\'anno scorso, oppure due periodi a scelta. Entrate, uscite, risparmio, essenziali ed extra e categorie affiancati, con la differenza accanto a ogni barra. Se i periodi hanno durate diverse, le cifre sono medie al mese.', go:{screen:'stats'}, el:'[data-view="cmp"]', h:'Tocca «Confronta».'},
+  {k:'n1612-confronta', d:'2026-12-17', t:'Confronta due periodi', x:'In Statistiche c\'è la nuova vista «Confronta»: il mese scorso con quello prima o con lo stesso mese dell\'anno prima, gli ultimi 3 mesi con i 3 prima, l\'anno con l\'anno scorso, oppure due periodi a scelta. Entrate, uscite, risparmio, essenziali ed extra e categorie affiancati, con la differenza accanto a ogni barra; scorrendo la scheda delle categorie trovi anche un cerchio per ciascun periodo. Se i periodi hanno durate diverse, le cifre sono medie al mese.', go:{screen:'stats'}, el:'[data-view="cmp"]', h:'Tocca «Confronta».'},
   {k:'n1712-pubblica', d:'2026-12-17', t:'L\'app ora è pubblica', x:'Buddy4Free Risparmio è sul Play Store per tutti: grazie a chi l\'ha provata in questi mesi! Se vuoi farla conoscere, «Condividi l\'app» manda il link del Play Store per Android e quello della versione web per iPhone.', go:{screen:'support'}, el:'[data-share]', h:'Tocca per mandare i due link.'},
   {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo e quando il fondo di emergenza sarebbe pieno con mesi come questo. In Home e in Statistiche la previsione del mese conta tutti i movimenti programmati; prima che arrivi lo stipendio compare «Stipendio in arrivo» invece del rosso.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
   {k:'n2611-cerchio', d:'2026-11-23', t:'Grafici a cerchio più chiari', x:'Ogni voce ha il nome accanto con una freccia. Tocca uno spicchio: al centro vedi importo e percentuale, sotto «Movimenti» e «Dettaglio» aprono una finestra solo per quella voce. Si apre anche «Altro».', go:{screen:'stats'}, el:'.donut svg:has(circle[data-dk])', h:'Tocca uno spicchio, poi «Movimenti» o «Dettaglio». Trascinando sull\'anello il cerchio gira.'},
@@ -3191,8 +3191,12 @@ function renderCmp(){
     const cats = {}; [a, b].forEach(r => Object.entries(r.byCat).forEach(([c, v]) => { cats[c] = Math.max(cats[c] || 0, K(r, v)); }));
     const top = Object.entries(cats).sort((p, q) => q[1] - p[1]).slice(0, 8).map(e => e[0]);
     if (top.length) { const m3 = Math.max(1, ...top.map(c => cats[c]));
-      h += '<div class="card"><span class="label">Per categoria' + (avg ? ' · media al mese' : '') + '</span>' + legend + top.map(c => { const k = catOf('out', c);
-        return '<div class="sec" style="gap:4px;margin-top:6px"><span style="display:flex;align-items:center;gap:8px">' + catTile('out', k) + '<b>' + esc(k.n) + '</b></span>' + pair(K(a, a.byCat[c] || 0), K(b, b.byCat[c] || 0), m3, false) + '</div>'; }).join('') + '</div>'; }
+      const bars = legend + top.map(c => { const k = catOf('out', c);
+        return '<div class="sec" style="gap:4px;margin-top:6px"><span style="display:flex;align-items:center;gap:8px">' + catTile('out', k) + '<b>' + esc(k.n) + '</b></span>' + pair(K(a, a.byCat[c] || 0), K(b, b.byCat[c] || 0), m3, false) + '</div>'; }).join('');
+      /* un cerchio per periodo, nella stessa scheda a scorrimento (barre ↔ cerchi), come nelle altre schede delle statistiche */
+      const ring = (r, col, L) => { const rows = Object.entries(r.byCat).filter(e => e[1] > 0).sort((p, q) => q[1] - p[1]).map(([c, v]) => { const k = catOf('out', c); return {n:k.n, v:K(r, v), c:catColor('out', k), id:c}; }), tot = rows.reduce((t2, x) => t2 + x.v, 0);
+        return '<span class="small" style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:' + col + ';display:inline-block"></i><b>' + esc(L) + '</b>' + (avg ? ' · media al mese' : '') + '</span>' + (tot > 0 ? donutHTML(rows, tot) : '<p class="small muted">Nessuna uscita nel periodo.</p>'); };
+      h += '<div class="card" id="cp-cat"><div class="spread"><span class="label">Per categoria' + (avg ? ' · media al mese' : '') + '</span><span class="small muted">barre ↔ cerchi</span></div><div class="carousel"><div class="slide">' + bars + '</div><div class="slide">' + ring(a, CA, LA) + '</div><div class="slide">' + ring(b, CB, LB) + '</div></div><div class="dots"><i class="on"></i><i></i><i></i></div></div>'; }
     const ins = {}; [a, b].forEach(r => Object.entries(r.byIn).forEach(([c, v]) => { ins[c] = Math.max(ins[c] || 0, K(r, v)); }));
     const topI = Object.entries(ins).sort((p, q) => q[1] - p[1]).slice(0, 5).map(e => e[0]);
     if (topI.length > 1) { const m4 = Math.max(1, ...topI.map(c => ins[c]));
@@ -3204,7 +3208,7 @@ function renderCmp(){
   const pick = CP.k !== 'pick' ? '' : '<div class="card" id="cp-pick"><span class="label">Scegli i due periodi</span>' + [['a', 'Primo periodo', CP.A], ['b', 'Secondo periodo', CP.B]].map(q => '<b class="small">' + q[1] + '</b><div class="grid2"><div class="field"><label for="cp-' + q[0] + 'f">Da</label><select id="cp-' + q[0] + 'f">' + mopt(q[2].from) + '</select></div><div class="field"><label for="cp-' + q[0] + 't">A</label><select id="cp-' + q[0] + 't">' + mopt(q[2].to) + '</select></div></div>').join('') + '<button class="btn" id="cp-ok">Confronta</button></div>';
   view.innerHTML = '<div class="sec" style="gap:18px">' + demoBar() + '<div class="intro"><h2>Statistiche</h2></div>' + statViews('cmp') +
     '<div class="field"><label for="cp-k">Confronta</label><select id="cp-k">' + PR.map(p => '<option value="' + p[0] + '"' + (p[0] === CP.k ? ' selected' : '') + '>' + esc(p[1]) + '</option>').join('') + '</select></div>' + pick + h + '</div>';
-  bindDemo();
+  bindDemo(); bindCarousels();
   view.querySelector('#cp-k').onchange = e => { CP.k = e.target.value; renderCmp(); };
   const ok = view.querySelector('#cp-ok'); if (ok) ok.onclick = () => { const g = id => view.querySelector('#' + id).value; CP.A = {from:g('cp-af'), to:g('cp-at')}; CP.B = {from:g('cp-bf'), to:g('cp-bt')}; renderCmp(); };
 }

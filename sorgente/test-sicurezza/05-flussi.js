@@ -113,6 +113,7 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => { CP = {k:'m1'}; nav({screen:'cmp'}); }); await p.waitForTimeout(300);
   const cmp1 = await p.evaluate(() => { const lm = addMonths(curYM(), -1), t = document.getElementById('view').innerText; return {t:t.slice(0, 400), ok:t.includes('Rispetto a') && t.includes(eur(stats(lm).out)) && t.includes(eur(stats(addMonths(lm, -1)).out)), k:[...document.querySelectorAll('#cp-k option')].map(o => o.value)}; });
   ok('Confronta: mese scorso e quello prima con le cifre giuste', cmp1.ok, JSON.stringify(cmp1));
+  ok('Confronta: per categoria barre e un cerchio per periodo', await p.evaluate(() => document.querySelectorAll('#cp-cat .slide').length === 3 && document.querySelectorAll('#cp-cat .donut').length === 2), '');
   for (const k of cmp1.k) { await p.selectOption('#cp-k', k); await p.waitForTimeout(200); }
   await p.evaluate(() => { const l = addMonths(curYM(), -1); CP = {k:'pick', A:{from:addMonths(l, -2), to:l}, B:{from:curYM(), to:curYM()}}; nav({screen:'cmp'}); }); await p.waitForTimeout(300);
   ok('Confronta: periodi di durata diversa in media al mese', await p.evaluate(() => document.getElementById('view').innerText.includes('medie al mese')), '');

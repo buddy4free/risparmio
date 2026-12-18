@@ -1,7 +1,7 @@
 # Buddy4Free Risparmio · regole di lavoro
 
-## Fase attuale: test chiuso con tester reali (dal 26/10/2026)
-L'app è installata dai tester tramite Play Store (test chiuso) e usa i loro dati veri.
+## Fase attuale: app pubblica sul Play Store (dal 17/12/2026; test chiuso con tester reali dal 26/10/2026)
+L'app è installata dai tester e dagli utenti tramite Play Store (produzione; il test chiuso resta attivo) e usa i loro dati veri.
 Ogni modifica pubblicata sul sito arriva **subito** a tutti i tester.
 
 Prima di qualsiasi modifica sostanziale (dati salvati, calcoli, struttura delle schermate, flussi, notifiche, backup, PIN, pacchetto Android):
@@ -45,7 +45,7 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Da rifinire: grafici, illustrazioni, PDF, immagini della guida anche in versione chiara. Prova di riferimento: script `light.js` nello scratchpad della sessione del 27/10.
 
 ## Da fare prima dell'uscita pubblica
-- Riattivare l'invito a iscriversi al canale (pop-up mensile "Sostieni" e pop-up iniziale "Tutto gratis"): `SUPPORT_POP = true` in `sorgente/fin-app.html` (spento da Lorenzo il 2/12/2026 finché l'app non è pubblica).
+- FATTO il 17/12/2026 (app pubblica sul Play Store, produzione approvata il 15/12): inviti al canale riattivati (`SUPPORT_POP = true`); `APP_URL` = pagina Play Store, `WEB_URL` = versione web per iPhone; "Condividi l'app" manda entrambi i link. Testi dell'uscita in `store/USCITA.md`.
 - Copia locale (service worker): tenere caratteri, libreria PDF, icone e motore scontrini in una cache stabile, per non riscaricarli a ogni aggiornamento. Rimandato perché tocca il meccanismo degli aggiornamenti: va provato bene, compreso il passaggio dalla versione precedente.
 - Soluzione Android definitiva, non legata al browser (vedi `store/ANDROID.md`). DECISO il 28/10/2026: app Android con WebView di sistema che contiene il codice di oggi (niente riscrittura, niente Chrome/Samsung Internet), notifiche native, e aggiornamenti "ibridi": le schermate si aggiornano dal sito come ora ma l'app accetta un aggiornamento solo se firmato da Lorenzo; dal Play Store passano solo le modifiche alla parte nativa. Fasi: 1) pacchetto di prova con nome diverso (convive con l'app dei tester); 2) funzioni native (notifiche, file, fotocamera, barre di sistema, avvio; passi giornalieri letti da Health Connect, solo lettura e solo sul telefono, con dichiarazione dati salute in Play Console e riga nell'informativa: chiesto il 28/10/2026; verificare se Garmin scrive su Health Connect); 3) trasloco guidato dei dati; 4) versione finale con il nome di sempre, solo DOPO la fine del test chiuso e dei suggerimenti dei tester.
 - App definitiva, come fare le prove (deciso con Lorenzo il 10/11/2026, si parte la settimana dopo per avere il contatore pieno): fasi 1-3 con un APK di prova (nome e pacchetto diversi, chiave di prova) compilato da un workflow GitHub, scaricato da Lorenzo e installato a mano sul Samsung S23 della compagna (Android recente). Niente Play Store né Play Console in queste fasi; il telefono aziendale di Lorenzo non accetta APK. Prova del trasloco: dati inseriti nel sito aperto in Chrome sul S23, poi trasloco nell'APK. Fase 4 con l'account di Lorenzo: test interno dell'app di sempre, poi test chiuso, poi produzione. Priorità all'app definitiva rispetto alla richiesta di produzione (che si fa a test finito, il 12/11 circa).

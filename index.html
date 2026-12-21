@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612211946">
+<meta name="b4f-build" content="202612212004">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xokWfQisnHTfvoX3Edq2UGhGXjbgG2RgN90/B5t7lDM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S8usg0gdN8aIqYrZfmTwbzTun0Qbs4uc6hG/qwrADD8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -845,7 +845,7 @@ if (window.top !== window.self) { try { top.location = location.href; } catch(e)
   box.querySelector('#sf-copy').onclick = async () => { try { await navigator.clipboard.writeText(info); box.querySelector('#sf-copy').textContent = 'Copiato'; } catch(e) { box.querySelector('#sf-copy').textContent = 'Non riesco a copiare: fai uno screenshot dei dettagli qui sotto'; } };
   if (!pin) box.querySelector('#sf-save').onclick = async () => { let raw = null; try { raw = localStorage.getItem('b4f-finanza-v1'); } catch(e) {}
     if (!raw) return box.querySelector('#sf-save').textContent = 'Nessun dato da salvare';
-    try { const d = JSON.parse(raw); d.app = 'buddy4free-risparmio'; d.exported = new Date().toISOString(); raw = JSON.stringify(d); } catch(e) {}
+    try { const d = JSON.parse(raw); delete d.lock; d.app = 'buddy4free-risparmio'; d.exported = new Date().toISOString(); raw = JSON.stringify(d); } catch(e) {}
     const name = 'buddy4free-copia-sicurezza-' + new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-') + '.json', file = new File([raw], name, {type:'application/json'});
     /* app Android: la copia va direttamente in Download/Buddy4Free */
     if (window.B4FNative && window.B4FNative.saveFile) { try { window.B4FNative.saveFile('sicura', name, 'application/json', btoa(unescape(encodeURIComponent(raw)))); box.querySelector('#sf-save').textContent = 'Copia salvata in Download/Buddy4Free'; } catch(e) { box.querySelector('#sf-save').textContent = 'Non riesco a salvare la copia'; } return; }
@@ -1240,6 +1240,14 @@ function clean(o, k, free){
   if (typeof o === 'number' && !isFinite(o)) return 0;
   return o;
 }
+/* parti vuote o di un tipo sbagliato (file rovinato o modificato a mano): si riparte dal valore iniziale di quella parte; non si scarta mai un elemento che contiene qualcosa */
+const ISOBJ = v => !!v && typeof v === 'object' && !Array.isArray(v);
+function sane(d){ const F0 = Object.assign(freshState(), {debts:[], dues:[], xfers:[], dueCuts:[], mis:{active:{}, done:[]}, learn:{}, wbi:{}, est:{out:0}, ess:{}});
+  Object.keys(F0).forEach(k => { const b = F0[k]; if (!(k in d) || !b || typeof b !== 'object' || k === 'cats') return; if (Array.isArray(b) ? !Array.isArray(d[k]) : !ISOBJ(d[k])) d[k] = b; });
+  ['tx', 'rec', 'goals', 'moves', 'debts', 'dues', 'xfers'].forEach(k => { if (Array.isArray(d[k])) d[k] = d[k].filter(x => x != null); });
+  if (d.mis) { if (!ISOBJ(d.mis.active)) d.mis.active = {}; if (!Array.isArray(d.mis.done)) d.mis.done = []; } if (d.gym && !Array.isArray(d.gym.log)) d.gym.log = [];
+  ['newsSeen', 'discX', 'catDel', 'subDel'].forEach(k => { if (k in d && !Array.isArray(d[k])) delete d[k]; });
+  return d; }
 function migrate(){
   ['in','out'].forEach(t => { const D = t === 'in' ? DEF_IN : DEF_OUT; const cd = S.catDel || [], sd = S.subDel || []; D.forEach(d => { if (cd.includes(t + ':' + d.id)) return; const c = S.cats[t].find(x => x.id === d.id); if (!c) S.cats[t].push(t === 'out' ? {...d, subs:d.subs.filter(sb => !sd.includes(t + ':' + d.id + ':' + sb))} : {...d}); else { if (d.g && !c.gx) c.g = d.g; if (d.disc && !c.gx) c.disc = true; if (d.subs) d.subs.forEach(sb => { c.subs = c.subs || []; if (!c.subs.includes(sb) && !sd.includes(t + ':' + d.id + ':' + sb)) c.subs.push(sb); }); } }); });
   S.cats.out.forEach(c => { if (!c.g) c.g = c.id === 'famiglia' ? 'famiglia' : c.id === 'finanza' ? 'finanza' : 'altro'; });
@@ -1257,7 +1265,7 @@ function migrate(){
     const pp = (Array.isArray(S.pays) ? S.pays : []).filter(P => P && typeof P === 'object' && +P.net > 0).slice(0, 6).map(payNorm); S.pays = pp; } catch(e) { if (!Array.isArray(S.pays)) S.pays = []; /* in caso di errore non si cancella mai niente */ }
   try { if (S.tagDefs !== undefined) S.tagDefs = (Array.isArray(S.tagDefs) ? S.tagDefs : []).filter(d => d && typeof d.n === 'string' && d.n.trim()).slice(0, 200).map(d => { const o = {n:d.n.trim().slice(0, 40)}; if (/^\d{4}-\d{2}-\d{2}$/.test(d.from || '')) o.from = d.from; if (/^\d{4}-\d{2}-\d{2}$/.test(d.to || '')) o.to = d.to; return o; }); } catch(e) {}
 }
-try { const raw = localStorage.getItem(LS_KEY); if (raw) { S = Object.assign(freshState(), clean(JSON.parse(raw))); migrate(); } } catch(e) {}
+try { const raw = localStorage.getItem(LS_KEY); if (raw) { S = Object.assign(freshState(), sane(clean(JSON.parse(raw)))); migrate(); } } catch(e) {}
 let R = S.setup ? {screen:'home'} : {screen:'welcome'};
 try { if (!localStorage.getItem('b4f-first')) localStorage.setItem('b4f-first', new Date().toISOString()); localStorage.setItem('b4f-opens', String(+(localStorage.getItem('b4f-opens') || 0) + 1)); } catch(e) {}
 /* riaprendo l'app torni dove eri (entro 2 ore) */
@@ -1292,9 +1300,11 @@ const saveNow = () => { if (savePending) save(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); }); window.addEventListener('pagehide', saveNow);
 /* app Android: una copia dei dati in un file che il backup automatico di Android salva (cifrato) nell'account Google dell'utente */
 let copiaT = 0;
+/* i dati che escono dall'app (backup, copia automatica, trasloco): senza il blocco, perché dall'impronta di un PIN corto si può risalire al PIN; al ripristino vale comunque il blocco del telefono */
+function dataOut(){ const d = Object.assign({app:'buddy4free-risparmio', exported:new Date().toISOString()}, S); delete d.lock; return d; }
 function copiaSoon(){ if (!(window.B4FNative && window.B4FNative.copiaSalva)) return; clearTimeout(copiaT); copiaT = setTimeout(() => { try {
-  if (S.setup && !S.demo) window.B4FNative.copiaSalva(JSON.stringify(Object.assign({app:'buddy4free-risparmio', exported:new Date().toISOString()}, S))); } catch(e) {} }, 3000); }
-document.addEventListener('visibilitychange', () => { if (document.hidden && copiaT) { clearTimeout(copiaT); copiaT = 0; try { if (S.setup && !S.demo && window.B4FNative && window.B4FNative.copiaSalva) window.B4FNative.copiaSalva(JSON.stringify(Object.assign({app:'buddy4free-risparmio', exported:new Date().toISOString()}, S))); } catch(e) {} } });
+  if (S.setup && !S.demo) window.B4FNative.copiaSalva(JSON.stringify(dataOut())); } catch(e) {} }, 3000); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && copiaT) { clearTimeout(copiaT); copiaT = 0; try { if (S.setup && !S.demo && window.B4FNative && window.B4FNative.copiaSalva) window.B4FNative.copiaSalva(JSON.stringify(dataOut())); } catch(e) {} } });
 function save(){
   savePending = false; S.savedAt = Date.now(); remSync();
   try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e) {}
@@ -1861,14 +1871,14 @@ function renderTrasloco(){
       '<p class="small muted" style="margin:0">I dati vanno direttamente dal telefono alla nuova app, senza passare da internet.</p><button class="btn wide" id="tr-share">' + ic('repeat') + ' Manda i dati alla nuova app</button><button class="textlink small" id="tr-file" style="align-self:flex-start">Non compare la nuova app? Salva un file</button></div>' +
       '<p class="small muted" style="margin:0">Qui i dati restano come sono: puoi continuare a usare quest\'app finché la nuova non ti convince.</p>'
       : '<div class="note">In questa app non ci sono dati da portare' + (S.demo ? ' (stai guardando i dati di esempio)' : '') + '.</div>') + '</div>';
-  const raw = () => JSON.stringify(Object.assign({app:'buddy4free-risparmio', exported:new Date().toISOString()}, S)), name = 'buddy4free-trasloco-' + today() + '.txt';
+  const raw = () => JSON.stringify(dataOut()), name = 'buddy4free-trasloco-' + today() + '.txt';
   const sh = view.querySelector('#tr-share'); if (sh) sh.onclick = async () => { const f = new File([raw()], name, {type:'text/plain'});
     try { if (navigator.canShare && navigator.canShare({files:[f]})) { await navigator.share({files:[f], title:'Buddy4Free Risparmio'}); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
     toast('Qui la condivisione non funziona: salvo un file'); view.querySelector('#tr-file').click(); };
   const tf = view.querySelector('#tr-file'); if (tf) tf.onclick = async () => { try { await downloads.save({filename:name, data:raw()}); catPop('<b style="font-size:1.1rem">File salvato</b><p class="small" style="margin:0">Ora apri la nuova app e tocca <b>Ho un file di backup</b>: scegli <b>' + name + '</b> nella cartella Download.</p><p class="small muted" style="margin:0">Il file non ha password: dopo il trasloco puoi cancellarlo.</p><button class="btn" data-x style="width:100%">Ho capito</button>', () => {}, true); } catch(e) { if (e && e.code !== 'declined') toast('Non è stato possibile salvare il file'); } };
 }
 /* dati arrivati da un'altra app con Condividi (trasloco): stessa conferma del ripristino da file */
-window.__b4fImport = text => { try { if (!termsOK()) acceptTerms(); importBackup(new File([text], 'trasloco.json', {type:'application/json'})); } catch(e) { toast('Questi dati non si leggono'); } };
+window.__b4fImport = text => { if (document.getElementById('lock')) { lockQ = () => window.__b4fImport(text); return; } try { if (!termsOK()) acceptTerms(); importBackup(new File([text], 'trasloco.json', {type:'application/json'})); } catch(e) { toast('Questi dati non si leggono'); } };
 let SU = {};
 const SETUP_STEPS = 4;
 /* guida: un giro a schede con le immagini vere dell'app. Si resta nella guida finché non la chiudi:
@@ -2510,7 +2520,7 @@ const fxTxt = fx => fxNum(fx.a) + ' ' + fx.c;
 function fxCache(){ try { return JSON.parse(localStorage.getItem('b4f-fx') || '{}') || {}; } catch(e) { return {}; } }
 async function fxRate(c, d){ const C = fxCache(), key = c + ':' + d; if (C[key]) return C[key];
   const r = await fetch(FX_API + (d >= today() ? 'latest' : d) + '?base=' + c + '&symbols=EUR', {cache:'no-store'}); if (!r.ok) throw new Error('cambio');
-  const j = await r.json(), v = {r:+(j.rates || {}).EUR, d:j.date || d}; if (!(v.r > 0)) throw new Error('cambio');
+  const j = await r.json(), v = {r:+(j.rates || {}).EUR, d:/^\d{4}-\d{2}-\d{2}$/.test(j.date) ? j.date : d}; if (!(v.r > 0)) throw new Error('cambio');
   const N = {}; Object.keys(C).slice(-60).forEach(k => N[k] = C[k]); N[key] = v; N['last:' + c] = v; try { localStorage.setItem('b4f-fx', JSON.stringify(N)); } catch(e) {} return v; }
 function fxLoad(){ if (!F || F.cur === 'EUR' || F.fxm) return; const c = F.cur, d = F.d; F.fxr = null; F.fxw = true; fxShow();
   fxRate(c, d).then(v => { if (!F || F.cur !== c || F.fxm) return; F.fxr = v.r; F.fxd = v.d; F.fxold = false; F.fxw = false; fxShow(); })
@@ -3436,7 +3446,7 @@ function remNative(){ if (!nativeRem()) return; try { const on = S.remOn || {}, 
   const skip = {track:S.tx.some(x => x.d === t) ? t : '', quiz:(S.qd || {}).last === t ? t : '', gym:gd.doneToday ? t : ''};
   window.B4FNative.setReminders(JSON.stringify({list, skip})); } catch(e) {} }
 /* toccando una notifica si apre la schermata giusta */
-window.__b4fGo = id => { const to = {track:{screen:'tx'}, quiz:{screen:'learn'}, gym:{screen:'gym'}, review:{screen:'review'}, steps:{screen:'well'}, pause:{screen:'well'}, breath:{screen:'breath'}, privacy:{screen:'privacy'}}[id]; if (to && (S.setup || id === 'privacy')) nav(to); };
+window.__b4fGo = id => { const to = {__proto__:null, track:{screen:'tx'}, quiz:{screen:'learn'}, gym:{screen:'gym'}, review:{screen:'review'}, steps:{screen:'well'}, pause:{screen:'well'}, breath:{screen:'breath'}, privacy:{screen:'privacy'}}[id]; if (to && (S.setup || id === 'privacy')) nav(to); };
 /* passi da Health Connect (Samsung Health, Garmin…): solo nell'app Android, solo lettura, i numeri restano sul telefono */
 const hcCan = () => !!(window.B4FNative && window.B4FNative.stepsStatus);
 window.__b4fSteps = r => { try {
@@ -4834,7 +4844,7 @@ function exportBackup(){
     '<div class="field"><label for="bk-p1">Password</label><input id="bk-p1" type="password" autocomplete="new-password" placeholder="Almeno 6 caratteri"></div><div class="field"><label for="bk-p2">Ripeti la password</label><input id="bk-p2" type="password" autocomplete="new-password"></div><p class="small" id="bk-msg" role="alert" style="margin:0;min-height:1.2em"></p>' +
     '<p class="small" style="margin:0;color:var(--warn)">Segnatela: se la dimentichi il backup non si può più aprire, nemmeno da noi.</p>' +
     '<div class="row" style="flex-wrap:wrap"><button class="btn" id="bk-enc">' + ic('shield') + 'Salva protetto</button><button class="btn ghost" id="bk-plain">Salva senza password</button></div><button class="textlink" data-x style="align-self:flex-start">Annulla</button>', (o, close) => {
-    const go = async pw => { const raw = JSON.stringify(Object.assign({app:'buddy4free-risparmio', exported:new Date().toISOString()}, S));
+    const go = async pw => { const raw = JSON.stringify(dataOut());
       try { const data = pw ? await encryptText(raw, pw) : raw; close(); const now = new Date(), fname = 'buddy4free-backup-' + today() + '-' + pad(now.getHours()) + pad(now.getMinutes()) + (pw ? '-protetto' : '') + '.json'; await downloads.save({filename:fname, data}); S.lastBackupName = fname; S.lastBackup = today(); save(); toast(pw ? 'Backup protetto salvato' : 'Backup salvato');
         if (window.B4FNative && window.B4FNative.shareFile) setTimeout(() => catPop('<b style="font-size:1.1rem">Backup salvato</b><p class="small" style="margin:0">È nella cartella <b>Download/Buddy4Free</b> del telefono. Puoi metterne una copia anche fuori dal telefono: Google Drive, mail o un\'altra app.</p>' + (pw ? '' : '<p class="small" style="margin:0;color:var(--warn)">Questo backup non ha password: chi ha accesso al file può leggerlo.</p>') + '<button class="btn" id="bk-share">' + ic('repeat') + ' Salva anche su Google Drive o altro</button><button class="textlink small" data-x style="align-self:center">No, va bene così</button>', (o2, close2) => { o2.querySelector('#bk-share').onclick = () => { close2(); try { window.B4FNative.shareFile(fname, 'application/json', btoa(unescape(encodeURIComponent(data)))); } catch(e) { toast('Non riesco a condividere il file'); } }; }, true), 300); }
       catch(e) { close(); if (e && e.code !== 'declined') toast('Non è stato possibile salvare il backup'); }
@@ -4863,7 +4873,10 @@ function importBackup(file){
       pop.innerHTML = '<div class="pin" style="border-color:var(--critical)"><b style="font-size:1.15rem">' + (file.name === 'copia.json' ? 'Abbiamo ritrovato i tuoi dati' : 'Ripristinare questo backup?') + '</b>' + (file.name === 'copia.json' ? '<p class="small" style="margin:0">Vengono dal backup automatico del telefono (account Google).</p>' : '') + '<p style="margin:0">' + (file.name === 'copia.json' ? 'Copia' : 'Backup') + ' del <b>' + (d.exported && !isNaN(new Date(d.exported)) ? new Date(d.exported).toLocaleDateString('it-IT') : '?') + '</b> con <b>' + d.tx.length + ' movimenti</b>.</p>' + lastTxt + oldTxt + '<p class="small muted" style="margin:0">Ripristinandolo sostituisci tutti i dati attuali dell\'app con quelli del backup.</p><button class="btn danger wide" id="rb-yes">Sì, ripristina</button><button class="btn ghost wide" id="rb-no">Annulla</button></div>';
       document.body.appendChild(pop); const box = pop; box.querySelector('#rb-no').onclick = () => pop.remove();
       pop.onclick = e => { if (e.target === pop) pop.remove(); };
-      box.querySelector('#rb-yes').onclick = () => { pop.remove(); delete d.app; delete d.exported; const keepLock = S.lock, keepDev = {notif:S.notif, samsungSeen:S.samsungSeen}; S = Object.assign(freshState(), clean(d)); S.lock = keepLock || {on:false, after:60}; Object.keys(keepDev).forEach(k => { if (keepDev[k] === undefined) delete S[k]; else S[k] = keepDev[k]; }); migrate(); remSync(); save(); toast('Backup ripristinato'); nav({screen:'home'}); }; };
+      box.querySelector('#rb-yes').onclick = () => { pop.remove(); delete d.app; delete d.exported; const keepLock = S.lock, keepDev = {notif:S.notif, samsungSeen:S.samsungSeen}, prev = S, prevR = R;
+        try { S = Object.assign(freshState(), sane(clean(d))); S.lock = keepLock || {on:false, after:60}; Object.keys(keepDev).forEach(k => { if (keepDev[k] === undefined) delete S[k]; else S[k] = keepDev[k]; }); migrate(); ['tx', 'home'].forEach(sc => { R = {screen:sc}; render(); }); }
+        catch(e) { /* il file contiene parti illeggibili: si torna ai dati di prima, senza averli toccati */ S = prev; R = prevR; render(); return catPop('<b style="font-size:1.1rem">Backup non ripristinato</b><p class="small" style="margin:0">Questo file è rovinato o è stato modificato, e l\'app non riesce a leggerlo. <b>I dati che avevi sono rimasti com\'erano.</b></p><p class="small muted" style="margin:0">Prova con un altro backup, oppure scrivici da Impostazioni → Aiuto → Segnala un problema.</p><button class="btn" data-x>Ho capito</button>', () => {}); }
+        remSync(); save(); toast('Backup ripristinato'); nav({screen:'home'}); }; };
   fr.onload = () => { let d; try { d = JSON.parse(fr.result); } catch(e) { return toast('Questo file non è un backup valido'); }
     if (!d || !d.enc) return restore(d);
     catPop('<b style="font-size:1.1rem">Backup protetto</b><p class="small muted" style="margin:0">Scrivi la password scelta quando hai salvato il backup.</p><input id="rb-pw" type="password" autocomplete="current-password" aria-label="Password del backup"><div class="row"><button class="btn" id="rb-ok">Apri</button><button class="btn ghost" data-x>Annulla</button></div>', (o, close) => {
@@ -4886,10 +4899,16 @@ async function bioCheck(id){ if (id === 'native') { if (!bioNative()) throw new 
   const flags = new Uint8Array(a.response.authenticatorData)[32]; return !!(flags & 4); }
 let LOCK = {fails:0, until:0, hidden:0};
 try { const f = JSON.parse(localStorage.getItem('b4f-lock-fails') || '{}'); LOCK.fails = +f.n || 0; LOCK.until = Math.min(+f.u || 0, Date.now() + 9e5); } catch(e) {}
+/* un solo conteggio dei PIN sbagliati, per lo schermo di blocco e per "Cambia PIN" / "Disattiva" */
+const lockWait = () => Date.now() < LOCK.until ? 'Troppi tentativi: riprova tra ' + Math.ceil((LOCK.until - Date.now()) / 1000) + ' secondi' : '';
+const lockMiss = () => { LOCK.fails++; if (LOCK.fails >= 5) LOCK.until = Date.now() + 30000 * Math.pow(2, Math.min(4, LOCK.fails - 5)); lockFails(); return LOCK.fails >= 5 ? 'Troppi tentativi: attendi ' + Math.round((LOCK.until - Date.now()) / 1000) + ' secondi' : 'PIN sbagliato'; };
+let lockQ = null; /* dati arrivati con Condividi mentre l'app è bloccata: si guardano dopo lo sblocco */
 const lockFails = () => { try { localStorage.setItem('b4f-lock-fails', JSON.stringify({n:LOCK.fails, u:LOCK.until})); } catch(e) {} };
 function showLock(){
   if (!S.lock || !S.lock.on || document.getElementById('lock')) return;
-  document.body.classList.add('locked'); [...document.body.children].forEach(el => el.inert = true); let pin = '';
+  document.body.classList.add('locked'); [...document.body.children].forEach(el => el.inert = true); let pin = '', busy = false;
+  /* anche ciò che si apre mentre l'app è bloccata resta sotto e non si può toccare */
+  const mo = new MutationObserver(L => L.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.id !== 'lock') n.inert = true; }))); mo.observe(document.body, {childList:true});
   const o = document.createElement('div'); o.id = 'lock';
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', S.lock.bio ? 'bio' : '', '0', 'del'];
   o.innerHTML = '<div class="lk"><img src="' + document.querySelector('#logo img').src + '" alt="Buddy4Free" class="lklogo lkw"><img src="' + LOGO + '" alt="" class="lklogo lkr"><b class="lkt">Inserisci il PIN</b><div class="lkdots">' + Array.from({length:S.lock.len}, () => '<i></i>').join('') + '</div><p class="lkmsg small"></p>' +
@@ -4897,17 +4916,16 @@ function showLock(){
     '<button class="textlink small" id="lk-forgot">Hai dimenticato il PIN?</button></div>';
   document.body.appendChild(o); o.inert = false;
   const dots = () => o.querySelectorAll('.lkdots i').forEach((d, i) => d.classList.toggle('on', i < pin.length)), msg = t => o.querySelector('.lkmsg').textContent = t || '';
-  const open = () => { setTimeout(samsungPop, 300); o.remove(); document.body.classList.remove('locked'); [...document.body.children].forEach(el => el.inert = false); LOCK.fails = 0; LOCK.until = 0; lockFails(); lockSeen(); };
-  const check = async () => { if (Date.now() < LOCK.until) { pin = ''; dots(); return msg('Troppi tentativi: riprova tra ' + Math.ceil((LOCK.until - Date.now()) / 1000) + ' secondi'); }
-    if (await pinHash(pin, S.lock.salt) === S.lock.hash) return open();
-    LOCK.fails++; pin = ''; dots(); o.querySelector('.lkdots').classList.remove('shake'); void o.offsetWidth; o.querySelector('.lkdots').classList.add('shake');
-    if (LOCK.fails >= 5) { LOCK.until = Date.now() + 30000 * Math.pow(2, Math.min(4, LOCK.fails - 5)); msg('Troppi tentativi: attendi ' + Math.round((LOCK.until - Date.now()) / 1000) + ' secondi'); } else msg('PIN sbagliato'); lockFails(); };
+  const open = () => { setTimeout(samsungPop, 300); mo.disconnect(); o.remove(); document.body.classList.remove('locked'); [...document.body.children].forEach(el => el.inert = false); LOCK.fails = 0; LOCK.until = 0; lockFails(); lockSeen(); if (lockQ) { const q = lockQ; lockQ = null; setTimeout(q, 200); } };
+  const check = async () => { const w = lockWait(); if (w) { pin = ''; dots(); return msg(w); }
+    busy = true; let ok = false; try { ok = await pinHash(pin, S.lock.salt) === S.lock.hash; } finally { busy = false; } if (ok) return open(); /* un PIN alla volta */
+    pin = ''; dots(); o.querySelector('.lkdots').classList.remove('shake'); void o.offsetWidth; o.querySelector('.lkdots').classList.add('shake'); msg(lockMiss()); };
   const bio = async () => { try { if (await bioCheck(S.lock.bio)) open(); } catch(e) { msg('Impronta non riconosciuta: usa il PIN'); } };
-  o.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'bio') return bio(); if (k === 'del') pin = pin.slice(0, -1); else if (pin.length < S.lock.len) pin += k; dots(); msg(''); if (pin.length === S.lock.len) check(); });
+  o.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'bio') return bio(); if (busy) return; if (k === 'del') pin = pin.slice(0, -1); else if (pin.length < S.lock.len) pin += k; dots(); msg(''); if (pin.length === S.lock.len) check(); });
   o.querySelector('#lk-forgot').onclick = () => { o.querySelector('.lk').innerHTML = '<b class="lkt">PIN dimenticato</b><p class="small" style="text-align:center;margin:0">Il PIN non si può recuperare: non lo conosciamo nemmeno noi. Puoi cancellare i dati di questa app e ricominciare, poi ripristinare il tuo ultimo backup.</p><label class="check small"><input type="checkbox" id="lk-sure"> Ho capito: si cancellano tutti i dati su questo telefono</label><button class="btn danger" id="lk-wipe">Cancella e ricomincia</button><button class="btn ghost" id="lk-back">Torna al PIN</button>';
-    o.querySelector('#lk-back').onclick = () => { o.remove(); showLock(); };
-    o.querySelector('#lk-wipe').onclick = () => { if (!o.querySelector('#lk-sure').checked) return toast('Spunta la casella per confermare'); try { localStorage.removeItem(LS_KEY); } catch(e) {} try { clearTimeout(copiaT); copiaT = 0; if (window.B4FNative && window.B4FNative.copiaCancella) window.B4FNative.copiaCancella(); } catch(e) {} S = freshState(); save(); location.reload(); }; };
-  document.addEventListener('keydown', function kd(e){ if (!document.getElementById('lock')) return document.removeEventListener('keydown', kd); if (/^\d$/.test(e.key)) o.querySelector('[data-k="' + e.key + '"]').click(); else if (e.key === 'Backspace') o.querySelector('[data-k="del"]').click(); });
+    o.querySelector('#lk-back').onclick = () => { mo.disconnect(); o.remove(); showLock(); };
+    o.querySelector('#lk-wipe').onclick = () => { if (!o.querySelector('#lk-sure').checked) return toast('Spunta la casella per confermare'); try { localStorage.removeItem(LS_KEY); localStorage.removeItem('b4f-lock-fails'); } catch(e) {} try { clearTimeout(copiaT); copiaT = 0; if (window.B4FNative && window.B4FNative.copiaCancella) window.B4FNative.copiaCancella(); } catch(e) {} S = freshState(); save(); location.reload(); }; };
+  document.addEventListener('keydown', function kd(e){ if (!o.isConnected) return document.removeEventListener('keydown', kd); const k = o.querySelector('[data-k="' + (/^\d$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'del' : '-') + '"]'); if (k) k.click(); });
   if (S.lock.bio) {
     /* app Android 2.3+: l'impronta può essere già stata chiesta dalla parte nativa all'apertura, mentre la pagina si caricava */
     const pre = S.lock.bio === 'native' && window.B4FNative && window.B4FNative.bioPre ? window.B4FNative.bioPre() : 'none';
@@ -4934,7 +4952,7 @@ function pinSetup(after){
 }
 function askPin(title, ok){
   catPop('<b style="font-size:1.1rem">' + title + '</b><input id="pq" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="PIN attuale" placeholder="PIN attuale"><div class="row"><button class="btn" id="pq-ok">Conferma</button><button class="btn ghost" data-x>Annulla</button></div>', (o, close) => {
-    o.querySelector('#pq-ok').onclick = async () => { if (await pinHash(o.querySelector('#pq').value, S.lock.salt) !== S.lock.hash) return toast('PIN sbagliato'); close(); ok(); }; });
+    let busy = false; o.querySelector('#pq-ok').onclick = async () => { if (busy) return; const w = lockWait(); if (w) return toast(w); busy = true; let good = false; try { good = await pinHash(o.querySelector('#pq').value, S.lock.salt) === S.lock.hash; } finally { busy = false; } if (!good) return toast(lockMiss()); LOCK.fails = 0; LOCK.until = 0; lockFails(); close(); ok(); }; });
 }
 async function lockCard(){
   nativeLockSync(); const box = document.getElementById('s-lock'); if (!box) return; const L = S.lock || {}, bioOk = await bioAvailable();

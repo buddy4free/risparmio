@@ -94,6 +94,9 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Revisione mensile attiva e facoltativa (`essAskHTML`): spese "fuori dal tuo solito" (`essOutliers`: confronto con la stessa nota, poi sottocategoria, poi categoria; > 1,5× e almeno 5 € in più) → si chiede solo della **parte in più** (es. dolce e amaro nella cena settimanale): "Un extra" salva l'importo in più in `S.ess.tx[id]` (numero), "Normale per me" = 'e'; base della voce → Meno/Giusta/Di più (`S.ess.base`). Deciso con Lorenzo il 22/11/2026: mai classificare la spesa intera.
 - Niente classificazione da fare a ogni spesa: Lorenzo la ritiene non sostenibile.
 
+## Prezzi al consumo Istat (22/12/2026)
+- "La tua inflazione" confronta gli ultimi 12 mesi interi con i 12 prima, accanto all'inflazione italiana calcolata sugli stessi mesi (IPCA Istat, distribuito da Eurostat). I numeri stanno nella riga `const ISTAT` di `sorgente/fin-app.html` e li scrive solo `python3 sorgente/prezzi.py` (controlli inclusi), mai a mano. Una routine li aggiorna ogni 3 mesi in silenzio: niente fumetto NEWS, niente riga in NOVITA, nessun messaggio.
+
 ## Resoconto PDF (19/11/2026)
 - Tre livelli: Sintetico (2 pagine), Completo, Approfondito; niente più elenco dei movimenti, solo analisi e considerazioni. `exportPDF(mode, level, opt)` con level 's'|'c'|'a' e opt {from, to, label, anon}; scelta in `pdfPop` (periodo, mese a scelta, cifre nascoste). Dentro `exportPDF` curYM/today indicano la fine del periodo (`_curYM` è la data vera). Impaginazione a più passate: un capitolo va a pagina nuova solo se non entra.
 - Confronto (22/11/2026): `exportCompare(A, B, {level, anon})`, scelto in `pdfPop` con "Confronta con un altro periodo"; periodi di lunghezza diversa → medie al mese; le differenze stanno sui grafici (`vpair` sopra le barre verticali, `hpair` accanto alle orizzontali), il testo solo per l'essenziale.

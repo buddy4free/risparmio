@@ -1866,7 +1866,7 @@ const GUIDE = [
   ['Registrare', 'Categoria e sottocategoria', 'categorie-scelta', 'Scegli dall\'elenco o dalla griglia. Il + accanto a una categoria apre le sottocategorie; "Nuova" ne crea una al momento.', 'Dopo aver toccato Entrata o Uscita'],
   ['Home', 'Quanto risparmi questo mese', 'home-risparmio', 'Il risparmio reale fino a oggi, con entrate e uscite. Se hai movimenti programmati più avanti nel mese, sotto trovi la previsione di fine mese.', 'Barra in basso → Home'],
   ['Home', 'Dove vanno i tuoi soldi', 'home-spese', 'Le categorie del mese dalla più alta, con la percentuale sul totale. Tocca una categoria per vederne i movimenti.', 'Home, subito sotto'],
-  ['Home', 'Il coach', 'home-coach', 'Legge i tuoi dati: scadenze vicine, ritmo degli obiettivi, spese in aumento, entrate e uscite già previste per il mese prossimo. Ogni messaggio dice su cosa si basa.', 'Home, più in basso'],
+  ['Home', 'Il coach', 'home-coach', 'Legge i tuoi dati: scadenze vicine, ritmo degli obiettivi, spese in aumento, entrate e uscite già previste per il mese prossimo. Ogni messaggio dice su cosa si basa.', 'Home, sotto «Oggi»'],
   ['Movimenti', 'Tutti i movimenti', 'movimenti', 'Ricerca, filtri per tipo, categoria e periodo. Tocca un movimento per modificarlo, segnarlo come rimborso di una spesa o farlo ripetere.', 'Barra in basso → Movimenti'],
   ['Movimenti', 'Ricorrenti', 'ricorrenti', 'Stipendio, affitto, abbonamenti: si inseriscono da soli alla data giusta. Qui li vedi tutti, con quanto entra ed esce ogni mese.', 'Movimenti → Ricorrenti, in alto'],
   ['Movimenti', 'Scadenze e rinnovi', 'scadenze', 'Bollo, assicurazioni, abbonamenti annuali: quanto costano all\'anno e quanti giorni mancano. Il coach te le ricorda quando si avvicinano.', 'Movimenti → Scadenze, in alto'],
@@ -1986,6 +1986,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
+  {k:'n2212-home', d:'2026-12-22', t:'Una Home più corta', x:'Le cose da fare oggi sono subito sotto il risparmio del mese. Il coach mostra l\'osservazione più importante, le altre si aprono con un tocco, e «La tua prossima mossa» è nello stesso riquadro. «Dove vanno i tuoi soldi» mostra le prime 3 voci: tutte le altre sono in Statistiche.', go:{screen:'home'}, el:'#h-oggi', h:'«Oggi» ora è qui.'},
   {k:'n2212-stat', d:'2026-12-22', t:'Statistiche più ordinate', x:'Ogni vista risponde a una domanda. Panoramica: come sta andando. Analisi: dove vanno i soldi, con le entrate per voce e le etichette. Confronta: cosa è cambiato, con questo mese e la media dei 3 prima e la tua inflazione. I dati sono gli stessi.', go:{screen:'stats'}, el:'.seg3.views', h:'Le tre viste sono qui.'},
   {k:'n2212-owe', d:'2026-12-22', t:'I conti del viaggio', x:'Per una vacanza crei un gruppo con le persone, una volta sola. In ogni spesa tocchi il gruppo e scegli chi ha pagato. Alla fine «Chiudi i conti» dice chi dà quanto a chi per tornare pari. Tra i tuoi movimenti entra solo la tua parte. Nomi e importi restano sul telefono.', go:{screen:'owe'}, el:'#view h2', h:'La trovi nel menu: «Chi deve cosa».'},
   {k:'n2212-cal', d:'2026-12-22', t:'Il calendario delle spese', x:'In Statistiche, guardando un mese, c\'è una griglia colorata: più il colore è pieno, più hai speso quel giorno. Tocca un giorno per aprire le sue spese.', go:{screen:'stats'}, el:'#st-cal', h:'Tocca un giorno colorato.'},
@@ -2212,7 +2213,7 @@ function goalCard(g){
 function catBars(s, limit){
   const ent = Object.entries(s.byCat).sort((a, b) => b[1] - a[1]);
   if (!ent.length) return '<p class="muted small">Nessuna uscita registrata in questo mese.</p>';
-  const max = ent[0][1], shown = ent.slice(0, limit || 6), rest = ent.slice(limit || 6).reduce((t, e) => t + e[1], 0);
+  const shown = ent.slice(0, limit || 6), rest = ent.slice(limit || 6).reduce((t, e) => t + e[1], 0), max = Math.max(ent[0][1], rest);
   const rows = shown.map(([c, a]) => [catOf('out', c), a]); if (rest) rows.push([{id:'_', n:'Le altre', i:'dots'}, rest]);
   return '<div class="hbars">' + rows.map(([c, a]) => '<button class="hbar" title="' + esc(c.n) + ': ' + eur2(a) + ' (' + Math.round(a / s.out * 100) + '%)"' + (c.id !== '_' ? ' ' + (viewYM <= curYM() ? dnp$('out', c.id, viewYM) : nav$({screen:'tx', cat:c.id})) : '') + '>' + (c.id === '_' ? '<span class="ic">' + ic('dots') + '</span>' : catTile('out', c)) + '<span class="t"><span>' + esc(c.n) + '</span><span class="track"><i style="width:' + (a / max * 100) + '%"></i></span></span><span class="v">' + eur(a) + '<small>' + Math.round(a / s.out * 100) + '%</small></span></button>').join('') + '</div>';
 }
@@ -2231,7 +2232,8 @@ function todayList(){
   items.push({i:'feet', n:'Passi', d:fmtN(W.steps || 0) + ' di 8.000', done:(W.steps || 0) >= 8000, go:{screen:'well'}});
   items.push({i:'wave', n:'Respirazione guidata', d:W.breath ? 'Fatta' : 'Alle ' + S.times.breath, done:!!W.breath, go:{screen:'breath'}});
   upcomingDues().slice(0, 2).forEach(d => items.push({i:'calendar', n:'Scadenza: ' + esc(d.n), d:dueState(d).l + ' · ' + eur2(d.a), done:false, go:{screen:'dues', open:d.id}}));
-  if (new Date().getDate() <= 7 && !S.reviews[addMonths(curYM(), -1)]) items.push({i:'calendar', n:'Revisione mensile dei conti', d:'Il riepilogo di ' + ymLabel(addMonths(curYM(), -1), {month:'long'}), done:false, go:{screen:'review'}});
+  if (new Date().getDate() <= 7 && !S.reviews[addMonths(curYM(), -1)] && !reviewTop()) items.push({i:'calendar', n:'Revisione mensile dei conti', d:'Il riepilogo di ' + ymLabel(addMonths(curYM(), -1), {month:'long'}), done:false, go:{screen:'review'}});
+  items.sort((a, b) => a.done - b.done); /* prima quello che resta da fare */
   return '<div class="list">' + items.map(x => '<button class="item" ' + nav$(x.go) + '><span class="ic' + (x.done ? ' y' : '') + '">' + ic(x.done ? 'check' : x.i) + '</span><span class="t"><b>' + x.n + '</b><span class="sub">' + esc(x.d) + '</span></span>' + ic('right') + '</button>').join('') + '</div>';
 }
 /* Samsung Internet con il suo tema scuro abbassa la luminosità di tutta la pagina: l'app non può impedirlo, quindi lo spiega una volta */
@@ -2249,15 +2251,14 @@ function renderHome(){
   if (!S.setup) return nav({screen:'welcome'});
   const s = viewYM > curYM() ? fcStats(viewYM) : stats(viewYM), mv = nextMove(), ins = insights(viewYM);
   const sp = viewYM === curYM() ? splitPlan() : [];
-  const nCat = Object.keys(s.byCat).length;
-  view.innerHTML = '<div class="sec" style="gap:24px">' + demoBar() + monthNav() + reviewTop() + rateHero(s) + discHTML() + oldRecNotice() + backupNotice() +
-    '<div class="card"><div class="spread"><span class="label">Dove vanno i tuoi soldi</span>' + (nCat > 4 ? '<span class="small muted">scorri ↓</span>' : '') + '</div><div class="catscroll">' + catBars(s, 99) + '</div><button class="textlink small" data-allout style="align-self:flex-start">Vedi tutte le uscite del mese</button></div>' +
-    goalsCarousel() + wbCard() + coachHTML() +
-    '<div class="card"><span class="label">La tua prossima mossa</span><h3>' + mv.t + '</h3><p class="muted">' + mv.d + '</p>' +
-      (sp.length ? '<div class="sec" style="gap:6px"><span class="small"><b>Sul conto hai ' + eur(sp.reduce((t, x) => t + x.v, 0)) + ' oltre la soglia di liquidità che hai scelto.</b> Un esempio di ripartizione, seguendo l\'ordine dei 4 pilastri:</span><div class="split small">' + sp.map(x => '<div><span><i class="dot" style="background:' + destColor(x.k) + '"></i>' + esc(x.label) + '</span><b>' + eur(x.v) + '</b></div>').join('') + '</div><p class="small muted">Decidi tu se e come spostarli. Se lo fai in banca, registralo qui.</p><div class="row"><button class="btn ghost sm" ' + nav$({screen:'add', type:'xfer'}) + '>Registra un trasferimento</button><button class="textlink" id="sp-go">Registra questo esempio</button></div></div>' : '') +
-      '<button class="btn sm" style="align-self:flex-start" ' + nav$(mv.go) + '>Apri</button></div>' +
-    '<div class="sec"><span class="label">Oggi</span>' + todayList() + '</div>' +
-  '</div>';
+  /* ordine: com'è il mese, cosa fare oggi, avvisi, coach con la prossima mossa, poi i riepiloghi (il dettaglio è in Statistiche) */
+  const now = viewYM === curYM(), OGGI = '<div class="sec" id="h-oggi"><span class="label">Oggi</span>' + todayList() + '</div>';
+  const MOSSA = '<div class="sec" id="h-mossa" style="gap:8px"><span class="label">La tua prossima mossa</span><b>' + mv.t + '</b><p class="muted small" style="margin:0">' + mv.d + '</p>' +
+    (sp.length ? '<span class="small"><b>Sul conto hai ' + eur(sp.reduce((t, x) => t + x.v, 0)) + ' oltre la soglia di liquidità che hai scelto.</b></span><details class="histbox"><summary>Un esempio di ripartizione</summary><div class="sec" style="gap:6px"><span class="small">Segue l\'ordine dei 4 pilastri:</span><div class="split small">' + sp.map(x => '<div><span><i class="dot" style="background:' + destColor(x.k) + '"></i>' + esc(x.label) + '</span><b>' + eur(x.v) + '</b></div>').join('') + '</div><p class="small muted">Decidi tu se e come spostarli. Se lo fai in banca, registralo qui.</p><div class="row"><button class="btn ghost sm" ' + nav$({screen:'add', type:'xfer'}) + '>Registra un trasferimento</button><button class="textlink" id="sp-go">Registra questo esempio</button></div></div></details>' : '') +
+    '<button class="btn sm" style="align-self:flex-start" ' + nav$(mv.go) + '>Apri</button></div>';
+  view.innerHTML = '<div class="sec" style="gap:24px">' + demoBar() + monthNav() + reviewTop() + rateHero(s) + (now ? OGGI : '') + oldRecNotice() + backupNotice() + discHTML() + coachHTML(MOSSA) +
+    '<div class="card" id="h-soldi"><span class="label">Dove vanno i tuoi soldi</span><div class="catscroll">' + catBars(s, 3) + '</div><button class="textlink small" data-allout style="align-self:flex-start">Vedi tutte le uscite del mese</button></div>' +
+    goalsCarousel() + wbCard() + (now ? '' : OGGI) + '</div>';
   bindMonth(); bindDemo(); bindOldRec(); bindBackupNotice(); bindDisc();
   if (viewYM === curYM()) setTimeout(() => { if (R.screen === 'home' && !appUpdAsk() && !payAsk()) payOffer(); }, 900);
   const rl = document.getElementById('rv-later'); if (rl) rl.onclick = () => { S.reviewLater = addMonths(curYM(), -1); save(); renderHome(); };
@@ -3600,9 +3601,10 @@ function coachMsgs(){
   if (last && daysBetween(last, today()) >= 3) out.push({i:'list', c:'#3987e5', t:'Nessun movimento registrato da ' + daysBetween(last, today()) + ' giorni: se nel frattempo hai speso qualcosa, puoi aggiungerlo ora.', b:'Data dell\'ultimo movimento'});
   return out.slice(0, 4);
 }
-function coachHTML(){
-  const M = coachMsgs(); if (!M.length) return '';
-  return '<div class="card coach"><div class="spread"><span class="label">Il tuo coach</span><span class="small muted">dai tuoi dati</span></div>' + M.map(m => '<' + (m.go ? 'button ' + nav$(m.go) : 'div') + ' class="cmsg"><span class="ic" style="background:' + m.c + ';color:#fff">' + ic(m.i) + '</span><span><span>' + esc(m.t) + '</span><br><span class="small muted">Basato su: ' + esc(m.b) + '</span></span></' + (m.go ? 'button' : 'div') + '>').join('') + '</div>';
+/* in Home: il primo messaggio (il più importante), gli altri con un tocco, poi la prossima mossa */
+function coachHTML(next){
+  const M = coachMsgs(), one = m => '<' + (m.go ? 'button ' + nav$(m.go) : 'div') + ' class="cmsg"><span class="ic" style="background:' + m.c + ';color:#fff">' + ic(m.i) + '</span><span><span>' + esc(m.t) + '</span><br><span class="small muted">Basato su: ' + esc(m.b) + '</span></span></' + (m.go ? 'button' : 'div') + '>';
+  return '<div class="card coach">' + (M.length ? '<div class="spread"><span class="label">Il tuo coach</span><span class="small muted">dai tuoi dati</span></div>' + one(M[0]) + (M.length > 1 ? '<details class="histbox" id="h-coach"><summary>' + (M.length === 2 ? 'Un\'altra osservazione' : 'Altre ' + (M.length - 1) + ' osservazioni') + '</summary><div class="sec" style="gap:14px">' + M.slice(1).map(one).join('') + '</div></details>' : '') + '<hr style="border:0;border-top:1px solid var(--line);margin:0;width:100%">' : '') + next + '</div>';
 }
 
 /* ---------- simulatore ---------- */
@@ -5164,7 +5166,7 @@ const INFO = [
   ['Risparmio di', 'La parte delle entrate di quel mese che non hai speso. Gradini: «Si parte» fino al 10%, «In cammino» fino al 25%, «Solido» dal 26%, «Libero» dal 40%. Il rosso compare solo se le uscite superano le entrate.'],
   ['Il tuo obiettivo', 'Il colore dice se, al ritmo degli ultimi 3 mesi, arrivi entro la scadenza. Tocca E se…? per vedere cosa cambia con qualche euro in più.'],
   ['La tua prossima mossa', 'Un\'azione concreta scelta guardando i tuoi numeri di questo mese. Sei tu a decidere se e quando farla.'],
-  ['Oggi', 'I movimenti di oggi, compresi quelli ricorrenti in arrivo.'],
+  ['Oggi', 'Le piccole cose della giornata: palestra, domanda del giorno, spese da registrare, passi, respirazione e scadenze vicine. Quelle fatte scendono in fondo.'],
   ['Dove vanno i tuoi soldi', 'Le uscite del mese divise per categoria. Tocca una categoria per vedere i movimenti.'],
   ['Patrimonio nei pilastri', 'La somma dei saldi dei 4 pilastri. I finanziamenti e i debiti restano fuori: li trovi nella loro sezione. Tocca una colonna per lo storico.'],
   ['Patrimonio nei 4 pilastri', 'La somma dei saldi dei 4 pilastri a fine periodo. Scorri il riquadro per vederla in cerchio.'],

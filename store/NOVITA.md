@@ -9,3 +9,4 @@ Alla pubblicazione automatica (vedi `.github/workflows/pubblica.yml`) diventano 
 - La tua inflazione, in Statistiche → Confronta: di quanto sono cambiati i prezzi delle stesse cose in un anno, accanto all'inflazione italiana degli stessi mesi (serve più di un anno di movimenti).
 - Le etichette ora contano anche le entrate e mostrano il saldo.
 - Statistiche più ordinate: Panoramica è più corta; le entrate per voce e le etichette sono in Analisi; questo mese e la media dei 3 prima sono in Confronta. I dati sono gli stessi.
+- Home più corta: le cose da fare oggi sono in alto, il coach mostra l'osservazione più importante e le altre con un tocco, insieme a «La tua prossima mossa». Le categorie complete sono in Statistiche.

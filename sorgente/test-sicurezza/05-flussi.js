@@ -118,6 +118,36 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => { const l = addMonths(curYM(), -1); CP = {k:'pick', A:{from:addMonths(l, -2), to:l}, B:{from:curYM(), to:curYM()}}; nav({screen:'cmp'}); }); await p.waitForTimeout(300);
   ok('Confronta: periodi di durata diversa in media al mese', await p.evaluate(() => document.getElementById('view').innerText.includes('medie al mese')), '');
   ok('Confronta senza errori', !errs.length, errs.join(' | '));
+  // etichette: anche le entrate; una con sole entrate; finestra veloce con Spese/Entrate
+  const tg = await p.evaluate(() => { const c = catOf('out', S.cats.out[0].id).id, i = S.cats.in[0].id;
+    S.tx.push({id:'tg1', t:'out', c, s:'', a:100, d:today(), n:'Banco', p:'liq', tag:'Mercatino'}, {id:'tg2', t:'in', c:i, s:'', a:250, d:today(), n:'Vendita', p:'liq', tag:'Mercatino'}, {id:'tg3', t:'in', c:i, s:'', a:40, d:today(), n:'Lezione', p:'liq', tag:'SoloEntrate'}); save();
+    nav({screen:'tags', tag:'Mercatino'}); const a = document.getElementById('tg-tot').textContent; document.getElementById('tg-see').click(); const sw = document.querySelectorAll('#dnpop [data-tt]').length; document.querySelector('#dnpop [data-tt="in"]').click(); const inn = document.getElementById('dnpop').innerText.includes('250');
+    document.getElementById('dnpop').remove(); nav({screen:'tags', tag:'SoloEntrate'}); const b = document.getElementById('tg-tot').textContent; return {a, b, sw, inn}; });
+  ok('etichette: saldo tra entrate e spese', tg.a.includes('+') && tg.a.includes('150') && tg.b.includes('40') && tg.sw === 2 && tg.inn, JSON.stringify(tg));
+  // calendario: un tocco apre le spese di quel giorno, con lo stesso totale
+  await p.evaluate(() => { ST.mode = 'm'; ST.ym = curYM(); nav({screen:'stats'}); }); await p.waitForTimeout(200);
+  const cal = await p.evaluate(() => { const g = document.querySelectorAll('#st-cal [data-cal]').length, b = document.querySelector('#st-cal [data-cal="' + today() + '"]'); b.click(); const t = stats(curYM()).L.filter(x => x.t === 'out' && x.d === today()).reduce((q, x) => q + x.a, 0), d = document.getElementById('dnpop'); const r = {g, nd:new Date(+today().slice(0, 4), +today().slice(5, 7), 0).getDate(), ok:!!d && d.innerText.includes(eur2(t))}; if (d) d.remove(); return r; });
+  ok('calendario: tutti i giorni e il totale del giorno', cal.g === cal.nd && cal.ok, JSON.stringify(cal));
+  // abbonamenti: proposta, No non la ripete, Sì crea la ricorrenza senza toccare i movimenti e senza doppioni
+  const abb = await p.evaluate(() => { const c = S.cats.out[0].id, mk = (n, a, day) => [1, 2, 3, 4].forEach(k => S.tx.push({id:uid(), t:'out', c, s:'', a, d:addMonths(curYM(), -k) + '-' + day, n, p:'liq'})); mk('Streaming Prova', 9.99, '28'); mk('Rivista Prova', 5, '27');
+    [1, 2, 3].forEach(k => ['05', '12', '19'].forEach(g => S.tx.push({id:uid(), t:'out', c, s:'', a:30, d:addMonths(curYM(), -k) + '-' + g, n:'Spesa fissa prova', p:'liq'}))); save();
+    const F0 = subFind().map(q => q.x.n), n0 = S.tx.length, r0 = S.rec.length; nav({screen:'rec'}); const go = (a, n) => { const q = subFind().find(z => z.x.n === n); [...document.querySelectorAll('[data-' + a + ']')].find(b => b.dataset[a] === q.k).click(); };
+    go('subn', 'Rivista Prova'); go('suby', 'Streaming Prova'); const r = S.rec[S.rec.length - 1]; return {F0, left:subFind().map(q => q.x.n), same:S.tx.length === n0, n:S.rec.length - r0, a:r.a, fut:r.start > today()}; });
+  ok('abbonamenti: riconosciuti, confermati e scartati', abb.F0.includes('Streaming Prova') && abb.F0.includes('Rivista Prova') && !abb.F0.includes('Spesa fissa prova') && !abb.left.some(n => /Prova$/.test(n)) && abb.same && abb.n === 1 && abb.a === 9.99 && abb.fut, JSON.stringify(abb));
+  // la tua inflazione: calcolo su dati noti (+10% su tre voci) e messaggio senza un anno di dati
+  const inf = await p.evaluate(() => { const S0 = S.tx, r0 = S.rec; S.rec = []; S.tx = []; const c = S.cats.out[0].id; for (let k = 1; k <= 24; k++) ['Alfa', 'Beta', 'Gamma'].forEach((n, i) => S.tx.push({id:uid(), t:'out', c, s:'', a:(i + 1) * 10 * (k <= 12 ? 1.1 : 1), d:addMonths(curYM(), -k) + '-10', n, p:'liq'})); S.tx.forEach((x, i) => { if (i % 5 === 0) S.tx.push({id:uid(), t:'out', c, s:'', a:5 + i * 3, d:x.d, n:'Supermercato', p:'liq'}); }); save(); const v = inflCalc(); nav({screen:'an'}); const t = document.getElementById('an-infl').innerText;
+    S.tx = S.tx.filter(x => x.d > addMonths(curYM(), -5)); save(); const need = !!inflCalc().need; nav({screen:'an'}); const t2 = document.getElementById('an-infl').innerText; S.tx = S0; S.rec = r0; save(); return {v:v.v, n:v.L.length, t:t.includes('10,0%') && t.includes('3,3%'), need, t2:t2.includes('Serve più di un anno')}; });
+  ok('la tua inflazione: +10% e spiegazione se mancano i dati', Math.abs(inf.v - 10) < .01 && inf.n === 3 && inf.t && inf.need && inf.t2, JSON.stringify(inf));
+  // chi deve cosa: si divide dal modulo, si restituisce, il rimborso eliminato riapre la quota
+  await p.evaluate(() => { S.tx.push({id:'sh1', t:'out', c:S.cats.out[0].id, s:'', a:90, d:today(), n:'Cena divisa', p:'liq'}); save(); nav({screen:'add', edit:'sh1'}); }); await p.waitForTimeout(200);
+  await p.click('#f-sh'); await p.fill('[data-shn="0"]', 'Marta'); await p.click('#sh-add'); await p.fill('[data-shn="1"]', 'Gigi'); await p.click('#sh-eq'); await p.fill('[data-sha="0"]', '80'); await p.click('#sh-ok');
+  ok('chi deve cosa: quote oltre la spesa rifiutate', await p.evaluate(() => /superano/.test(document.getElementById('sh-m').textContent)), '');
+  await p.click('#sh-eq'); await p.click('#sh-ok'); await p.waitForTimeout(150);
+  await p.evaluate(() => document.getElementById('f-save').click()); await p.waitForTimeout(200);
+  const ow = await p.evaluate(() => { const x = S.tx.find(q => q.id === 'sh1'), q0 = JSON.stringify(x.sh), out0 = stats(curYM()).out; nav({screen:'owe'}); const t0 = oweTot(); const g = [...document.querySelectorAll('[data-ow]')][0]; g.click(); document.getElementById('pb-new').click(); const t1 = oweTot(), out1 = stats(curYM()).out, r = x.sh.find(q => q.ok).ok.r; S.tx = S.tx.filter(q => q.id !== r); save(); return {q0, t0, t1, d:Math.round((out0 - out1) * 100) / 100, t2:oweTot()}; });
+  ok('chi deve cosa: rimborso registrato e riaperto se eliminato', ow.t0 === 60 && ow.t1 === 30 && ow.d === 30 && ow.t2 === 60, JSON.stringify(ow));
+  const ow2 = await p.evaluate(() => { S.tx.push({id:'bk1', t:'in', c:S.cats.in[0].id, s:'', a:30, d:today(), n:'Bonifico', p:'liq'}); save(); nav({screen:'owe'}); const n = S.tx.length; document.querySelector('[data-ow]').click(); const b = document.querySelector('[data-pb="bk1"]'); if (!b) return 'manca'; b.click(); return S.tx.length === n && oweTot() === 30; });
+  ok('chi deve cosa: abbinamento a un movimento già registrato', ow2 === true, String(ow2));
   ok('nessun errore in tutto il percorso', !errs.length, errs.join(' | '));
   ok('nessun codice eseguito o iniettato', !hits.length, hits.join(' | '));
   await b.close(); fine();

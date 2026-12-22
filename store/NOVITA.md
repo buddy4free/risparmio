@@ -6,5 +6,6 @@ Alla pubblicazione automatica (vedi `.github/workflows/pubblica.yml`) diventano 
 - I conti del viaggio (Menu → Chi deve cosa): crei un gruppo con le persone, una volta sola, e in ogni spesa tocchi il gruppo e scegli chi ha pagato. Alla fine l'app dice chi dà quanto a chi per tornare pari. Tra i tuoi movimenti entra solo la tua parte. Resta tutto sul telefono.
 - Calendario delle spese in Statistiche: più il colore è pieno, più hai speso quel giorno; un tocco apre le spese del giorno.
 - In Ricorrenti l'app segnala le spese che tornano ogni mese e quanto fanno in un anno: se è un abbonamento, con un tocco diventa ricorrente.
-- La tua inflazione, in Statistiche → Analisi: di quanto sono cambiati i prezzi delle stesse cose in un anno, accanto all'inflazione italiana degli stessi mesi (serve più di un anno di movimenti).
+- La tua inflazione, in Statistiche → Confronta: di quanto sono cambiati i prezzi delle stesse cose in un anno, accanto all'inflazione italiana degli stessi mesi (serve più di un anno di movimenti).
 - Le etichette ora contano anche le entrate e mostrano il saldo.
+- Statistiche più ordinate: Panoramica è più corta; le entrate per voce e le etichette sono in Analisi; questo mese e la media dei 3 prima sono in Confronta. I dati sono gli stessi.

@@ -151,6 +151,14 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   ok('chi deve cosa: rimborso registrato e riaperto se eliminato', ow.t0 === 60 && ow.t1 === 30 && ow.d === 30 && ow.t2 === 60, JSON.stringify(ow));
   const ow2 = await p.evaluate(() => { S.tx.push({id:'bk1', t:'in', c:S.cats.in[0].id, s:'', a:30, d:today(), n:'Bonifico', p:'liq'}); save(); nav({screen:'owe'}); const n = S.tx.length; document.querySelector('[data-ow]').click(); const b = document.querySelector('[data-pb="bk1"]'); if (!b) return 'manca'; b.click(); return S.tx.length === n && oweTot() === 30; });
   ok('chi deve cosa: abbinamento a un movimento già registrato', ow2 === true, String(ow2));
+  // gruppi: si creano una volta, si richiamano con un tocco, la divisione segue l'importo; chiuso sparisce dal modulo; eliminato non tocca le spese
+  await p.evaluate(() => nav({screen:'owe'})); await p.click('#gr-new'); await p.fill('#gr-n', 'Viaggio Prova'); await p.fill('[data-grn="0"]', 'Zoe'); await p.click('#gr-add'); await p.fill('[data-grn="1"]', 'Ivo'); await p.click('#gr-ok'); await p.waitForTimeout(150);
+  await p.evaluate(() => { S.tx.push({id:'gr1', t:'out', c:S.cats.out[0].id, s:'', a:60, d:today(), n:'Traghetto', p:'liq'}); save(); nav({screen:'add', edit:'gr1'}); }); await p.waitForTimeout(150);
+  await p.click('[data-gr]'); await p.evaluate(() => document.getElementById('f-save').click()); await p.waitForTimeout(150);
+  const gr = await p.evaluate(() => { const x = S.tx.find(q => q.id === 'gr1'), g = grAll()[0], r = {sh:x.sh.map(q => q.n + q.a).join(), tag:x.tag, gr:x.gr === g.id}; nav({screen:'add', edit:'gr1'}); F.a = '90'; renderAdd(); document.getElementById('f-save').click(); r.sh2 = x.sh.map(q => q.n + q.a).join();
+    nav({screen:'add', type:'out', gr:g.id}); r.pre = F.gr === g.id && F.tag === 'Viaggio Prova'; nav({screen:'owe'}); r.txt = document.getElementById('view').innerText.includes('ti devono 60'); document.querySelector('[data-gro]').click(); nav({screen:'add', edit:'sh1'}); r.off = !document.querySelector('[data-gr]');
+    nav({screen:'owe'}); const t0 = oweTot(); document.querySelector('[data-grd]').click(); document.getElementById('grd-y').click(); r.del = !grAll().length && oweTot() === t0 && x.sh.length === 2 && !x.gr; return r; });
+  ok('gruppi: divisione automatica, chiusura ed eliminazione', gr.sh === 'Zoe20,Ivo20' && gr.sh2 === 'Zoe30,Ivo30' && gr.tag === 'Viaggio Prova' && gr.gr && gr.pre && gr.txt && gr.off && gr.del, JSON.stringify(gr));
   ok('nessun errore in tutto il percorso', !errs.length, errs.join(' | '));
   ok('nessun codice eseguito o iniettato', !hits.length, hits.join(' | '));
   await b.close(); fine();

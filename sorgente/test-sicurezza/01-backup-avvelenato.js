@@ -4,7 +4,7 @@ const SCREENS = ['home','tx','stats','an','cats','pillars','pillar','goal','dues
 const SEL = '#view button:not(.danger), #view [data-nav], #view .chip, #view [data-id], #view summary';
 (async () => { await Promise.all(['A', 'B'].map(async V => { /* le due varianti insieme, ognuna nel suo browser */
   const {b, p, errs, hits} = await apri(); await demo(p);
-  const bk = await p.evaluate(([P, V]) => { const ex = S.tx.find(x => x.t === 'out' && x.a > 1); ex.sh = [{n:'Anna', a:.5}, {n:'Ugo', a:.4, ok:{d:today()}}]; S.subNo = ['prova']; const d = JSON.parse(JSON.stringify(S)); const skip = new Set(['t', 'screen', 'kind', 'rec', 'g']);
+  const bk = await p.evaluate(([P, V]) => { const ex = S.tx.find(x => x.t === 'out' && x.a > 1); ex.sh = [{n:'Anna', a:.5}, {n:'Ugo', a:.4, ok:{d:today()}}]; S.subNo = ['prova']; ex.gr = 'g1'; S.groups = [{id:'g1', n:'Gruppo', p:[{n:'Anna'}, {n:'Ugo'}]}, {id:'g2', n:'Vecchio', p:[{n:'Ugo'}], off:1}]; const d = JSON.parse(JSON.stringify(S)); const skip = new Set(['t', 'screen', 'kind', 'rec', 'g']);
     const isDate = s => /^\d{4}-\d{2}(-\d{2})?(T.*)?$/.test(s), isCol = s => /^#[0-9a-f]{3,8}$/i.test(s);
     const walk = (o, k) => { if (Array.isArray(o)) return o.map(x => walk(x, k)); if (o && typeof o === 'object') { for (const kk of Object.keys(o)) if (kk !== 'lock') o[kk] = walk(o[kk], kk); return o; }
       if (typeof o === 'string') { if (V === 'A' && (skip.has(k) || isDate(o) || isCol(o) || k === 'i' || k === 'col')) return o; if (V === 'B' && skip.has(k) && k !== 'g') return o; return o + P; }

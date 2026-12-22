@@ -575,6 +575,12 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Questa versione sa programmare anche un avviso unico in una data (campo "giorno"). */
+        @JavascriptInterface
+        public boolean remindersDate() {
+            return true;
+        }
+
         @JavascriptInterface
         public String nextReminders() {
             return Promemoria.prossimi(getApplicationContext());

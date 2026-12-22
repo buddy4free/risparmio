@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612221940">
+<meta name="b4f-build" content="202612221953">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OQB8VGHvDmCeLAD2PiaRxlqYz5Rm/izQ+fsFGSLUeQU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cnTY5wknU7j5w3BXFVS0yukQQvhEUFDXWtHmVLGI5UU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -580,7 +580,7 @@ button.cmsg span > span:first-child{text-decoration:underline;text-decoration-co
 .dentry{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .dentry small{color:var(--muted);font-weight:600}
 .dentry .v{min-width:0;overflow-wrap:anywhere}
-.gymtabs{margin-bottom:-4px}.gymtabs button{white-space:nowrap;padding:10px clamp(3px,1.8vw,10px);font-size:clamp(.74rem,3.7vw,.9rem)}.piu summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ytext)}.piu summary::-webkit-details-marker{display:none}.piu summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px}.piu[open] summary{display:none}
+.bigchips.garch{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bigchips.garch button{padding:10px 12px;font-size:.88rem;min-height:44px}.gymtabs{margin-bottom:-4px}.gymtabs button{white-space:nowrap;padding:10px clamp(3px,1.8vw,10px);font-size:clamp(.74rem,3.7vw,.9rem)}.piu summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ytext)}.piu summary::-webkit-details-marker{display:none}.piu summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px}.piu[open] summary{display:none}
 .gymtabs button[aria-pressed="true"]{background:var(--yellow);color:#000}
 .badges{display:flex;flex-direction:column;gap:8px}
 .badge2{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;border:2px solid var(--yellow);border-radius:14px;padding:10px 12px}
@@ -1227,7 +1227,7 @@ const LS_KEY = 'b4f-finanza-v1';
 function freshState(){
   return {v:1, savedAt:0, setup:false, demo:false,
     cats:{in:DEF_IN.map(c => ({...c})), out:DEF_OUT.map(c => ({...c, subs:[...c.subs]}))},
-    tx:[], rec:[], goals:[], mainGoal:null,
+    tx:[], rec:[], goals:[], gar:[], mainGoal:null,
     pil:{liq:0, emerg:0, inv:0}, emergMonths:4, liqMonths:1, moves:[],
     gym:{start:null, log:[], checks:null}, read:[], well:{}, reviews:{}, times:Object.fromEntries(WELL.map(w => [w.id, w.time])), sound:true, tgt:{liq:null, emerg:null}};
 }
@@ -1245,9 +1245,9 @@ function clean(o, k, free){
 }
 /* parti vuote o di un tipo sbagliato (file rovinato o modificato a mano): si riparte dal valore iniziale di quella parte; non si scarta mai un elemento che contiene qualcosa */
 const ISOBJ = v => !!v && typeof v === 'object' && !Array.isArray(v);
-function sane(d){ const F0 = Object.assign(freshState(), {debts:[], dues:[], xfers:[], dueCuts:[], groups:[], subNo:[], mis:{active:{}, done:[]}, learn:{}, wbi:{}, est:{out:0}, ess:{}});
+function sane(d){ const F0 = Object.assign(freshState(), {debts:[], dues:[], gar:[], xfers:[], dueCuts:[], groups:[], subNo:[], mis:{active:{}, done:[]}, learn:{}, wbi:{}, est:{out:0}, ess:{}});
   Object.keys(F0).forEach(k => { const b = F0[k]; if (!(k in d) || !b || typeof b !== 'object' || k === 'cats') return; if (Array.isArray(b) ? !Array.isArray(d[k]) : !ISOBJ(d[k])) d[k] = b; });
-  ['tx', 'rec', 'goals', 'moves', 'debts', 'dues', 'xfers'].forEach(k => { if (Array.isArray(d[k])) d[k] = d[k].filter(x => x != null); });
+  ['tx', 'rec', 'goals', 'moves', 'debts', 'dues', 'gar', 'xfers'].forEach(k => { if (Array.isArray(d[k])) d[k] = d[k].filter(x => x != null); });
   if (d.mis) { if (!ISOBJ(d.mis.active)) d.mis.active = {}; if (!Array.isArray(d.mis.done)) d.mis.done = []; } if (d.gym && !Array.isArray(d.gym.log)) d.gym.log = [];
   ['newsSeen', 'discX', 'catDel', 'subDel'].forEach(k => { if (k in d && !Array.isArray(d[k])) delete d[k]; });
   return d; }
@@ -1259,7 +1259,7 @@ function migrate(){
   S.est = S.est || {out:0};
   S.mis = S.mis || {active:{}, done:[]}; S.learn = S.learn || {}; S.debts = S.debts || [];
   S.debts.forEach(d => { if (d.months == null && d.res != null) { const r = d.tan / 1200; let B = d.res, m = 0; while (B > 0.005 && m < 480 && d.rata > B * r) { B = B * (1 + r) - d.rata; m++; } d.months = m || 1; d.taeg = d.tan || 0; d.balloon = 0; d.start = today(); } });
-  S.xfers = S.xfers || []; S.dues = S.dues || []; S.dueCuts = S.dueCuts || []; S.wbi = S.wbi || {};
+  S.xfers = S.xfers || []; S.dues = S.dues || []; S.gar = garSane(S.gar); S.dueCuts = S.dueCuts || []; S.wbi = S.wbi || {};
   if (!S.pilFrom) { const f = S.moves.filter(m => m.n === 'Saldo iniziale').map(m => m.d).sort()[0]; S.pilFrom = f || today(); }
   S.times = Object.assign(Object.fromEntries(WELL.map(w => [w.id, w.time])), S.times || {});
   S.tgt = S.tgt || {liq:null, emerg:null};
@@ -1789,7 +1789,7 @@ window.addEventListener('popstate', () => {
   phoneBack();
 });
 const TABS = [['home','Home','house'],['tx','Movimenti','list'],['stats','Statistiche','chart'],['pillars','Pilastri','pillars'],['gym','Palestra','dumbbell'],['well','Benessere','leaf']];
-const TAB_OF = {vita:'gym', game:'gym', import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'gym', mission:'gym', learn:'gym', lesson:'gym', wbi:'home', dues:'tx', owe:'tx', an:'stats', cmp:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', gym:'gym', read:'gym', champ:'gym', well:'well', breath:'well'};
+const TAB_OF = {vita:'gym', game:'gym', import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'gym', mission:'gym', learn:'gym', lesson:'gym', wbi:'home', dues:'tx', gar:'tx', owe:'tx', an:'stats', cmp:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', gym:'gym', read:'gym', champ:'gym', well:'well', breath:'well'};
 function backBtn(label, r){ return '<button class="back" ' + nav$(r) + '>' + ic('left') + esc(label) + '</button>'; }
 let TABQ = null;
 function render(){
@@ -1804,7 +1804,7 @@ function render(){
   document.getElementById('topbar').hidden = ['welcome', 'add', 'vita'].includes(R.screen);
   document.getElementById('gear').hidden = true; document.getElementById('help').hidden = true;
   ({welcome:renderWelcome, setup:renderSetup, home:renderHome, tx:renderTx, charts:renderStats, stats:renderStats, add:renderAdd, pillars:renderPillars, pillar:renderPillar, goal:renderGoal,
-    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, cmp:renderCmp, notif:renderNotif, legend:renderLegend, howto:renderHowto, vita:renderVita, game:renderGame, sim:renderSim, dues:renderDues, rec:renderRec, owe:renderOwe, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
+    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, cmp:renderCmp, notif:renderNotif, legend:renderLegend, howto:renderHowto, vita:renderVita, game:renderGame, sim:renderSim, dues:renderDues, gar:renderGar, rec:renderRec, owe:renderOwe, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
   postRender(); bindCarousels();
 }
 function demoBar(){ return S.demo ? '<div class="demo"><span>Stai guardando dati di esempio.</span><button id="demo-end">Inizia con i tuoi dati</button></div>' : ''; }
@@ -1901,6 +1901,7 @@ const GUIDE = [
   ['Movimenti', 'Tutti i movimenti', 'movimenti', 'Ricerca, filtri per tipo, categoria e periodo. Tocca un movimento per modificarlo, segnarlo come rimborso di una spesa o farlo ripetere.', 'Barra in basso → Movimenti'],
   ['Movimenti', 'Ricorrenti', 'ricorrenti', 'Stipendio, affitto, abbonamenti: si inseriscono da soli alla data giusta. Qui li vedi tutti, con quanto entra ed esce ogni mese.', 'Movimenti → Ricorrenti, in alto'],
   ['Movimenti', 'Scadenze e rinnovi', 'scadenze', 'Bollo, assicurazioni, abbonamenti annuali: quanto costano all\'anno e quanti giorni mancano. Il coach te le ricorda quando si avvicinano.', 'Movimenti → Scadenze, in alto'],
+  ['Movimenti', 'Garanzie e resi', 'garanzie', 'Fino a quando un acquisto si può restituire e fino a quando è in garanzia, con un avviso prima che finiscano.', 'Movimenti → Scadenze → Garanzie e resi'],
   ['Statistiche', 'Il riepilogo', 'statistiche', 'Mese, anno o un periodo a scelta. Le schede si scorrono di lato: risparmio, uscite per categoria, giorni del mese, pilastri.', 'Barra in basso → Statistiche'],
   ['Statistiche', 'Analisi', 'analisi', 'Uscite ed entrate: da una categoria alle sue sottocategorie, fino al singolo movimento. Da qui si aprono anche le etichette.', 'Statistiche → Analisi'],
   ['Statistiche', 'Confronta', 'confronta', 'Due periodi uno accanto all\'altro, questo mese e la media dei 3 prima, e la tua inflazione.', 'Statistiche → Confronta'],
@@ -2018,6 +2019,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
+  {k:'n2412-gar', d:'2026-12-24', t:'Garanzie e resi', x:'Quando registri un acquisto che si può rompere o restituire, puoi segnare fino a quando vale il reso e la garanzia. Li ritrovi in Scadenze → Garanzie e resi, e l\'app te lo ricorda prima che finiscano. È facoltativo: per le altre spese non cambia niente.', go:{screen:'gar'}, el:'#gw-new', h:'Aggiungi il primo acquisto da qui.'},
   {k:'n2312-vita', d:'2026-12-23', t:'Vita virtuale: il gioco', x:'In Palestra c\'è la nuova scheda «Vita virtuale», un gioco. Accompagni Sara, Amina, Giulia o Carla nella loro vita: lavoro, colloqui, imprevisti, tentazioni e sogni. Alla fine vedi perché il patrimonio è cresciuto o sceso. Le cifre sono inventate e i tuoi dati non c\'entrano. La partita resta su questo telefono e non entra nel backup.', go:{screen:'game'}, el:'#vita-card', h:'Scegli chi accompagnare.'},
   {k:'n2212-home', d:'2026-12-22', t:'Una Home più corta', x:'L\'ordine è lo stesso, i riquadri sono più brevi. «Dove vanno i tuoi soldi» mostra le prime 3 voci: tutte le altre sono in Statistiche. Il coach mostra l\'osservazione più importante, le altre si aprono con un tocco, e «La tua prossima mossa» è nello stesso riquadro.', go:{screen:'home'}, el:'.coach', h:'Il coach e la prossima mossa ora sono insieme.'},
   {k:'n2212-stat', d:'2026-12-22', t:'Statistiche più ordinate', x:'Ogni vista risponde a una domanda. Panoramica: come sta andando. Analisi: dove vanno i soldi, con le entrate per voce e le etichette. Confronta: cosa è cambiato, con questo mese e la media dei 3 prima e la tua inflazione. I dati sono gli stessi.', go:{screen:'stats'}, el:'.seg3.views', h:'Le tre viste sono qui.'},
@@ -2063,6 +2065,7 @@ function newsPop(){ const o = document.createElement('div'); o.className = 'pshe
   o.onclick = e => { if (e.target === o || e.target.closest('[data-x]')) return o.remove(); const k = e.target.closest('[data-nk]'); if (k) { o.remove(); newsMark(k.dataset.nk); newsPoint(NEWS.find(n => n.k === k.dataset.nk)); } }; }
 /* ---------- schede "Scopri l'app" in Home: le funzioni principali, una per scheda; spariscono quando le usi o con la X ---------- */
 const DISC = [
+  {k:'gar', i:'shield', t:'Garanzie e resi', d:'Segna fino a quando un acquisto si può restituire e fino a quando è in garanzia: l\'app te lo ricorda prima.', b:'Le mie garanzie', go:{screen:'gar'}, done:() => (S.gar || []).length > 0},
   {k:'goal', i:'target', t:'Fissa il tuo obiettivo', d:'Un viaggio, l\'auto, la casa: con una cifra e una data vedi quanto servirebbe mettere da parte ogni mese.', b:'Crea l\'obiettivo', go:{screen:'goal', id:'new'}, done:() => (S.goals || []).length > 0},
   {k:'pay', i:'wallet', t:'Il tuo stipendio', d:'Aggiungilo e vedi la previsione del mese prima che arrivi: quando arriva, lo confermi con un tocco.', b:'Aggiungi lo stipendio', go:{screen:'pay'}, done:() => payOn()},
   {k:'pil', i:'pillars', t:'I 4 pilastri', d:'Conto, fondo di emergenza, obiettivi e investimenti: scrivi quanto hai in ognuno e vedi il quadro completo.', b:'Apri i pilastri', go:{screen:'pillars'}, done:() => (S.pil.emerg || 0) + (S.pil.inv || 0) > 0},
@@ -2266,6 +2269,7 @@ function todayList(){
   items.push({i:'feet', n:'Passi', d:fmtN(W.steps || 0) + ' di 8.000', done:(W.steps || 0) >= 8000, go:{screen:'well'}});
   items.push({i:'wave', n:'Respirazione guidata', d:W.breath ? 'Fatta' : 'Alle ' + S.times.breath, done:!!W.breath, go:{screen:'breath'}});
   upcomingDues().slice(0, 2).forEach(d => items.push({i:'calendar', n:'Scadenza: ' + esc(d.n), d:dueState(d).l + ' · ' + eur2(d.a), done:false, go:{screen:'dues', open:d.id}}));
+  garSoon().slice(0, 2).forEach(({g, x}) => items.push({i:'shield', n:(x.k === 'res' ? 'Reso: ' : 'Garanzia: ') + esc(g.n), d:'Finisce ' + garWhen(x.n), done:false, go:{screen:'gar'}}));
   if (new Date().getDate() <= 7 && !S.reviews[addMonths(curYM(), -1)] && !reviewTop()) items.push({i:'calendar', n:'Revisione mensile dei conti', d:'Il riepilogo di ' + ymLabel(addMonths(curYM(), -1), {month:'long'}), done:false, go:{screen:'review'}});
   return '<div class="list">' + items.map(x => '<button class="item" ' + nav$(x.go) + '><span class="ic' + (x.done ? ' y' : '') + '">' + ic(x.done ? 'check' : x.i) + '</span><span class="t"><b>' + x.n + '</b><span class="sub">' + esc(x.d) + '</span></span>' + ic('right') + '</button>').join('') + '</div>';
 }
@@ -2451,7 +2455,7 @@ function renderTx(){
             '<div class="field"><label for="mv-s">Sottocategoria</label><select id="mv-s"><option value="">Nessuna</option>' + (mvCat.subs || []).map(x => '<option value="' + esc(x) + '"' + (x === TXMV.s ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '<option value="__new">+ Nuova…</option></select></div></div>' +
             '<div class="row"><button class="btn sm" id="mv-go">Sposta</button><button class="btn sm danger" id="mv-del">Elimina</button></div>') + '</div>' : '<div class="card impbulk"><span class="small">Tocca i movimenti da spostare o da eliminare.</span></div>');
   view.innerHTML = '<div class="sec" style="gap:18px">' + demoBar() + '<div class="intro"><h2>Movimenti</h2></div>' + '<div class="txlinks"><button ' + nav$({screen:'rec'}) + '>' + ic('repeat') + '<span class="t"><b>Ricorrenti</b><span>' + (n => n ? '<i style="color:var(--ytext);font-style:normal;font-weight:700">' + n + ' da riconoscere</i>' : S.rec.some(r => recNext(r)) ? S.rec.filter(r => recNext(r)).length + ' attive' : 'Stipendio, affitto…')(subFind().length) + '</span></span></button>' +
-    '<button ' + nav$({screen:'dues'}) + '>' + ic('calendar') + '<span class="t"><b>Scadenze</b><span>' + ((S.dues || []).length ? (upcomingDues().length ? '<i style="color:var(--ytext);font-style:normal;font-weight:700">' + upcomingDues().length + ' da decidere</i>' : (S.dues || []).length + ' in calendario') : 'Bollo, assicurazioni…') + '</span></span></button>' + (t => t.me + t.io > 0.004 || grAll().some(g => !g.off) ? '<button ' + nav$({screen:'owe'}) + '>' + ic('users') + '<span class="t"><b>Chi deve cosa</b><span>' + (t.me > 0.004 ? 'Ti devono ' + eur2(t.me) : t.io > 0.004 ? 'Devi ' + eur2(t.io) : 'Nessun conto aperto') + '</span></span></button>' : '')(oweSum()) + '</div>' +
+    '<button ' + nav$({screen:'dues'}) + '>' + ic('calendar') + '<span class="t"><b>Scadenze</b><span>' + ((S.dues || []).length ? (upcomingDues().length ? '<i style="color:var(--ytext);font-style:normal;font-weight:700">' + upcomingDues().length + ' da decidere</i>' : (S.dues || []).length + ' in calendario') : (S.gar || []).length ? 'Rinnovi e garanzie' : 'Rinnovi, garanzie…') + '</span></span></button>' + (t => t.me + t.io > 0.004 || grAll().some(g => !g.off) ? '<button ' + nav$({screen:'owe'}) + '>' + ic('users') + '<span class="t"><b>Chi deve cosa</b><span>' + (t.me > 0.004 ? 'Ti devono ' + eur2(t.me) : t.io > 0.004 ? 'Devi ' + eur2(t.io) : 'Nessun conto aperto') + '</span></span></button>' : '')(oweSum()) + '</div>' +
     (TXC && TXBACK ? backBtn((TABS.find(t => t[0] === TXBACK.screen) || [0, TXBACK.screen === 'charts' ? 'Grafici' : TXBACK.screen === 'an' ? 'Analisi' : 'Indietro'])[1], TXBACK) : '') +
     period + catSel +
     (TXC ? '<div class="spread"><span class="chip" style="background:' + catColor(TXC.t, cat) + ';color:#fff">' + ic(cat.i) + esc(cat.n) + (TXC.s ? ' › ' + esc(TXC.s) : TXC.s === '' ? ' › senza sottocategoria' : '') + '</span><button class="textlink" id="tx-clr">Togli il filtro</button></div>'
@@ -2475,7 +2479,7 @@ function renderTx(){
   const mc = view.querySelector('#mv-c'); if (mc) { mc.onchange = () => { TXMV.c = mc.value; TXMV.s = ''; keepY(); }; view.querySelector('#mv-s').onchange = e => { TXMV.s = e.target.value; if (TXMV.s === '__new') { TXMV.s = ''; catPop('<b style="font-size:1.1rem">Nuova sottocategoria di ' + esc(catOf(selT, TXMV.c).n) + '</b><input id="cp-n" placeholder="Nome"><div class="row"><button class="btn" id="cp-ok">Crea</button><button class="btn ghost" data-x>Annulla</button></div>', (o, close) => { o.querySelector('#cp-ok').onclick = () => { const n = o.querySelector('#cp-n').value.trim(); if (!n) return; addSub(selT, catOf(selT, TXMV.c), n); TXMV.s = n; save(); close(); keepY(); }; }); } else keepY(); }; }
   const mg = view.querySelector('#mv-go'); if (mg) mg.onclick = () => { const d = catOf(selT, TXMV.c), list = S.tx.filter(x => TXSEL.has(x.id));
     confirmDo('Sposti ' + movN(list.length) + ' in <b>' + esc(d.n) + (TXMV.s ? ' › ' + esc(TXMV.s) : '') + '</b>.', 'Sposta', () => { list.forEach(x => { x.c = d.id; x.s = TXMV.s; }); if (TXMV.s) addSub(selT, d, TXMV.s); toast(movN(list.length) + ' spostati in ' + d.n); TXSEL = new Set(); keepY(); }); };
-  const md = view.querySelector('#mv-del'); if (md) md.onclick = () => { const n = TXSEL.size; confirmDo('Elimini ' + movN(n) + '. Non si può annullare.', 'Elimina', () => { S.tx = S.tx.filter(x => !TXSEL.has(x.id)); toast(movN(n) + ' eliminati'); TXSEL = new Set(); keepY(); }); };
+  const md = view.querySelector('#mv-del'); if (md) md.onclick = () => { const n = TXSEL.size; confirmDo('Elimini ' + movN(n) + '. Non si può annullare.', 'Elimina', () => { S.tx = S.tx.filter(x => !TXSEL.has(x.id)); garDrop(TXSEL); toast(movN(n) + ' eliminati'); TXSEL = new Set(); keepY(); }); };
   const mx = view.querySelector('#mv-x'); if (mx) mx.onclick = () => { TXSEL = null; keepY(); };
   const tq = view.querySelector('#tx-q'); let qt; if (tq) { tq.oninput = () => { clearTimeout(qt); qt = setTimeout(() => { TXQ = tq.value; const pos = tq.selectionStart; rr(); const n = view.querySelector('#tx-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 300); }; }
   const tqx = view.querySelector('#tx-qx'); if (tqx) tqx.onclick = () => { TXQ = ''; rr(); };
@@ -2679,7 +2683,7 @@ function tagCmpHTML(G0, fam){
   if (top.length) { const cm = Math.max(1, ...top.flatMap(c => G.map(g => g.byCat[c] || 0)));
     h += '<div class="card"><span class="label">Per categoria</span>' + legend + top.map(c => { const C = catOf('out', c); return '<div class="sec" style="gap:4px;margin-top:6px"><span style="display:flex;align-items:center;gap:8px">' + catTile('out', C) + '<b>' + esc(C.n) + '</b></span>' + G.map((g, i) => bar(g.byCat[c] || 0, cm, col(i), eur(g.byCat[c] || 0))).join('') + (two ? under(dif(G[0].byCat[c] || 0, G[1].byCat[c] || 0)) : '') + '</div>'; }).join('') + '</div>'; }
   return h; }
-function padShow(){ const fa = document.getElementById('f-a'), x = document.getElementById('f-x'); if (!fa || !x) return; const s = fa.value, n = /[+−-]./.test(s) ? padEval(s) : null; x.textContent = n === null ? '' : '= ' + (F && F.cur && F.cur !== 'EUR' ? fxNum(n) + ' ' + F.cur : eur2(n)); fxShow(); }
+function padShow(){ const fa = document.getElementById('f-a'), x = document.getElementById('f-x'); if (!fa || !x) return; const s = fa.value, n = /[+−-]./.test(s) ? padEval(s) : null; x.textContent = n === null ? '' : '= ' + (F && F.cur && F.cur !== 'EUR' ? fxNum(n) + ' ' + F.cur : eur2(n)); fxShow(); garBox(); }
 /* i tasti della tastierina rispondono appena il dito tocca, non quando si alza: con le pressioni rapide non si perde niente.
    Il clic resta solo per chi usa la tastiera del computer o un lettore di schermo. */
 let tapAt = 0, tapX = 0, tapY = 0;
@@ -2745,13 +2749,13 @@ function renderAdd(){
   document.body.classList.remove('kpon', 'kpsave');
   if (!R.type && !R.edit && !R.editX && !R.xfer) return renderChooser();
   if (!F || F.key !== JSON.stringify(R)) {
-    F = {key:JSON.stringify(R), t:R.xfer || R.editX ? 'xfer' : (R.type || 'out'), c:null, s:'', a:'', d:today(), n:'', rec:!!R.rec, every:1, unit:'m', end:'never', count:12, until:'', newCat:false, newSub:false, icon:'dots', p:'liq', step:'cat', cur:'EUR', tag:'', sh:[], gr:'', ga:false, by:'', byok:null};
+    F = {key:JSON.stringify(R), t:R.xfer || R.editX ? 'xfer' : (R.type || 'out'), c:null, s:'', a:'', d:today(), n:'', rec:!!R.rec, every:1, unit:'m', end:'never', count:12, until:'', newCat:false, newSub:false, icon:'dots', p:'liq', step:'cat', cur:'EUR', tag:'', sh:[], gr:'', ga:false, by:'', byok:null, gw:null};
     if (R.gr && grBy(R.gr)) { F.gr = R.gr; F.ga = true; F.tag = grBy(R.gr).n; }
     if (R.ocr && OCRF) { Object.assign(F, OCRF, {step:OCRF.c ? 'amt' : 'cat'}); OCRF = null; }
     if (R.edit) {
       if (R.edit.startsWith('r:')) { const [, rid, dk] = R.edit.split(':'); const r = S.rec.find(x => x.id === rid);
         if (r) Object.assign(F, {tag:r.tag || '', t:r.t, c:r.c, s:r.s, a:String(r.a).replace('.', ','), d:dk.length === 10 ? dk : dk + '-' + pad(r.day), n:r.n, rec:true, recId:rid, recKey:dk, p:r.p || 'liq', every:r.every || 1, unit:r.unit || 'm', end:r.count ? 'count' : r.until ? 'until' : 'never', count:r.count || 12, until:r.until || ''}); }
-      else { const x = S.tx.find(y => y.id === R.edit); if (x) { Object.assign(F, {t:isRf(x) ? 'in' : x.t, rf:isRf(x), c:x.c, s:x.s, a:String(isRf(x) ? -x.a : shTot(x)).replace('.', ','), d:x.d, n:x.n, p:x.p || 'liq', tag:x.tag || '', by:x.by ? x.by.n : '', byok:(x.by && x.by.ok) || null, sh:shOf(x).map(q => Object.assign({}, q)), gr:grBy(x.gr) ? x.gr : '', ga:grAuto(x)}); if (x.fx && x.fx.c) Object.assign(F, {cur:x.fx.c, a:String(Math.abs(x.fx.a)).replace('.', ','), fxr:x.fx.r, fxd:x.fx.d, fxm:!!x.fx.m}); } }
+      else { const x = S.tx.find(y => y.id === R.edit); if (x) { Object.assign(F, {t:isRf(x) ? 'in' : x.t, rf:isRf(x), c:x.c, s:x.s, a:String(isRf(x) ? -x.a : shTot(x)).replace('.', ','), d:x.d, n:x.n, p:x.p || 'liq', tag:x.tag || '', by:x.by ? x.by.n : '', byok:(x.by && x.by.ok) || null, sh:shOf(x).map(q => Object.assign({}, q)), gr:grBy(x.gr) ? x.gr : '', ga:grAuto(x)}); { const w = garOfTx(x.id); if (w) F.gw = Object.assign({}, w); } if (x.fx && x.fx.c) Object.assign(F, {cur:x.fx.c, a:String(Math.abs(x.fx.a)).replace('.', ','), fxr:x.fx.r, fxd:x.fx.d, fxm:!!x.fx.m}); } }
       F.step = 'amt';
     }
   }
@@ -2790,6 +2794,7 @@ function renderAdd(){
         return '<div class="field"><label>Dividi con altri</label><div class="row" style="flex-wrap:wrap;gap:6px">' + G.map(q => '<button type="button" class="chip grc" data-gr="' + esc(q.id) + '" aria-pressed="' + (q.id === F.gr) + '">' + ic('users') + esc(q.n) + '</button>').join('') + '<button type="button" class="chip grc" id="f-sh" aria-pressed="' + (!g && F.sh.length > 0) + '">' + (G.length ? 'Solo questa spesa' : ic('users') + 'Solo questa spesa') + '</button><button type="button" class="chip grc" id="f-grn">' + ic('plus') + 'Nuovo gruppo</button></div>' +
           (g && F.ga ? '<span class="small muted" id="f-shi">In parti uguali tra te, ' + esc(grWho(g)) + '. <button type="button" class="textlink small" id="f-shc">Cambia le quote</button></span>' : F.sh.length ? '<span class="small muted" id="f-shi">' + shLabel(F.sh) + '. Il resto è la tua parte. <button type="button" class="textlink small" id="f-shc">Cambia le quote</button></span>' : !G.length ? '<span class="small muted">Per un viaggio o una vacanza crea un gruppo: le persone le scrivi una volta sola.</span>' : '') +
           (P => P.length ? '<span class="small" style="margin-top:6px">Chi ha pagato?</span><div class="row" style="flex-wrap:wrap;gap:6px">' + [''].concat(P).map(n => '<button type="button" class="chip grc" data-by="' + esc(n) + '" aria-pressed="' + (n === F.by) + '">' + (n ? esc(n) : 'Io') + '</button>').join('') + '</div><span class="small muted">Tra le tue spese entra solo la tua parte.</span>' : '')(fPeople()) + '</div>'; })() : '') +
+      (F.t === 'out' && !F.rf && !F.rec && !F.recId ? '<div class="field" id="f-gwb" hidden><label>Garanzia e reso</label><div class="row" style="flex-wrap:wrap;gap:6px"><button type="button" class="chip grc" id="f-gw" aria-pressed="' + !!F.gw + '">' + ic('shield') + (F.gw ? 'Modifica' : 'Aggiungi') + '</button></div>' + (F.gw ? '<span class="small muted">' + esc(F.gw.n) + ': ' + garLine(garCalc(F.gw, F.d)) + '.</span>' : '<span class="small muted">Facoltativa: l\'app ti ricorda quando finiscono.</span>') + '</div>' : '') +
       (R.edit && !F.recId && F.t === 'in' ? '<label class="check"><input type="checkbox" id="f-rf"' + (F.rf ? ' checked' : '') + '> È un rimborso di una spesa</label>' : '') +
       (F.rf ? '<input type="checkbox" id="f-rec" hidden>' : '<label class="check"><input type="checkbox" id="f-rec"' + (F.rec ? ' checked' : '') + '> Si ripete</label>' + opt +
         (R.edit && !F.recId && F.rec ? '<p class="small muted" style="margin:0">Questo movimento resta com\'è; le prossime volte compaiono da sole, dal ' + dshort(recFirstAfter(F)) + '.</p>' : '')) +
@@ -2829,9 +2834,10 @@ function renderAdd(){
   const fsh = document.getElementById('f-sh'); if (fsh) fsh.onclick = () => { if (F.gr) { keep(); setGr(null); if (F.gr) return; } shEdit(); };
   view.querySelectorAll('[data-by]').forEach(b => b.onclick = () => { if (F.byok || F.sh.some(q => q.ok)) return toast('Questa spesa ha già un conto saldato: riaprilo in Chi deve cosa'); keep(); F.by = b.dataset.by; again(); });
   const fsc = document.getElementById('f-shc'); if (fsc) fsc.onclick = shEdit;
+  const fgw = document.getElementById('f-gw'); if (fgw) fgw.onclick = () => { keep(); garPop(F.gw, {base:{n:F.n || F.s || '', d:F.d}}, g => { F.gw = g; again(); }); }; garBox();
   const fgn = document.getElementById('f-grn'); if (fgn) fgn.onclick = () => { keep(); groupPop(null, g => setGr(g)); };
   /* quello che scrivi resta anche se dopo tocchi l'importo e la schermata si ridisegna */
-  [['f-n', v => F.n = v], ['f-tag', v => F.tag = v.trim().slice(0, 40)], ['f-d', v => { if (v) F.d = v; }]].forEach(([id, f]) => { const el = document.getElementById(id); if (el) el.addEventListener('input', () => { if (F) f(el.value); }); });
+  [['f-n', v => F.n = v], ['f-tag', v => F.tag = v.trim().slice(0, 40)], ['f-d', v => { if (v) { F.d = v; if (F.gw) garCalc(F.gw, v); } }]].forEach(([id, f]) => { const el = document.getElementById(id); if (el) el.addEventListener('input', () => { if (F) f(el.value); }); });
   const frc = document.getElementById('f-rec'); if (frc) frc.addEventListener('change', () => { if (F) F.rec = frc.checked; });
   const fdd = document.getElementById('f-d'); if (fdd && F.cur !== 'EUR') fdd.addEventListener('change', () => { F.d = fdd.value || today(); if (!F.fxm) fxLoad(); });
   if (F.cur !== 'EUR') { if (F.fxr || F.fxm) fxShow(); else fxLoad(); }
@@ -2856,13 +2862,14 @@ function renderAdd(){
       if (F.rec) { const st = recFirstAfter(F); S.rec.push(Object.assign({id:uid(), t:F.t, c:F.c, s:F.s, a, n:F.n, from:ymOf(st), to:null, skip:[], p:F.p}, recFields, {start:st, day:+F.d.slice(8)}, F.tag ? {tag:F.tag} : {})); } }
     else if (F.rec) S.rec.push(Object.assign({id:uid(), t:F.t, c:F.c, s:F.s, a, n:F.n, from:ymOf(F.d), to:null, skip:[], p:F.p}, recFields, F.tag ? {tag:F.tag} : {}));
     else S.tx.push(extra(Object.assign({id:uid(), t:F.t, c:F.c, s:F.s, a, d:F.d, n:F.n, p:F.p}, F.d < pilFrom() ? {f:1} : {})));
+    if (F.t === 'out' && !F.recId) { const X = R.edit ? S.tx.find(x => x.id === R.edit) : F.rec ? null : S.tx[S.tx.length - 1]; if (X) garSave(X.id, F.gw, F.d, shTot(X)); }
     if (F.ocrKey && F.t === 'out') (S.ocrMap = S.ocrMap || {})[F.ocrKey] = {c:F.c, s:F.s || ''};
     saveSoon(); toast((R.edit ? 'Aggiornato' : (F.t === 'in' ? 'Entrata ' : 'Uscita ') + (!F.rec && F.d > today() ? 'programmata per il ' + dshort(F.d) : 'salvata')) + ' · ' + (F.t === 'in' ? '+' : '−') + eur2(a) + (F.t === 'in' ? ' in ' : ' da ') + destLabel(F.p) + (div ? ' (la tua parte)' : ''));
     viewYM = F.rec && ymOf(F.d) > curYM() ? curYM() : ymOf(F.d); F = null; nav({screen:R.back || 'tx'});
   };
   view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     if (F.recId) { const r = S.rec.find(x => x.id === F.recId), dd = F.recKey.length === 10 ? F.recKey : F.d; if (b.dataset.del === 'one') (r.skip = r.skip || []).push(dd); else { r.until = dayOffset(dd, -1); r.to = null; if (r.until < (r.start || r.from + '-01')) S.rec = S.rec.filter(x => x.id !== r.id); } }
-    else S.tx = S.tx.filter(x => x.id !== R.edit);
+    else { S.tx = S.tx.filter(x => x.id !== R.edit); garDrop(new Set([R.edit])); }
     save(); toast(F.recId ? (b.dataset.del === 'one' ? 'Saltata solo questa volta' : 'Ricorrente interrotta') : 'Eliminato'); F = null; nav({screen:R.back || 'tx'});
   });
 }
@@ -3527,10 +3534,11 @@ function notifHelpNative(){ catPop('<b style="font-size:1.1rem">Notifiche blocca
 function remNative(){ if (!nativeRem()) return; try { const on = S.remOn || {}, t = today(), gd = gymDay();
   const list = WELL.filter(w => on[w.id]).map(w => ({id:w.id, t:w.n, d:w.d, at:S.times[w.id] || w.time, m:w.rec === 'MONTHLY'}));
   const vr = vitaRem(); if (vr) list.push({id:'vita', t:(vr.n || 'Sara') + ' ti aspetta', d:'La sua vita è rimasta dove l\'hai lasciata: che succede adesso?', at:'19:30', m:false});
+  list.push(...garRem());
   const skip = {track:S.tx.some(x => x.d === t) ? t : '', quiz:(S.qd || {}).last === t ? t : '', gym:gd.doneToday ? t : '', vita:vitaX().d === t ? t : ''};
   window.B4FNative.setReminders(JSON.stringify({list, skip})); } catch(e) {} }
 /* toccando una notifica si apre la schermata giusta */
-window.__b4fGo = id => { const to = {__proto__:null, track:{screen:'tx'}, quiz:{screen:'learn'}, gym:{screen:'gym'}, vita:{screen:'game'}, review:{screen:'review'}, steps:{screen:'well'}, pause:{screen:'well'}, breath:{screen:'breath'}, privacy:{screen:'privacy'}}[id]; if (to && (S.setup || id === 'privacy')) nav(to); };
+window.__b4fGo = id => { if (/^gar-/.test(id)) id = 'gar'; const to = {__proto__:null, track:{screen:'tx'}, quiz:{screen:'learn'}, gym:{screen:'gym'}, vita:{screen:'game'}, gar:{screen:'gar'}, review:{screen:'review'}, steps:{screen:'well'}, pause:{screen:'well'}, breath:{screen:'breath'}, privacy:{screen:'privacy'}}[id]; if (to && (S.setup || id === 'privacy')) nav(to); };
 /* passi da Health Connect (Samsung Health, Garmin…): solo nell'app Android, solo lettura, i numeri restano sul telefono */
 const hcCan = () => !!(window.B4FNative && window.B4FNative.stepsStatus);
 window.__b4fSteps = r => { try {
@@ -3631,6 +3639,7 @@ function coachMsgs(){
   const fc = fcStats(curYM()); if (fc.n > s.n && fc.save < 0) out.push({i:'calendar', c:'#d95926', t:'Con i movimenti programmati fino a fine mese, le uscite supererebbero le entrate di ' + eur(-fc.save) + '.', b:'Movimenti registrati più ricorrenti e programmati del mese'});
   const nx = fcStats(addMonths(curYM(), 1)); if (nx.inc > 0) out.push({i:'repeat', c:'#3987e5', t:'Per ' + ymLabel(addMonths(curYM(), 1), {month:'long'}) + ' sono già previsti ' + eur(nx.inc) + ' di entrate e ' + eur(nx.out) + ' di uscite tra ricorrenti e programmati: restano ' + eur(nx.save) + ' per tutto il resto.', b:'Ricorrenti e movimenti programmati'});
   upcomingDues().slice(0, 1).forEach(d => out.unshift({i:'calendar', c:'#e3a008', t:(dueDays(d) < 0 ? d.n + ' è scaduto' : 'Tra ' + dueDays(d) + ' giorni scade ' + d.n) + ' (' + eur2(d.a) + ' ' + FREQ[d.freq][0] + ').', b:'Il tuo calendario delle scadenze', go:{screen:'dues', open:d.id}}));
+  garSoon().slice(0, 1).forEach(({g, x}) => out.unshift({i:'shield', c:'#e3a008', t:(x.k === 'res' ? 'Il reso di «' : 'La garanzia di «') + g.n + '» finisce ' + garWhen(x.n) + ', il ' + dlong(x.d) + '.', b:'Le tue garanzie', go:{screen:'gar'}}));
   const last = S.tx.map(x => x.d).filter(d => d <= today()).sort().pop();
   if (last && daysBetween(last, today()) >= 3) out.push({i:'list', c:'#3987e5', t:'Nessun movimento registrato da ' + daysBetween(last, today()) + ' giorni: se nel frattempo hai speso qualcosa, puoi aggiungerlo ora.', b:'Data dell\'ultimo movimento'});
   return out.slice(0, 4);
@@ -3748,6 +3757,69 @@ function dueState(d){ const n = dueDays(d); if (n < 0) return {c:'#E5484D', l:'S
 const upcomingDues = () => (S.dues || []).filter(d => dueDays(d) <= 30).sort((a, b) => a.date.localeCompare(b.date));
 function dueCal(d){ const r = dayOffset(d.date, -30) < today() ? dayOffset(today(), 1) : dayOffset(d.date, -30), x = r.replace(/-/g, '');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Buddy4Free: scade ' + d.n) + '&details=' + encodeURIComponent('Il ' + dshort(d.date) + ' scade ' + d.n + ' (' + eur2(d.a) + '). In Buddy4Free Risparmio trovi quanto costa all\'anno.') + '&dates=' + x + '/' + dayOffset(r, 1).replace(/-/g, ''); }
+/* ---------- garanzie e resi: S.gar, un elenco a parte. tx = movimento collegato (facoltativo); rk/gk = scelta (giorni o anni, 'x' = data a mano), res/gar = date ---------- */
+const ISDAY = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v + 'T12:00:00'));
+function garSane(L){ return (Array.isArray(L) ? L : []).filter(g => g && typeof g === 'object' && !Array.isArray(g) && typeof g.id === 'string').map(g => ({id:g.id.slice(0, 40), tx:typeof g.tx === 'string' ? g.tx : '', n:String(g.n || 'Acquisto').slice(0, 60), a:+g.a > 0 ? +g.a : 0, d:ISDAY(g.d) ? g.d : today(),
+  rk:['14', '30', 'x'].includes(g.rk) ? g.rk : '', res:ISDAY(g.res) ? g.res : '', gk:['2', '3', 'x'].includes(g.gk) ? g.gk : '', gar:ISDAY(g.gar) ? g.gar : '', dove:String(g.dove || '').slice(0, 60)})); }
+const dlong = d => dtf({day:'numeric', month:'short', year:'numeric'}, new Date(d + 'T12:00:00'));
+const garEnd = (k, d, x) => k === 'x' ? x || '' : !k ? '' : +k > 9 ? dayOffset(d, +k) : iso(new Date(+d.slice(0, 4) + +k, +d.slice(5, 7) - 1, +d.slice(8), 12));
+const garCalc = (g, d) => Object.assign(g, {d, res:garEnd(g.rk, d, g.res), gar:garEnd(g.gk, d, g.gar)});
+/* la prossima data che conta: prima il reso, poi la garanzia; null quando è finito tutto */
+const garNext = g => g.res >= today() && g.res ? {k:'res', d:g.res, n:daysBetween(today(), g.res)} : g.gar >= today() && g.gar ? {k:'gar', d:g.gar, n:daysBetween(today(), g.gar)} : null;
+const garSoon = () => (S.gar || []).map(g => ({g, x:garNext(g)})).filter(q => q.x && q.x.n <= (q.x.k === 'res' ? 3 : 30)).sort((a, b) => a.x.n - b.x.n);
+const garWhen = n => n === 0 ? 'oggi' : n === 1 ? 'domani' : 'tra ' + n + ' giorni';
+/* quando proporla: cose che si possono rompere o restituire, sopra i 50 € */
+const garCat = (c, sb) => ['shopping', 'abbigliamento'].includes(c) || (c === 'casa' && ['Arredamento', 'Manutenzione'].includes(sb)) || (c === 'sport' && sb === 'Attrezzatura') || (c === 'salute' && sb === 'Ottico') || (c === 'trasporti' && sb === 'Manutenzione auto') || /elettr|tecnolog|arred|mobil|gioiell|orolog|bici|attrezz/i.test((/^c/.test(c) ? (catOf('out', c) || {}).n : '') + ' ' + (sb || ''));
+const garFit = () => !!F && F.t === 'out' && !F.rf && !F.rec && !F.recId && (!!F.gw || (garCat(F.c, F.s) && (n => n >= 50)(/[+−-]./.test(val('f-a') || '') ? padEval(val('f-a')) : parseAmt(val('f-a') || F.a))));
+const garOfTx = id => (S.gar || []).find(g => g.tx === id);
+const garLine = g => [g.res ? 'reso entro il ' + dlong(g.res) : '', g.gar ? 'garanzia fino al ' + dlong(g.gar) : ''].filter(Boolean).join(' · ');
+function garBox(){ const b = document.getElementById('f-gwb'); if (b) b.hidden = !garFit(); }
+function garCal(g, x){ const q = dayOffset(x.d, x.k === 'res' ? -3 : -30), y = q <= today() ? dayOffset(today(), 1) : q, t = (x.k === 'res' ? 'fine del reso: ' : 'fine della garanzia: ') + g.n;
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Buddy4Free, ' + t) + '&details=' + encodeURIComponent('Il ' + dlong(x.d) + ': ' + t + '.' + (g.dove ? ' Scontrino: ' + g.dove + '.' : '')) + '&dates=' + y.replace(/-/g, '') + '/' + dayOffset(y, 1).replace(/-/g, ''); }
+/* finestra unica: dalla spesa (base = data della spesa) o dall'elenco (con acquisto, data e importo) */
+function garPop(g0, o0, cb){
+  const g = Object.assign({n:'', a:0, d:today(), rk:'', res:'', gk:'2', gar:'', dove:''}, o0.base, g0), solo = !!o0.solo;
+  const chips = (k, L) => '<div class="bigchips garch">' + L.map(q => '<button type="button" data-' + k + '="' + q[0] + '">' + q[1] + '</button>').join('') + '</div>';
+  catPop('<b style="font-size:1.1rem">Garanzia e reso</b><div class="field"><label for="gw-n">Cos\'è</label><input id="gw-n" maxlength="60" placeholder="Per esempio: lavatrice" value="' + esc(g.n) + '"></div>' +
+    (solo ? '<div class="grid2"><div class="field"><label for="gw-d">Comprato il</label><input id="gw-d" type="date" max="' + today() + '" value="' + g.d + '"></div><div class="field"><label for="gw-a">Prezzo</label><div class="eur"><input id="gw-a" inputmode="none" readonly data-pad placeholder="Facoltativo" value="' + (g.a ? String(g.a).replace('.', ',') : '') + '"></div></div></div>' : '') +
+    '<div class="field"><span class="small"><b>Reso entro</b></span>' + chips('rk', [['', 'Nessuno'], ['14', '14 giorni'], ['30', '30 giorni'], ['x', 'Una data']]) + '<input id="gw-r" type="date" aria-label="Ultimo giorno per il reso" hidden></div>' +
+    '<div class="field"><span class="small"><b>Garanzia</b></span>' + chips('gk', [['', 'Nessuna'], ['2', '2 anni'], ['3', '3 anni'], ['x', 'Una data']]) + '<input id="gw-g" type="date" aria-label="Ultimo giorno di garanzia" hidden></div>' +
+    '<p class="small" id="gw-m" role="status" style="margin:0"></p>' +
+    '<div class="field"><label for="gw-w">Dove tieni lo scontrino</label><input id="gw-w" maxlength="60" placeholder="Facoltativo, per esempio: cassetto in cucina" value="' + esc(g.dove) + '"></div>' +
+    '<p class="small muted" style="margin:0">La garanzia legale di chi vende è di solito di 2 anni dalla consegna. Il reso in negozio dipende dal negozio; per gli acquisti online i giorni per ripensarci sono di solito 14 dalla consegna. Le date le confermi tu.</p>' +
+    '<div class="row" style="flex-wrap:wrap"><button class="btn" id="gw-ok">' + (solo ? 'Salva' : 'Fatto') + '</button><button class="btn ghost" data-x>Annulla</button>' + (g0 ? '<button class="textlink" id="gw-del" style="color:var(--critical)">Togli</button>' : '') + '</div><div id="gw-l"></div>', (o, close) => {
+    const q = i => o.querySelector(i), R1 = q('#gw-r'), G1 = q('#gw-g');
+    const draw = () => { garCalc(g, g.d); [['rk', R1, 'res'], ['gk', G1, 'gar']].forEach(([k, i, f]) => { o.querySelectorAll('[data-' + k + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === g[k])); i.hidden = g[k] !== 'x'; i.min = g.d; i.value = g[f]; });
+      q('#gw-m').textContent = garLine(g) ? garLine(g).replace(/^./, c => c.toUpperCase()) + '.' : ''; const x = g0 && g0.id ? garNext(g) : null; q('#gw-l').innerHTML = x ? '<a class="small" href="' + esc(garCal(g, x)) + '" target="_blank" rel="noopener">Promemoria nel calendario ' + (x.k === 'res' ? '3 giorni' : 'un mese') + ' prima</a>' : ''; };
+    ['rk', 'gk'].forEach(k => o.querySelectorAll('[data-' + k + ']').forEach(b => b.onclick = () => { g[k] = b.dataset[k]; const f = k === 'rk' ? 'res' : 'gar'; if (g[k] === 'x' && !g[f]) g[f] = dayOffset(g.d, k === 'rk' ? 14 : 730); draw(); }));
+    R1.onchange = () => { if (R1.value) g.res = R1.value; draw(); }; G1.onchange = () => { if (G1.value) g.gar = G1.value; draw(); };
+    const D1 = q('#gw-d'); if (D1) D1.onchange = () => { if (D1.value) g.d = D1.value > today() ? today() : D1.value; draw(); };
+    q('#gw-ok').onclick = () => { g.n = q('#gw-n').value.trim().slice(0, 60); g.dove = q('#gw-w').value.trim().slice(0, 60); if (solo) g.a = parseAmt(q('#gw-a').value) || 0;
+      if (!g.n) return toast('Scrivi cos\'è'); if (!g.res && !g.gar) return toast('Scegli il reso o la garanzia'); if ((g.res && g.res < g.d) || (g.gar && g.gar < g.d)) return toast('La data è prima dell\'acquisto'); close(); cb(g); };
+    const dl = q('#gw-del'); if (dl) dl.onclick = () => { close(); cb(null); }; draw(); }, true); }
+/* salva la garanzia della spesa appena registrata o modificata: data e prezzo seguono la spesa */
+function garSave(id, gw, d, a){ S.gar = S.gar || []; const old = garOfTx(id); if (!gw) { if (old) S.gar = S.gar.filter(g => g !== old); return; } const v = garCalc({id:old ? old.id : uid(), tx:id, n:gw.n, a, rk:gw.rk, res:gw.res, gk:gw.gk, gar:gw.gar, dove:gw.dove}, d); if (old) Object.assign(old, v); else S.gar.push(v); if (!old) garPerm(); }
+const garDrop = ids => { S.gar = (S.gar || []).filter(g => !g.tx || !ids.has(g.tx)); };
+/* notifiche nella data giusta: solo con un'app Android che le sa programmare; le versioni di prima le ripeterebbero ogni giorno */
+const garNat = () => { try { return nativeRem() && !!window.B4FNative.remindersDate && !!window.B4FNative.remindersDate(); } catch (e) { return false; } };
+function garPerm(){ if (garNat() && window.B4FNative.notifPermission() !== 'granted') { window.__b4fNotifPerm = () => remNative(); window.B4FNative.askNotif(); } }
+function garRem(){ if (!garNat()) return []; const L = []; (S.gar || []).forEach(g => [['res', -3, 'Reso: ' + g.n, 'Si può restituire fino al '], ['gar', -30, 'Garanzia: ' + g.n, 'La garanzia finisce il ']].forEach(([k, q, t, x]) => { if (!g[k]) return; const d = dayOffset(g[k], q); if (d >= today()) L.push({id:'gar-' + k + '-' + g.id, t, d:x + dlong(g[k]) + '.' + (g.dove ? ' Scontrino: ' + g.dove + '.' : ''), at:'10:00', m:false, giorno:d}); })); return L.sort((a, b) => a.giorno.localeCompare(b.giorno)).slice(0, 40); }
+const dueTabs = cur => '<div class="seg3" style="grid-template-columns:1fr 1fr">' + [['dues', 'Rinnovi'], ['gar', 'Garanzie e resi']].map(t => '<button ' + nav$({screen:t[0]}) + ' aria-pressed="' + (cur === t[0]) + '"' + (cur === t[0] ? ' style="background:var(--yellow);color:#000"' : '') + '>' + t[1] + '</button>').join('') + '</div>';
+function renderGar(){
+  S.gar = S.gar || [];
+  const L = (S.gar || []).map(g => ({g, x:garNext(g)})), A = L.filter(q => q.x).sort((a, b) => a.x.d.localeCompare(b.x.d)), Z = L.filter(q => !q.x).sort((a, b) => b.g.d.localeCompare(a.g.d));
+  const row = ({g, x}) => { const near = x && x.n <= (x.k === 'res' ? 3 : 30); return '<button class="item" data-gw="' + esc(g.id) + '"><span class="ic' + (x ? ' y' : '') + '">' + ic(x && x.k === 'res' ? 'bag' : 'shield') + '</span><span class="t"><b>' + esc(g.n) + '</b><span class="sub" style="white-space:normal">' + (x ? (x.k === 'res' ? 'Reso entro il ' : 'Garanzia fino al ') + dlong(x.d) + (x.k === 'res' && g.gar ? ', garanzia fino al ' + dlong(g.gar) : '') : 'Terminata' + (g.gar ? ' il ' + dlong(g.gar) : '')) + '<br>Comprato il ' + dlong(g.d) + (g.a ? ' · ' + eur2(g.a) : '') + (g.dove ? '<br>Scontrino: ' + esc(g.dove) : '') + '</span></span>' + (near ? '<span class="status" style="background:#e3a008">' + (x.n === 0 ? 'Oggi' : x.n === 1 ? 'Domani' : x.n + ' giorni') + '</span>' : ic('right')) + '</button>'; };
+  const done = new Set((S.gar || []).map(g => g.tx)), P = S.tx.filter(x => x.t === 'out' && x.a >= 50 && x.d <= today() && x.d >= dayOffset(today(), -730) && !done.has(x.id) && garCat(x.c, x.s)).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 12);
+  view.innerHTML = '<div class="sec" style="gap:20px">' + backBtn('Movimenti', {screen:'tx'}) + dueTabs('gar') + '<div class="intro"><span class="label">Acquisti</span><h2>Le mie garanzie</h2><p class="muted">Fino a quando puoi restituire un acquisto e fino a quando è in garanzia. L\'app te lo ricorda 3 giorni prima della fine del reso e un mese prima della fine della garanzia.</p></div>' +
+    '<button class="btn" id="gw-new" style="align-self:flex-start">' + ic('plus') + 'Aggiungi un acquisto</button>' +
+    (A.length ? '<div class="list" id="gw-list">' + A.map(row).join('') + '</div>' : '<div class="note">Nessuna garanzia attiva. Le più utili da segnare sono quelle delle cose costose: elettrodomestici, telefono, computer, occhiali.</div>') +
+    (P.length ? '<div class="sec"><span class="label">Dai tuoi movimenti</span><p class="small muted" style="margin:0">Tocca un acquisto per aggiungere reso o garanzia.</p>' + corta(P.map(x => '<button class="item" data-gt="' + esc(x.id) + '">' + catTile('out', catOf('out', x.c)) + '<span class="t"><b>' + esc(x.n || x.s || catOf('out', x.c).n) + '</b><span class="sub">' + dlong(x.d) + ' · ' + eur2(shTot(x)) + '</span></span>' + ic('plus') + '</button>'), 4, 'acquisti') + '</div>' : '') +
+    (Z.length ? '<details class="piu"><summary>Terminate (' + Z.length + ')</summary><div class="list">' + Z.map(row).join('') + '</div></details>' : '') + '</div>';
+  const put = (old, g, tx) => { if (!g) { S.gar = S.gar.filter(x => x !== old); toast('Garanzia tolta'); } else if (old) Object.assign(old, g); else { S.gar.push(Object.assign({id:uid(), tx:tx || ''}, g)); garPerm(); } if (g) toast('Garanzia salvata'); save(); const y = window.scrollY; renderGar(); window.scrollTo({top:y}); };
+  view.querySelector('#gw-new').onclick = () => garPop(null, {solo:true}, g => put(null, g));
+  view.querySelectorAll('[data-gw]').forEach(b => b.onclick = () => { const g = S.gar.find(x => x.id === b.dataset.gw); if (g) garPop(g, {solo:!g.tx || !S.tx.some(x => x.id === g.tx)}, v => put(g, v)); });
+  view.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { const x = S.tx.find(y => y.id === b.dataset.gt); if (!x) return; garPop(null, {base:{n:x.n || x.s || '', d:x.d, a:shTot(x)}}, g => put(null, g, x.id)); });
+}
 /* ---------- ricorrenti: tutte le entrate e uscite che si ripetono, in un posto solo ---------- */
 function recNext(r){ const t = today(); for (let k = 0, ym = r.from > curYM() ? r.from : curYM(); k < 60; k++, ym = addMonths(ym, 1)) { const d = recDates(r, ym).find(x => x >= t); if (d) return d; } return null; }
 function recLast(r){ const t = today(); for (let k = 0, ym = curYM(); k < 600 && ym >= r.from; k++, ym = addMonths(ym, -1)) { const d = recDates(r, ym).filter(x => x <= t).pop(); if (d) return d; } return null; }
@@ -3915,7 +3987,7 @@ function renderDues(){
         '<button class="btn" data-dec="renew">Rinnovo</button><button class="btn ghost" data-dec="nego">Rinegoziato</button><button class="btn ghost" data-dec="less">Ridotto</button><button class="btn danger" data-dec="cancel">Disdetto</button></div>' +
       '<div id="dec"></div><div class="row"><a class="small" href="' + dueCal(D) + '" target="_blank" rel="noopener">Promemoria nel calendario un mese prima</a><button class="textlink" ' + nav$({screen:'dues', form:D.id}) + '>Modifica</button></div></div>';
   }
-  view.innerHTML = '<div class="sec" style="gap:20px">' + backBtn('Movimenti', {screen:'tx'}) + '<div class="intro"><span class="label">Calendario</span><h2>Scadenze e rinnovi</h2><p class="muted">Assicurazioni, abbonamenti, bollo, canoni. Un mese prima della scadenza l\'app ti avvisa: è il momento di decidere se rinnovare, rinegoziare, ridurre o disdire.</p></div>' +
+  view.innerHTML = '<div class="sec" style="gap:20px">' + backBtn('Movimenti', {screen:'tx'}) + dueTabs('dues') + '<div class="intro"><span class="label">Calendario</span><h2>Scadenze e rinnovi</h2><p class="muted">Assicurazioni, abbonamenti, bollo, canoni. Un mese prima della scadenza l\'app ti avvisa: è il momento di decidere se rinnovare, rinegoziare, ridurre o disdire.</p></div>' +
     '<div class="io"><div><span class="label">Costo all\'anno</span><b>' + eur(yr) + '</b></div><div><span class="label">Risparmiato con le decisioni</span><b style="color:' + IN_COL + '">' + eur(cut) + '</b></div></div>' +
     (body || '<button class="btn" style="align-self:flex-start" ' + nav$({screen:'dues', form:'new'}) + '>' + ic('plus') + 'Aggiungi una scadenza</button>') +
     (L.length ? '<div class="list">' + L.map(d => { const st = dueState(d); return '<button class="item" ' + nav$({screen:'dues', open:d.id}) + '>' + catTile('out', catOf('out', d.c)) + '<span class="t"><b>' + esc(d.n) + '</b><span class="sub">' + eur2(d.a) + ' ' + FREQ[d.freq][0] + ' · ' + dshort(d.date) + '</span></span><span class="status" style="background:' + st.c + '">' + (dueDays(d) < 0 ? 'Scaduta' : dueDays(d) + ' gg') + '</span></button>'; }).join('') + '</div>'
@@ -5662,7 +5734,7 @@ async function lockCard(){
 
 /* ---------- shell: menù laterale, occhio, scorrimento, spiegazioni ---------- */
 const MENU = [
-  ['Il mio denaro', [['tx', 'Movimenti', 'list'], ['rec', 'Ricorrenti', 'repeat'], ['dues', 'Scadenze e rinnovi', 'calendar'], ['owe', 'Chi deve cosa', 'users'], ['stats', 'Statistiche', 'chart'], ['review', 'Revisione mensile', 'check']]],
+  ['Il mio denaro', [['tx', 'Movimenti', 'list'], ['rec', 'Ricorrenti', 'repeat'], ['dues', 'Scadenze e rinnovi', 'calendar'], ['gar', 'Garanzie e resi', 'shield'], ['owe', 'Chi deve cosa', 'users'], ['stats', 'Statistiche', 'chart'], ['review', 'Revisione mensile', 'check']]],
   ['Patrimonio', [['pillars', 'I 4 pilastri', 'pillars'], ['goals', 'Obiettivi', 'target'], ['sim', 'Simulatore del futuro', 'chart'], ['debts', 'Finanziamenti e debiti', 'bank']]],
   ['Crescere', [['gym', 'Palestra: percorso', 'dumbbell'], ['missions', 'Sfide e missioni', 'star'], ['learn', 'Impara', 'book'], ['game', 'Vita virtuale, il gioco', 'play'], ['well', 'Benessere', 'leaf']]],
   ['App', [['settings', 'Impostazioni', 'gear'], ['help', 'Aiuto e guida', 'book'], ['support', 'Sostieni Buddy4Free', 'heart']]]
@@ -6435,7 +6507,7 @@ function diagText(){ const g = k => { try { return localStorage.getItem(k); } ca
   return ['Buddy4Free Risparmio · segnalazione',
     L('Versione', () => { const m = document.querySelector('meta[name="b4f-build"]'); return (m ? m.content : 'anteprima') + (window.B4FNative ? ' · app Android ' + window.B4FNative.version() : ''); }), ...(window.B4FNative && window.B4FNative.stepsDiag ? [L('Connessione Salute', () => window.B4FNative.stepsDiag())] : []), L('Avvio della pagina', () => (window.__b4fAvvio || '?') + ' ms dall\'apertura del motore'), L('Data', () => new Date().toLocaleString('it-IT')), L('Schermata', () => R.screen),
     L('Tema', () => themePref() + ' (' + document.documentElement.dataset.theme + ')'), L('Schermo', () => innerWidth + '×' + innerHeight), L('Telefono', () => navigator.userAgent),
-    L('Dati', () => arr(S.tx) + ' movimenti, ' + arr(S.rec) + ' ricorrenti, ' + arr(S.moves) + ' movimenti dei pilastri, ' + arr(S.goals) + ' obiettivi, ' + arr(S.debts) + ' finanziamenti, ' + arr(S.dues) + ' scadenze, storico ' + Object.values(S.hist || {}).reduce((t, h) => t + arr(h), 0) + ' mesi'),
+    L('Dati', () => arr(S.tx) + ' movimenti, ' + arr(S.rec) + ' ricorrenti, ' + arr(S.moves) + ' movimenti dei pilastri, ' + arr(S.goals) + ' obiettivi, ' + arr(S.debts) + ' finanziamenti, ' + arr(S.dues) + ' scadenze, ' + arr(S.gar) + ' garanzie, storico ' + Object.values(S.hist || {}).reduce((t, h) => t + arr(h), 0) + ' mesi'),
     L('Memoria usata', () => Math.round(((g('b4f-finanza-v1') || '').length) / 1024) + ' KB'), L('Copia offline', () => navigator.serviceWorker && navigator.serviceWorker.controller ? 'sì' : 'no'),
     L('Rallentamenti', () => Array.isArray(slow) && slow.length ? slow.slice(-10).map(x => x.t + ' ' + x.ms + ' ms (' + x.s + ')').join('; ') : 'nessuno'),
     L('Ultimo errore', () => err ? err.t + ' ' + err.m + ' ' + String(err.s || '').split('\n').slice(0, 3).join(' / ') : 'nessuno')].join('\n'); }

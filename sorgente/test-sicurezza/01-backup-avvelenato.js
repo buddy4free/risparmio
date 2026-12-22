@@ -1,6 +1,6 @@
 // Backup malevolo: codice in ogni campo (A = testi e codici, B = anche numeri, date e colori), ripristino e giro di tutte le schermate
 const {OUT, ok, fine, apri, demo, PAYLOAD, fs} = require('./comune');
-const SCREENS = ['home','tx','stats','an','cats','pillars','pillar','goal','dues','debts','settings','gym','missions','mission','learn','lesson','read','whatif','sim','review','gtips','well','wbi','legend','champ','notif','import','add','privacy','terms','breath','rec','cmp','charts','pay','howto','trasloco','support','owe'];
+const SCREENS = ['home','tx','stats','an','cats','pillars','pillar','goal','dues','gar','debts','settings','gym','missions','mission','learn','lesson','read','whatif','sim','review','gtips','well','wbi','legend','champ','notif','import','add','privacy','terms','breath','rec','cmp','charts','pay','howto','trasloco','support','owe'];
 const SEL = '#view button:not(.danger), #view [data-nav], #view .chip, #view [data-id], #view summary';
 (async () => { await Promise.all(['A', 'B'].map(async V => { /* le due varianti insieme, ognuna nel suo browser */
   const {b, p, errs, hits} = await apri(); await demo(p);
@@ -15,7 +15,7 @@ const SEL = '#view button:not(.danger), #view [data-nav], #view .chip, #view [da
   ok(V + ' backup ripristinato', await p.evaluate(() => S.tx.length > 50));
   ok(V + ' nessun __proto__ inquinato', await p.evaluate(() => Object.getPrototypeOf(S) === Object.prototype && ({}).polluted === undefined));
   const q = await p.evaluate(() => ({g:(S.goals[0] || {}).id, c:(S.cats.out[0] || {}).id, ci:(S.cats.in[0] || {}).id, d:(S.debts[0] || {}).id, du:(S.dues[0] || {}).id}));
-  const routes = SCREENS.map(s => ({screen:s})).concat(['profilo','aspetto','sicurezza','dati','aiuto','info','avanzate'].map(k => ({screen:'settings', sec:k}))).concat([{screen:'tags'}, {screen:'goal', id:q.g}, {screen:'cats', t:'out', id:q.c}, {screen:'cats', t:'in', id:q.ci}, {screen:'cats', t:'out'}, {screen:'pillar', id:'liq'}, {screen:'pillar', id:'emerg'}, {screen:'pillar', id:'inv'}, {screen:'debts', open:q.d}, {screen:'dues', form:q.du}, {screen:'lesson', i:0}, {screen:'read', i:0}]);
+  const routes = SCREENS.map(s => ({screen:s})).concat(['profilo','aspetto','sicurezza','dati','aiuto','info','avanzate'].map(k => ({screen:'settings', sec:k}))).concat([{screen:'tags'}, {screen:'goal', id:q.g}, {screen:'cats', t:'out', id:q.c}, {screen:'cats', t:'in', id:q.ci}, {screen:'cats', t:'out'}, {screen:'pillar', id:'liq'}, {screen:'pillar', id:'emerg'}, {screen:'pillar', id:'inv'}, {screen:'debts', open:q.d}, {screen:'dues', form:q.du}, {screen:'gar'}, {screen:'lesson', i:0}, {screen:'read', i:0}]);
   let clicks = 0;
   for (const r of routes) { try { await p.evaluate(r => nav(r), r); await p.waitForTimeout(200); } catch (e) { errs.push('nav ' + JSON.stringify(r) + ' ' + e.message.split('\n')[0]); continue; }
     const n = await p.evaluate(s => document.querySelectorAll(s).length, SEL);

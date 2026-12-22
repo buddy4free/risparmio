@@ -5,7 +5,7 @@ python3 sorgente/build_pwa.py || exit 1
 PORT=8767
 if ! curl -s -o /dev/null "http://localhost:$PORT/"; then (setsid nohup python3 -m http.server $PORT >/dev/null 2>&1 &); sleep 1; fi
 esito=0
-for t in sorgente/test-sicurezza/0*.js; do
+for t in sorgente/test-sicurezza/[0-9]*.js; do
   echo "=== $(basename "$t")"
   node "$t" || esito=1
 done

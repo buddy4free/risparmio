@@ -95,6 +95,7 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Niente classificazione da fare a ogni spesa: Lorenzo la ritiene non sostenibile.
 
 ## Prezzi al consumo Istat (22/12/2026)
+- Dal 22/12/2026 anche senza nota (`inflNoNote`): spese mensili seguite mese per mese, annuali, prezzi quasi fissi; mai dove l'importo dipende dalla quantità (`INFL_NO`, `INFL_NOS`). «Come si calcola» mostra il conto e tutte le voci. Test: `13-inflazione.js`.
 - "La tua inflazione" confronta gli ultimi 12 mesi interi con i 12 prima, accanto all'inflazione italiana calcolata sugli stessi mesi (IPCA Istat, distribuito da Eurostat). I numeri stanno nella riga `const ISTAT` di `sorgente/fin-app.html` e li scrive solo `python3 sorgente/prezzi.py` (controlli inclusi), mai a mano. Una routine li aggiorna ogni 3 mesi in silenzio: niente fumetto NEWS, niente riga in NOVITA, nessun messaggio.
 
 ## Resoconto PDF (19/11/2026)

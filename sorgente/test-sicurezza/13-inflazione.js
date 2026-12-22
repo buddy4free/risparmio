@@ -19,6 +19,8 @@ const {apri, demo} = require('./comune');
     T('conNota', [M('05', 'casa', 'Affitto', up(600, 660), 'Casa mia'), M('10', 'abbonamenti', 'Streaming', up(10, 11))]);
     T('cenaConNota', [M('05', 'ristoranti', 'Ristorante', k => (k <= 12 ? 44 : 36) + k % 3 * 8, 'Cena'), M('06', 'ristoranti', 'Bar e caffè', up(1.2, 1.3), 'Caffè')]);
     S.rec = []; S.tx = [z(24, '01', 'altro', '', 1)].concat(M('05', 'casa', 'Affitto', up(600, 660)), M('10', 'abbonamenti', 'Streaming', up(10, 11)), M('12', 'sport', 'Palestra', up(40, 44)), M('14', 'viaggi', '', up(900, 300))); save(); nav({screen:'cmp'}); out.giu = document.getElementById('cp-cov').innerText;
+    /* due salvataggi nello stesso istante: i conti non restano quelli di prima */
+    { const D = Date.now; Date.now = () => 1; S.rec = []; S.tx = [z(1, '10', 'casa', '', 10)]; save(); const a = monthTx(addMonths(cm, -1))[0].a; S.tx = [z(1, '10', 'casa', '', 20)]; save(); out.rev = [a, monthTx(addMonths(cm, -1))[0].a]; Date.now = D; }
     S.rec = []; S.tx = Array.from({length:9000}, (_, i) => ({id:'x' + i, t:'out', c:S.cats.out[i % 20].id, s:'', a:3 + i % 37, n:'', d:dayOffset(today(), -(i % 740)), p:'liq'})); save(); const t = Date.now(); inflCalc(); out.ms = Date.now() - t;
     S.tx = [z(24, '01', 'altro', '', 1)].concat(M('05', 'casa', 'Affitto', up(600, 660)), M('10', 'abbonamenti', 'Streaming', up(10, 11)), M('12', 'sport', 'Palestra', up(40, 44))); save(); nav({screen:'cmp'}); out.txt = document.getElementById('cp-infl').innerText; document.querySelector('#cp-how').open = true; out.how = document.getElementById('cp-how').innerText.replace(/\s+/g, ' '); S.tx = S.tx.slice(0, 26); save(); nav({screen:'cmp'}); out.poco = document.getElementById('cp-infl').innerText; return out; });
   const eq = (k, L) => ok(k, JSON.stringify((R[k].L || []).slice().sort()) === JSON.stringify(L.sort()), JSON.stringify(R[k]));
@@ -26,6 +28,7 @@ const {apri, demo} = require('./comune');
   eq('dueStreaming', [['Streaming', 12.99, 13.99, 12], ['Streaming', 5.99, 5.99, 12]]); eq('stessoGiorno', [['Streaming', 12.99, 13.99, 12], ['Streaming', 5.99, 6.99, 12]]); eq('nuovo', [['Streaming', 10, 10, 12]]); eq('metaAnno', [['Musica', 10, 11, 12]]); eq('saltato', [['Musica', 10, 11, 11]]);
   eq('quantita', []); eq('annuali', [['Auto', 400, 440, 1], ['Auto', 200, 210, 1], ['Bollo auto', 180, 180, 1]]); eq('barbiere', [['Parrucchiere', 20, 22, 7]]); eq('ricorrente', [['Mutuo', 500, 500, 12]]); eq('conNota', [['Casa mia', 600, 660, 12], ['Streaming', 10, 11, 12]]);
   eq('cenaConNota', [['Caffè', 1.2, 1.3, 12]]); ok('prezzi su e spesa totale giù: la scheda lo dice', /3 voci/.test(R.giu) && /sceso del 3[0-9]%/.test(R.giu), R.giu);
+  ok('due salvataggi nello stesso istante', R.rev.join() === '10,20', R.rev);
   ok('veloce con 9.000 movimenti', R.ms < 500, R.ms); console.log('ms', R.ms); ok('la scheda mostra il risultato', R.txt.includes('10,0%'), R.txt); ok('il conto è spiegato con i numeri', /7[.]?800 €/.test(R.how) && /8[.]?580 €/.test(R.how) && /780 €/.test(R.how) && /Affitto · 12 volte/.test(R.how), R.how); ok('con poche voci lo spiega', R.poco.includes('La nota non serve') && R.poco.includes('ce n\'è una'), R.poco); ok('nessun errore', !err.length, err.join());
   await b.close(); console.log(male ? male + ' PROVE NON SUPERATE' : 'Tutte le prove superate'); process.exit(male ? 1 : 0);
 })();

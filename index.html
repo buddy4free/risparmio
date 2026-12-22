@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612222044">
+<meta name="b4f-build" content="202612222046">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8xniLI03myH8e91UZhS4V47iy6vwbj6jhDLWSkaWFqI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R8FoIZo/uuTPPzo3o1uB0u9vD7iZ7I7TqtFXPwlz2rk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -1306,7 +1306,8 @@ function remSync(){ clearTimeout(remT); remT = setTimeout(async () => { remNativ
   await (await caches.open('b4f-rem')).put('rem.json', new Response(JSON.stringify(st), {headers:{'content-type':'application/json'}})); } catch(e) {} }, 1200); }
 /* dopo "Salva" si mostra subito la schermata e si scrive in memoria un attimo dopo; se l'app va in secondo piano si scrive subito */
 let saveSoonT = 0, savePending = false;
-function saveSoon(){ savePending = true; S.savedAt = Date.now(); cancelAnimationFrame(saveSoonT); saveSoonT = requestAnimationFrame(() => setTimeout(() => { if (savePending) save(); }, 0)); }
+var saveRev = 0; /* cresce a ogni salvataggio: due salvataggi nello stesso millesimo di secondo restano distinti */
+function saveSoon(){ saveRev++; savePending = true; S.savedAt = Date.now(); cancelAnimationFrame(saveSoonT); saveSoonT = requestAnimationFrame(() => setTimeout(() => { if (savePending) save(); }, 0)); }
 const saveNow = () => { if (savePending) save(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); }); window.addEventListener('pagehide', saveNow);
 /* app Android: una copia dei dati in un file che il backup automatico di Android salva (cifrato) nell'account Google dell'utente */
@@ -1316,7 +1317,7 @@ function dataOut(){ const d = Object.assign({app:'buddy4free-risparmio', exporte
 function copiaSoon(){ if (!(window.B4FNative && window.B4FNative.copiaSalva)) return; clearTimeout(copiaT); copiaT = setTimeout(() => { try {
   if (S.setup && !S.demo) window.B4FNative.copiaSalva(JSON.stringify(dataOut())); } catch(e) {} }, 3000); }
 document.addEventListener('visibilitychange', () => { if (document.hidden && copiaT) { clearTimeout(copiaT); copiaT = 0; try { if (S.setup && !S.demo && window.B4FNative && window.B4FNative.copiaSalva) window.B4FNative.copiaSalva(JSON.stringify(dataOut())); } catch(e) {} } });
-function save(){
+function save(){ saveRev++;
   savePending = false; S.savedAt = Date.now(); remSync();
   try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e) {}
   copiaSoon();
@@ -1363,7 +1364,7 @@ const navMaxYM = () => { const a = addMonths(curYM(), 12), f = lastYM(); return 
 /* i movimenti di ogni mese si calcolano una volta e si riusano finché non cambia qualcosa (ogni salvataggio azzera la memoria) */
 let _mtKey = '', _mt = new Map(), _byM = null;
 function monthTx(ym){
-  const key = S.savedAt + ':' + S.tx.length + ':' + S.rec.length + ':' + today();
+  const key = saveRev + ':' + S.savedAt + ':' + S.tx.length + ':' + S.rec.length + ':' + today();
   if (key !== _mtKey) { _mtKey = key; _mt = new Map(); _byM = new Map(); S.tx.forEach(x => { const m = ymOf(x.d); if (!_byM.has(m)) _byM.set(m, []); _byM.get(m).push(x); }); }
   if (!_mt.has(ym)) _mt.set(ym, monthTxCalc(ym));
   return _mt.get(ym).slice();
@@ -1385,7 +1386,7 @@ const essOld = x => catOf('out', x.c).disc || ESS_SUB.includes(x.s); /* vecchia 
 const essKey = x => { const n = (x.n || '').trim().toLowerCase(); return n.length > 2 ? n + '|' + x.c : null; };
 function essLabel(x){ const E = S.ess || {}; if (E.tx && E.tx[x.id]) return E.tx[x.id]; const k = essKey(x); return k && E.note && E.note[k] || null; }
 let _essK = '', _essB = {}, _essS = {};
-function essCache(){ const k = S.savedAt + ':' + S.tx.length + ':' + S.rec.length + ':' + today(); if (k !== _essK) { _essK = k; _essB = {}; _essS = {}; } }
+function essCache(){ const k = saveRev + ':' + S.savedAt + ':' + S.tx.length + ':' + S.rec.length + ':' + today(); if (k !== _essK) { _essK = k; _essB = {}; _essS = {}; } }
 function essBase(c, ym){ essCache(); const E = S.ess || {}; if (E.base && E.base[c] != null) return E.base[c]; const key = c + '|' + ym; if (key in _essB) return _essB[key];
   const vals = []; for (let i = 1; i <= 12; i++) { const L = monthTx(addMonths(ym, -i)).filter(x => !x.plan); if (!L.length) continue; vals.push(L.filter(x => x.t === 'out' && x.c === c && !(x.rec && !essOld(x)) && essLabel(x) == null && essNat(x) === 'b').reduce((t, x) => t + x.a, 0)); }
   vals.sort((a, b) => a - b); return (_essB[key] = vals.length >= 3 ? vals[Math.floor((vals.length - 1) * 0.3)] : null); }
@@ -1656,7 +1657,7 @@ const targets = () => ({liq:S.tgt.liq || Math.round(avgOut() * S.liqMonths / 50)
 const pilFrom = () => S.pilFrom || today();
 let _eff = null, _effKey = '';
 function txEffects(){
-  const key = S.savedAt + ':' + S.tx.length + ':' + S.rec.length + ':' + today() + ':' + pilFrom();
+  const key = saveRev + ':' + S.savedAt + ':' + S.tx.length + ':' + S.rec.length + ':' + today() + ':' + pilFrom();
   if (_eff && _effKey === key) return _eff;
   const from = pilFrom(), out = [];
   for (let ym = [ymOf(from)].concat(S.tx.filter(x => x.f).map(x => ymOf(x.d))).sort()[0]; ym <= curYM(); ym = addMonths(ym, 1)) monthTx(ym).forEach(x => { if (x.by || x.imp || (x.d < from && !x.f) || x.d > today()) return; out.push({d:x.d, k:x.p || 'liq', a:x.t === 'in' ? x.a : -x.a, n:(x.t === 'in' ? 'Entrata: ' : x.a < 0 ? 'Rimborso: ' : 'Uscita: ') + catOf(x.t, x.c).n + (x.n ? ' · ' + x.n : ''), tx:true}); });

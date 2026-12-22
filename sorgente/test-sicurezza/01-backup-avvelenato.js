@@ -1,10 +1,10 @@
 // Backup malevolo: codice in ogni campo (A = testi e codici, B = anche numeri, date e colori), ripristino e giro di tutte le schermate
 const {OUT, ok, fine, apri, demo, PAYLOAD, fs} = require('./comune');
-const SCREENS = ['home','tx','stats','an','cats','pillars','pillar','goal','dues','debts','settings','gym','missions','mission','learn','lesson','read','whatif','sim','review','gtips','well','wbi','legend','champ','notif','import','add','privacy','terms','breath','rec','cmp','charts','pay','howto','trasloco','support'];
+const SCREENS = ['home','tx','stats','an','cats','pillars','pillar','goal','dues','debts','settings','gym','missions','mission','learn','lesson','read','whatif','sim','review','gtips','well','wbi','legend','champ','notif','import','add','privacy','terms','breath','rec','cmp','charts','pay','howto','trasloco','support','owe'];
 const SEL = '#view button:not(.danger), #view [data-nav], #view .chip, #view [data-id], #view summary';
-(async () => { for (const V of ['A', 'B']) {
+(async () => { await Promise.all(['A', 'B'].map(async V => { /* le due varianti insieme, ognuna nel suo browser */
   const {b, p, errs, hits} = await apri(); await demo(p);
-  const bk = await p.evaluate(([P, V]) => { const d = JSON.parse(JSON.stringify(S)); const skip = new Set(['t', 'screen', 'kind', 'rec', 'g']);
+  const bk = await p.evaluate(([P, V]) => { const ex = S.tx.find(x => x.t === 'out' && x.a > 1); ex.sh = [{n:'Anna', a:.5}, {n:'Ugo', a:.4, ok:{d:today()}}]; S.subNo = ['prova']; ex.gr = 'g1'; const ey = S.tx.filter(x => x.t === 'out' && x.a > 1)[1]; ey.sh = [{n:'Ugo', a:.3}]; ey.by = {n:'Ugo'}; S.groups = [{id:'g1', n:'Gruppo', p:[{n:'Anna'}, {n:'Ugo'}]}, {id:'g2', n:'Vecchio', p:[{n:'Ugo'}], off:1}]; const d = JSON.parse(JSON.stringify(S)); const skip = new Set(['t', 'screen', 'kind', 'rec', 'g']);
     const isDate = s => /^\d{4}-\d{2}(-\d{2})?(T.*)?$/.test(s), isCol = s => /^#[0-9a-f]{3,8}$/i.test(s);
     const walk = (o, k) => { if (Array.isArray(o)) return o.map(x => walk(x, k)); if (o && typeof o === 'object') { for (const kk of Object.keys(o)) if (kk !== 'lock') o[kk] = walk(o[kk], kk); return o; }
       if (typeof o === 'string') { if (V === 'A' && (skip.has(k) || isDate(o) || isCol(o) || k === 'i' || k === 'col')) return o; if (V === 'B' && skip.has(k) && k !== 'g') return o; return o + P; }
@@ -30,4 +30,4 @@ const SEL = '#view button:not(.danger), #view [data-nav], #view .chip, #view [da
   ok(V + ' CSV e PDF generati con dati avvelenati', saved.length >= 2, saved.join(' '));
   ok(V + ' nessun codice eseguito o HTML iniettato (' + clicks + ' clic)', !hits.length, hits.slice(0, 3).join(' | '));
   ok(V + ' nessun errore della pagina', !errs.length, errs.slice(0, 3).join(' | '));
-  await b.close(); } fine(); })();
+  await b.close(); })); fine(); })();

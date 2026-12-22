@@ -6,3 +6,4 @@ Alla pubblicazione automatica (vedi `.github/workflows/pubblica.yml`) diventano 
 - Palestra più corta: nelle Sfide vedi prima le 5 missioni più vicine alle tue spese, in Impara le prossime 3 lezioni di ogni argomento. Le altre si aprono con un tocco.
 - Garanzie e resi (Scadenze → Garanzie e resi): quando registri un acquisto che si può rompere o restituire, segni fino a quando vale il reso e la garanzia, e l'app te lo ricorda prima. È facoltativo.
 - Resoconti PDF più chiari: colonne a confronto con la differenza in euro, «la tua spesa di sempre» separata dall'extra, meno pagine e testi più leggibili. Nell'Approfondito c'è anche la tua inflazione, se hai più di un anno di movimenti.
+- Abbonamenti da riconoscere (Movimenti → Ricorrenti): ora l'app li trova anche se non scrivi la nota, bastano 2 mesi per la categoria Abbonamenti e riconosce anche quelli che si pagano una volta all'anno. Se non trova niente di nuovo, te lo dice.

@@ -10,5 +10,5 @@ Alla pubblicazione automatica (vedi `.github/workflows/pubblica.yml`) diventano 
 - Le etichette ora contano anche le entrate e mostrano il saldo.
 - Statistiche più ordinate: Panoramica è più corta; le entrate per voce e le etichette sono in Analisi; questo mese e la media dei 3 prima sono in Confronta. I dati sono gli stessi.
 - Home più corta, nello stesso ordine: «Dove vanno i tuoi soldi» mostra le prime 3 voci (le altre sono in Statistiche); il coach mostra l'osservazione più importante e le altre con un tocco, insieme a «La tua prossima mossa».
-- Vita virtuale, il gioco (Palestra → Gioco): accompagni Sara, Amina, Giulia o Carla tra lavoro, colloqui, imprevisti, tentazioni e sogni, e alla fine vedi perché il loro patrimonio è cresciuto o sceso. Le cifre sono inventate, i tuoi dati non c'entrano.
+- Vita virtuale, il gioco (Palestra → Vita virtuale): accompagni Sara, Amina, Giulia o Carla tra lavoro, colloqui, imprevisti, tentazioni e sogni, e alla fine vedi perché il loro patrimonio è cresciuto o sceso. Le cifre sono inventate, i tuoi dati non c'entrano.
 - Palestra più corta: nelle Sfide vedi prima le 5 missioni più vicine alle tue spese, in Impara le prossime 3 lezioni di ogni argomento. Le altre si aprono con un tocco.

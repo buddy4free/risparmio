@@ -126,7 +126,7 @@ function fx(...a){$('fx').innerHTML=a.filter(Boolean).map(x=>`<i>${x}</i>`).join
 function ser(n){G.s=Math.max(0,Math.min(10,G.s+n));return n?`${n>0?'+':'−'}${Math.abs(n)} serenità`:''}
 const storia=t=>G.fatti.push([G.t,t]);
 const btn=(t,s,go,o={})=>({t,s,go,o});
-function box(h,p,B=[],extra='',dopo=''){$('box').innerHTML=(h?`<h2>${h}</h2>`:'')+(p?`<p class="say">${p}</p>`:'')+extra+B.map((b,i)=>`<button data-i="${i}" class="${b.o.y?'y':b.o.l?'lk':''}" ${b.o.no?'disabled':''}>${b.t}${b.s?`<small>${b.s}</small>`:''}</button>`).join('')+dopo;$('box').querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>B[x.dataset.i].go());$('box').querySelectorAll('[data-vai]').forEach(x=>x.onclick=()=>HK.vai(VAI[x.dataset.vai]));if(H&&H.getBoundingClientRect().top<-60)H.scrollIntoView()}
+function box(h,p,B=[],extra='',dopo=''){const vecchio=$('box').querySelector('h2'),stessa=vecchio&&vecchio.innerHTML===h;$('box').innerHTML=(h?`<h2>${h}</h2>`:'')+(p?`<p class="say">${p}</p>`:'')+extra+B.map((b,i)=>`<button data-i="${i}" class="${b.o.y?'y':b.o.l?'lk':''}" ${b.o.no?'disabled':''}>${b.t}${b.s?`<small>${b.s}</small>`:''}</button>`).join('')+dopo;$('box').querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>B[x.dataset.i].go());$('box').querySelectorAll('[data-vai]').forEach(x=>x.onclick=()=>HK.vai(VAI[x.dataset.vai]));/* stessa schermata ridisegnata (es. soldi nei barattoli): si resta dove si è */if(!stessa&&H&&H.getBoundingClientRect().top<-60)H.scrollIntoView()}
 const vai=k=>{G.at=k;su();S[k]()},vai0=vai;
 /* fine di un momento: si passa al prossimo */
 function poi(h,p,extra=''){su();box(h,p,[btn(G.sch.length?'Continua':G.t<3?'Passa al mese dopo':'Passa alla prossima stagione','',avanti,{y:1})],extra)}

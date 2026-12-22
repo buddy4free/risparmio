@@ -104,6 +104,12 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 ## Monte Carlo (22/11/2026)
 - Simulatore: `mcRun` (accumulo, 1.000 scenari, rendimenti log-normali con volatilità del profilo `MC_VOL`), `mcDraw` (durata di un capitale con prelievi che crescono con l'inflazione), `mcFan` (ventaglio con i valori p10/p50/p90 scritti sul grafico). Seme fisso per gli stessi dati (`MC_SEED`, "Ripeti con 1.000 scenari nuovi" lo cambia). Spiegazione del metodo nella scheda. Nel PDF Approfondito capitolo "Il futuro in 1.000 scenari".
 
+## Vita virtuale, il gioco (22/12/2026, scelte di Lorenzo)
+- Sorgente: `sorgente/vita-virtuale/gioco.js`, inserito nella pagina da `build_pwa.py` e `anteprima.py` al posto di `/*__VITA__*/`. Vive in un riquadro isolato (shadow DOM); partita in `b4f-vita-1` e avviso in `b4f-vita-x`, fuori da `S` e dal backup. Test: `08-vita.js`. Ha una scheda sua: Palestra → Vita virtuale (`renderGame`), chiesta da Lorenzo il 22/12; le ultime 8 vite in `b4f-vita-x`.
+- Regole: nessun giudizio sulle scelte; colloqui senza fortuna, con spiegazione; si impara soprattutto lavorando (70-20-10); da Sara con 380 € si può arrivare indipendenti a 30 anni, ma è raro; chi si concede tutto ci arriva anni dopo o mai, dire sempre no abbassa la serenità; stagioni sempre diverse; finale con i perché e il richiamo alla vita vera.
+- Risparmio automatico: a ogni stagione si vede comunque dove vanno i soldi e si può cambiare o tornare a dividerli a mano (Lorenzo, 22/12: altrimenti non resta in testa). Solo Giulia ha un figlio (`figlio()`), finché ha 18 anni: mai dedurlo da `G.fi`, che contiene anche il gatto.
+- Avviso «ti aspetta» solo nell'app Android, solo se chiesto dalla pausa, mai nel giorno in cui si è giocato.
+
 ## Linguaggio dei testi (coach, suggerimenti, obiettivi)
 - Mai frasi che sembrino consigli finanziari o ordini ("fai questo", "sposta questo", "riduci", "imposta un bonifico"): l'app descrive i dati e le conseguenze ("al ritmo attuale…", "servirebbero…", "con il 30% in meno…"), la scelta resta all'utente.
 - Niente budget né regole tipo 50/30/20: Lorenzo lavora con la **capacità di risparmio** (entrate − spese essenziali) e con il confronto con se stessi (mese scorso, propria media, propri record), deciso il 19/11/2026.

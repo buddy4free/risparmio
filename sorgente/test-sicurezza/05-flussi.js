@@ -100,7 +100,7 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   ok('previsione con i movimenti programmati anche in Statistiche, «Stipendio in arrivo» al posto del rosso', fcT.f && fcT.l === 'Stipendio in arrivo' && fcT.bars && fcT.pill, JSON.stringify(fcT));
 
   // 4. tutte le schermate si aprono senza errori
-  const scr = ['home', 'tx', 'charts', 'stats', 'an', 'review', 'pillars', 'goals', 'sim', 'debts', 'gym', 'missions', 'learn', 'well', 'rec', 'dues', 'tags', 'cats', 'pay', 'notif', 'legend', 'howto', 'support', 'privacy', 'terms'];
+  const scr = ['home', 'tx', 'charts', 'stats', 'an', 'review', 'pillars', 'goals', 'sim', 'debts', 'gym', 'missions', 'learn', 'game', 'well', 'rec', 'dues', 'tags', 'cats', 'pay', 'notif', 'legend', 'howto', 'support', 'privacy', 'terms'];
   const vuote = [];
   for (const s of scr) { await close(); const e0 = errs.length; await p.evaluate(s => { try { nav({screen:s}); } catch (e) { console.error(e); } }, s); await p.waitForTimeout(250);
     const t = await p.evaluate(() => document.getElementById('view').innerText.trim().length); if (t < 20 || errs.length > e0) vuote.push(s + (errs.length > e0 ? ' (' + errs[errs.length - 1] + ')' : ' (vuota)')); }

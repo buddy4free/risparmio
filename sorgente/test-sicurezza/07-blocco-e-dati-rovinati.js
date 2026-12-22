@@ -12,7 +12,7 @@ async function blocco(){
   await p.evaluate(() => document.querySelectorAll('#catpop').forEach(x => x.remove()));
   // PIN a raffica in "Disattiva"
   await p.evaluate(() => nav({screen:'settings', sec:'sicurezza'})); await p.waitForTimeout(400); await p.click('#lk-off');
-  for (let i = 0; i < 6; i++) { await p.fill('#pq', '100' + i); await p.click('#pq-ok'); await p.waitForTimeout(200); }
+  for (let i = 0; i < 6; i++) { await p.fill('#pq', '100' + i); await p.click('#pq-ok'); if (i < 5) await p.waitForFunction(n => LOCK.fails === n, i + 1, {timeout:8000}).catch(() => {}); else await p.waitForTimeout(200); }
   await p.fill('#pq', '2580'); await p.click('#pq-ok'); await p.waitForTimeout(400);
   ok('"Disattiva": dopo 5 PIN sbagliati si aspetta', await p.evaluate(() => S.lock.on && LOCK.fails === 5 && LOCK.until > Date.now()));
   await p.evaluate(() => { LOCK.until = 0; }); await p.click('#pq-ok'); await p.waitForTimeout(400);

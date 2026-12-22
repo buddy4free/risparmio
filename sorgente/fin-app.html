@@ -565,7 +565,7 @@ button.cmsg span > span:first-child{text-decoration:underline;text-decoration-co
 .dentry{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .dentry small{color:var(--muted);font-weight:600}
 .dentry .v{min-width:0;overflow-wrap:anywhere}
-.gymtabs{margin-bottom:-4px}
+.gymtabs{margin-bottom:-4px}.gymtabs button{white-space:nowrap;padding:10px clamp(3px,1.8vw,10px);font-size:clamp(.74rem,3.7vw,.9rem)}.piu summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ytext)}.piu summary::-webkit-details-marker{display:none}.piu summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px}.piu[open] summary{display:none}
 .gymtabs button[aria-pressed="true"]{background:var(--yellow);color:#000}
 .badges{display:flex;flex-direction:column;gap:8px}
 .badge2{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;border:2px solid var(--yellow);border-radius:14px;padding:10px 12px}
@@ -1758,22 +1758,22 @@ window.addEventListener('popstate', () => {
   phoneBack();
 });
 const TABS = [['home','Home','house'],['tx','Movimenti','list'],['stats','Statistiche','chart'],['pillars','Pilastri','pillars'],['gym','Palestra','dumbbell'],['well','Benessere','leaf']];
-const TAB_OF = {import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'gym', mission:'gym', learn:'gym', lesson:'gym', wbi:'home', dues:'tx', owe:'tx', an:'stats', cmp:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', gym:'gym', read:'gym', champ:'gym', well:'well', breath:'well'};
+const TAB_OF = {vita:'gym', game:'gym', import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'gym', mission:'gym', learn:'gym', lesson:'gym', wbi:'home', dues:'tx', owe:'tx', an:'stats', cmp:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', gym:'gym', read:'gym', champ:'gym', well:'well', breath:'well'};
 function backBtn(label, r){ return '<button class="back" ' + nav$(r) + '>' + ic('left') + esc(label) + '</button>'; }
 let TABQ = null;
 function render(){
   const inApp = S.setup && !['welcome','setup'].includes(R.screen);
-  const tabs = document.getElementById('tabs'); tabs.hidden = !inApp || R.screen === 'add' || R.screen === 'howto';
+  const tabs = document.getElementById('tabs'); tabs.hidden = !inApp || ['add', 'howto', 'vita'].includes(R.screen); if (R.screen !== 'vita') VITA.smonta();
   tabs.firstElementChild.innerHTML = TABS.map(t => '<button data-tab="' + t[0] + '" aria-current="' + (TAB_OF[R.screen] === t[0]) + '">' + ic(t[2]) + t[1] + '</button>').join('');
   /* tocchi rapidi: la voce toccata si accende subito e si disegna solo l'ultima schermata scelta, non tutte quelle in mezzo */
   tabs.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tabs.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-current', String(x === b)));
     const go = !TABQ; TABQ = b.dataset.tab; if (go) requestAnimationFrame(() => setTimeout(() => { const t = TABQ; TABQ = null; if (t) nav({screen:t}); }, 0)); });
-  document.body.classList.remove('kpon', 'kpsave'); document.getElementById('fab').hidden = !inApp || ['add', 'breath', 'howto'].includes(R.screen); dialClose();
+  document.body.classList.remove('kpon', 'kpsave'); document.getElementById('fab').hidden = !inApp || ['add', 'breath', 'howto', 'vita'].includes(R.screen); dialClose();
   document.getElementById('fab').innerHTML = ic('plus');
-  document.getElementById('topbar').hidden = R.screen === 'welcome' || R.screen === 'add';
+  document.getElementById('topbar').hidden = ['welcome', 'add', 'vita'].includes(R.screen);
   document.getElementById('gear').hidden = true; document.getElementById('help').hidden = true;
   ({welcome:renderWelcome, setup:renderSetup, home:renderHome, tx:renderTx, charts:renderStats, stats:renderStats, add:renderAdd, pillars:renderPillars, pillar:renderPillar, goal:renderGoal,
-    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, cmp:renderCmp, notif:renderNotif, legend:renderLegend, howto:renderHowto, sim:renderSim, dues:renderDues, rec:renderRec, owe:renderOwe, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
+    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, cmp:renderCmp, notif:renderNotif, legend:renderLegend, howto:renderHowto, vita:renderVita, game:renderGame, sim:renderSim, dues:renderDues, rec:renderRec, owe:renderOwe, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
   postRender(); bindCarousels();
 }
 function demoBar(){ return S.demo ? '<div class="demo"><span>Stai guardando dati di esempio.</span><button id="demo-end">Inizia con i tuoi dati</button></div>' : ''; }
@@ -1881,6 +1881,7 @@ const GUIDE = [
   ['Pilastri e obiettivi', 'Finanziamenti e "Simula prima"', 'finanziamenti', 'Quanto costano davvero i finanziamenti in corso. Prima di firmarne uno: dalla rata o dal TAEG vedi costo totale e peso sulle tue entrate.', 'Pilastri → Finanziamenti e debiti'],
   ['Crescere', 'La palestra del risparmio', 'palestra', 'Un percorso a tappe: ogni giorno una lettura breve e un\'azione concreta sulle tue spese.', 'Barra in basso → Palestra'],
   ['Crescere', 'Impara', 'impara', 'La domanda del giorno e lezioni di pochi minuti su risparmio, debiti e investimenti, più il libro della settimana.', 'Palestra → Impara'],
+  ['Crescere', 'Vita virtuale, il gioco', 'gioco', 'Accompagni una persona tra lavoro, spese, imprevisti e sogni, e alla fine vedi perché il suo patrimonio è cresciuto o sceso. Cifre inventate, i tuoi dati non c\'entrano.', 'Palestra → Vita virtuale'],
   ['Crescere', 'Benessere', 'benessere', 'L\'indice di benessere finanziario, la respirazione guidata e le abitudini che fanno bene anche al portafoglio.', 'Barra in basso → Benessere'],
   ['Dati e sicurezza', 'Importa da un\'altra app', 'importa', 'Carica un file CSV con lo storico: l\'app abbina le categorie, riconosce i rimborsi e segnala i doppioni dei ricorrenti.', 'Impostazioni → Importa movimenti'],
   ['Dati e sicurezza', 'Backup, report e PIN', 'impostazioni', 'Backup cifrato con password, report PDF e CSV, PIN e impronta per aprire l\'app. L\'occhio in alto a destra nasconde tutte le cifre.', 'Menu → Impostazioni']
@@ -1986,6 +1987,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
+  {k:'n2312-vita', d:'2026-12-23', t:'Vita virtuale: il gioco', x:'In Palestra c\'è la nuova scheda «Vita virtuale», un gioco. Accompagni Sara, Amina, Giulia o Carla nella loro vita: lavoro, colloqui, imprevisti, tentazioni e sogni. Alla fine vedi perché il patrimonio è cresciuto o sceso. Le cifre sono inventate e i tuoi dati non c\'entrano. La partita resta su questo telefono e non entra nel backup.', go:{screen:'game'}, el:'#vita-card', h:'Scegli chi accompagnare.'},
   {k:'n2212-home', d:'2026-12-22', t:'Una Home più corta', x:'L\'ordine è lo stesso, i riquadri sono più brevi. «Dove vanno i tuoi soldi» mostra le prime 3 voci: tutte le altre sono in Statistiche. Il coach mostra l\'osservazione più importante, le altre si aprono con un tocco, e «La tua prossima mossa» è nello stesso riquadro.', go:{screen:'home'}, el:'.coach', h:'Il coach e la prossima mossa ora sono insieme.'},
   {k:'n2212-stat', d:'2026-12-22', t:'Statistiche più ordinate', x:'Ogni vista risponde a una domanda. Panoramica: come sta andando. Analisi: dove vanno i soldi, con le entrate per voce e le etichette. Confronta: cosa è cambiato, con questo mese e la media dei 3 prima e la tua inflazione. I dati sono gli stessi.', go:{screen:'stats'}, el:'.seg3.views', h:'Le tre viste sono qui.'},
   {k:'n2212-owe', d:'2026-12-22', t:'I conti del viaggio', x:'Per una vacanza crei un gruppo con le persone, una volta sola. In ogni spesa tocchi il gruppo e scegli chi ha pagato. Alla fine «Chiudi i conti» dice chi dà quanto a chi per tornare pari. Tra i tuoi movimenti entra solo la tua parte. Nomi e importi restano sul telefono.', go:{screen:'owe'}, el:'#view h2', h:'La trovi nel menu: «Chi deve cosa».'},
@@ -2035,6 +2037,7 @@ const DISC = [
   {k:'pil', i:'pillars', t:'I 4 pilastri', d:'Conto, fondo di emergenza, obiettivi e investimenti: scrivi quanto hai in ognuno e vedi il quadro completo.', b:'Apri i pilastri', go:{screen:'pillars'}, done:() => (S.pil.emerg || 0) + (S.pil.inv || 0) > 0},
   {k:'ocr', i:'receipt', t:'Fotografa lo scontrino', d:'L\'app legge importo, data e negozio direttamente sul telefono, e ricorda la categoria per la prossima volta.', b:'Prova con uno scontrino', ocr:true, done:() => Object.keys(S.ocrMap || {}).length > 0},
   {k:'gym', i:'dumbbell', t:'La palestra del risparmio', d:'21 tappe, una piccola abitudine alla volta: dal tracciamento agli investimenti.', b:'Inizia la prima tappa', go:{screen:'gym'}, done:() => Object.keys(S.gym.log || {}).length > 0},
+  {k:'vita', i:'play', t:'Vita virtuale, il gioco', d:'Accompagna una persona tra lavoro, spese, imprevisti e sogni: ogni scelta cambia il suo futuro.', b:'Gioca', go:{screen:'game'}, done:() => !!VITA.stato()},
   {k:'steps', i:'feet', t:'I passi di ogni giorno', d:'Collega Samsung Health, Garmin e le altre app con Connessione Salute: i passi restano sul telefono.', b:'Collega i passi', go:{screen:'well'}, only:() => hcCan(), done:() => Object.values(S.well || {}).some(w => w && w.hc)},
   {k:'guide', i:'book', t:'La guida in un minuto', d:'Il metodo e tutti gli strumenti dell\'app, ognuno con il pulsante per andarci.', b:'Apri la guida', go:{screen:'howto'}, done:() => false}
 ];
@@ -3492,10 +3495,11 @@ function notifHelpNative(){ catPop('<b style="font-size:1.1rem">Notifiche blocca
 /* l'elenco dei promemoria attivi va al telefono, con cosa risulta già fatto oggi (così non avvisa per niente) */
 function remNative(){ if (!nativeRem()) return; try { const on = S.remOn || {}, t = today(), gd = gymDay();
   const list = WELL.filter(w => on[w.id]).map(w => ({id:w.id, t:w.n, d:w.d, at:S.times[w.id] || w.time, m:w.rec === 'MONTHLY'}));
-  const skip = {track:S.tx.some(x => x.d === t) ? t : '', quiz:(S.qd || {}).last === t ? t : '', gym:gd.doneToday ? t : ''};
+  const vr = vitaRem(); if (vr) list.push({id:'vita', t:(vr.n || 'Sara') + ' ti aspetta', d:'La sua vita è rimasta dove l\'hai lasciata: che succede adesso?', at:'19:30', m:false});
+  const skip = {track:S.tx.some(x => x.d === t) ? t : '', quiz:(S.qd || {}).last === t ? t : '', gym:gd.doneToday ? t : '', vita:vitaX().d === t ? t : ''};
   window.B4FNative.setReminders(JSON.stringify({list, skip})); } catch(e) {} }
 /* toccando una notifica si apre la schermata giusta */
-window.__b4fGo = id => { const to = {__proto__:null, track:{screen:'tx'}, quiz:{screen:'learn'}, gym:{screen:'gym'}, review:{screen:'review'}, steps:{screen:'well'}, pause:{screen:'well'}, breath:{screen:'breath'}, privacy:{screen:'privacy'}}[id]; if (to && (S.setup || id === 'privacy')) nav(to); };
+window.__b4fGo = id => { const to = {__proto__:null, track:{screen:'tx'}, quiz:{screen:'learn'}, gym:{screen:'gym'}, vita:{screen:'game'}, review:{screen:'review'}, steps:{screen:'well'}, pause:{screen:'well'}, breath:{screen:'breath'}, privacy:{screen:'privacy'}}[id]; if (to && (S.setup || id === 'privacy')) nav(to); };
 /* passi da Health Connect (Samsung Health, Garmin…): solo nell'app Android, solo lettura, i numeri restano sul telefono */
 const hcCan = () => !!(window.B4FNative && window.B4FNative.stepsStatus);
 window.__b4fSteps = r => { try {
@@ -3937,6 +3941,30 @@ function renderWbi(){
   const m = S.wbi[curYM()] = S.wbi[curYM()] || {}; if (m.s !== w.score && (!m.q || m.q.every(Boolean))) { m.s = w.score; save(); }
 }
 
+/* ---------- Vita virtuale: il gioco (sorgente/vita-virtuale/gioco.js, inserito qui da build_pwa.py e anteprima.py) ---------- */
+/*__VITA__*/
+/* avviso del gioco: solo app Android, solo se chiesto, e mai nel giorno in cui si è già giocato */
+const vitaX = () => { try { return JSON.parse(localStorage.getItem('b4f-vita-x')) || {}; } catch(e) { return {}; } };
+const vitaSet = o => { try { localStorage.setItem('b4f-vita-x', JSON.stringify(Object.assign(vitaX(), o))); } catch(e) {} };
+function vitaAvviso(n){ if (!nativeRem()) return null; const x = vitaX(); return {on:!!x.on, at:'19:30', cambia:poi => { const on = !vitaX().on; vitaSet({on, n, d:today()}); remNative();
+  if (on && window.B4FNative.notifPermission() !== 'granted') { window.__b4fNotifPerm = st => { if (st !== 'granted') { vitaSet({on:false}); remNative(); notifHelpNative(); } poi(); }; window.B4FNative.askNotif(); } else poi(); }}; }
+const vitaRem = () => { const x = vitaX(); return x.on && x.d && dayOffset(x.d, 3) >= today() && VITA.stato() ? x : null; };
+const vitaVai = (go, id) => nav(Object.assign({screen:'vita'}, go ? {go, id} : {}));
+function renderGame(){ const v = VITA.stato(), x = vitaX(), W = (x.vite || []).slice().reverse();
+  view.innerHTML = '<div class="sec" style="gap:20px">' + gymTabs('game') +
+    '<div class="intro"><span class="marker y" style="font-size:1.05rem">Vita virtuale</span><h2>Una vita da far crescere</h2><p class="muted">Accompagni una persona tra lavoro, spese, imprevisti, tentazioni e sogni. Ogni scelta cambia il suo futuro. Personaggi e cifre sono inventati: i tuoi dati non c\'entrano. La partita resta su questo telefono e non entra nel backup.</p></div>' +
+    '<div class="card" id="vita-card" style="padding:0;overflow:hidden;gap:0"><div id="vita-pic"></div><div class="sec" style="gap:12px;padding:16px">' +
+      (v ? '<div class="spread"><b style="font-family:var(--display);font-size:1.25rem">' + esc(v.n) + ', ' + v.eta + ' anni</b><span class="chip">' + esc(v.liv) + '</span></div><div class="spread num"><span class="small muted">Patrimonio<br><b style="color:var(--fg);font-size:1.15rem">' + eur(Math.round(v.pat)) + '</b></span><span class="small muted" style="text-align:right">Risparmio al mese<br><b style="color:var(--fg);font-size:1.15rem">' + eur(Math.round(v.cap)) + '</b></span></div>' +
+        '<button class="btn" id="vita-go">Continua la vita di ' + esc(v.n) + '</button><button class="textlink small" id="vita-new" style="align-self:center">Comincia una vita nuova</button>'
+      : '<p style="margin:0">Fin dove riesci a portarla? C\'è chi parte da 380 € e diventa indipendente.</p><b>Chi vuoi accompagnare?</b><div id="vita-chi"></div>') + '</div></div>' +
+    (W.length ? '<div class="sec"><span class="label">Le vite che hai vissuto</span><div class="list">' + W.map(w => '<div class="item" style="cursor:default"><span class="ic">' + ic('star') + '</span><span class="t"><b>' + esc(w.n) + ', da ' + w.da + ' a ' + w.a + ' anni</b><span class="sub">' + (w.ind ? 'Indipendente a ' + w.ind + ' anni' : esc(w.liv)) + '</span></span><b class="num">' + eur(w.pat) + '</b></div>').join('') + '</div></div>' : '') +
+    (x.on && nativeRem() ? '<button class="textlink small" id="vita-off" style="align-self:center">Spegni gli avvisi del gioco</button>' : '') + '</div>';
+  VITA.copertina(document.getElementById('vita-pic'), document.getElementById('vita-chi'), k => vitaVai('nuova', k), document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  const q = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
+  q('vita-go', () => vitaVai('riprendi')); q('vita-new', () => vitaVai('chi')); q('vita-off', () => { vitaSet({on:false}); remNative(); renderGame(); toast('Avvisi del gioco spenti'); }); }
+/* una riga per ogni vita: si aggiorna finché è la stessa partita, le ultime 8 */
+function vitaFine(w){ const L = (vitaX().vite || []).filter(x => x.id !== w.id); L.push(w); vitaSet({vite:L.slice(-8)}); }
+function renderVita(){ vitaSet({d:today()}); remNative(); VITA.monta(view, {esci:() => { VITA.smonta(); nav({screen:'game'}, true); }, vai:to => nav(to), avviso:vitaAvviso, fine:vitaFine}, document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', R.go, R.id); }
 /* ---------- sfide e missioni ---------- */
 const MISSIONS = [
   {id:'impulso', t:'7 giorni senza acquisti impulsivi', d:'Ogni sera rispondi: oggi ho evitato gli acquisti d\'impulso? Servono 7 giorni "sì", anche non di fila.', type:'days', n:7, xp:30, i:'bag'},
@@ -3968,7 +3996,9 @@ function mCheckDone(M){
   mState().done.push({id:M.id, d:today(), xp:M.xp, saved:mSaved(M, st), start:st.start}); delete mState().active[M.id]; save();
   toast('Missione completata! +' + M.xp + ' punti'); return true;
 }
-function gymTabs(cur){ return '<div class="seg3 gymtabs">' + [['gym', 'Percorso'], ['missions', 'Sfide'], ['learn', 'Impara']].map(t => '<button ' + nav$({screen:t[0]}) + ' aria-pressed="' + (cur === t[0]) + '">' + t[1] + '</button>').join('') + '</div>'; }
+/* elenco corto: le prime righe, il resto si apre con un tocco */
+const corta = (L, n, nome) => '<div class="list">' + L.slice(0, n).join('') + '</div>' + (L.length > n ? '<details class="piu"><summary>' + (L.length - n === 1 ? 'Ancora una' : 'Altre ' + (L.length - n) + ' ' + nome) + '</summary><div class="list">' + L.slice(n).join('') + '</div></details>' : '');
+function gymTabs(cur){ return '<div class="seg3 gymtabs" style="grid-template-columns:repeat(3,auto) max-content">' + [['gym', 'Percorso'], ['missions', 'Sfide'], ['learn', 'Impara'], ['game', 'Vita virtuale']].map(t => '<button ' + nav$({screen:t[0]}) + ' aria-pressed="' + (cur === t[0]) + '">' + t[1] + '</button>').join('') + '</div>'; }
 /* per ogni missione, cosa dicono i tuoi dati: serve a mettere prima quelle più legate alle tue spese */
 function mRel(M){
   const out = (fn) => leverAvg(fn), days = n => new Set(S.tx.filter(x => x.t === 'out' && x.d <= today() && daysBetween(x.d, today()) < n).map(x => x.d)).size;
@@ -4002,7 +4032,7 @@ function renderMissions(){
       '<div class="spread small muted"><span>' + ms.done.length + ' missioni completate</span><span>Risparmi annotati: <b style="color:var(--fg)">' + eur(saved) + '</b></span></div></div>' +
     (act.length ? '<div class="sec"><span class="label">In corso</span>' + act.map(M => { const st = ms.active[M.id], p = mProgress(M, st), T = mTarget(M, st);
       return '<button class="readcard" ' + nav$({screen:'mission', id:M.id}) + '><span class="t"><b>' + ic(M.i) + ' ' + M.t + '</b><span class="wbbar"><i style="width:' + Math.min(100, p / T * 100) + '%;background:var(--yellow)"></i></span><span>' + (M.type === 'amount' || M.type === 'roundup' ? eur2(p) + ' di ' + eur(T) : p + ' di ' + T) + ' · dal ' + dshort(st.start) + '</span></span>' + ic('right') + '</button>'; }).join('') + '</div>' : '') +
-    '<div class="sec"><span class="label">Scegli una missione' + (act.length >= MAX_ACTIVE ? ' · finisci prima una di quelle in corso' : '') + '</span><div class="list">' + avail.map(M => '<button class="item" ' + nav$({screen:'mission', id:M.id}) + '><span class="ic">' + ic(M.i) + '</span><span class="t"><b>' + M.t + '</b><span class="sub">' + (rel[M.id].t ? esc(rel[M.id].t) + ' · ' : '') + M.xp + ' punti' + (doneIds.includes(M.id) ? ' · già completata ' + doneIds.filter(x => x === M.id).length + 'x' : '') + '</span></span>' + ic('right') + '</button>').join('') + '</div></div>' +
+    '<div class="sec"><span class="label">Scegli una missione' + (act.length >= MAX_ACTIVE ? ' · finisci prima una di quelle in corso' : '') + '</span>' + corta(avail.map(M => '<button class="item" ' + nav$({screen:'mission', id:M.id}) + '><span class="ic">' + ic(M.i) + '</span><span class="t"><b>' + M.t + '</b><span class="sub">' + (rel[M.id].t ? esc(rel[M.id].t) + ' · ' : '') + M.xp + ' punti' + (doneIds.includes(M.id) ? ' · già completata ' + doneIds.filter(x => x === M.id).length + 'x' : '') + '</span></span>' + ic('right') + '</button>'), 5, 'missioni') + '</div>' +
     (ms.done.length ? '<div class="sec"><span class="label">Traguardi</span><div class="badges">' + ms.done.slice().reverse().map(d => { const M = MISSIONS.find(x => x.id === d.id); return '<span class="badge2">' + ic(M.i) + '<span><b>' + M.t + '</b><br><span class="small muted">' + dshort(d.d) + (d.saved ? ' · ' + eur(d.saved) : '') + '</span></span></span>'; }).join('') + '</div></div>' : '') +
   '</div>';
 }
@@ -4172,7 +4202,7 @@ function renderLearn(){
   view.innerHTML = '<div class="sec" style="gap:20px">' + gymTabs('learn') +
     '<div class="intro"><span class="marker y" style="font-size:1.05rem">Impara</span><h2>Una domanda al giorno</h2><p class="muted">Un minuto al giorno per allenare la testa ai soldi, poi una lezione nuova al giorno, con 5 domande. ' + done + ' di ' + LESSONS.length + ' completate.</p></div>' + qCard() + (PREVIEW ? qAllHTML() : '') +
     '<div class="note">Contenuti educativi e generali. Non sono consigli su cosa comprare o vendere: per scelte personali rivolgiti a un consulente finanziario indipendente.</div>' +
-    CATS.map(c => '<div class="sec"><span class="label">' + c[1] + '</span><div class="list">' + LESSONS.filter(l => l.cat === c[0]).map(row).join('') + '</div></div>').join('') +
+    CATS.map(c => '<div class="sec"><span class="label">' + c[1] + '</span>' + (L => corta(L.map(l => row(l, LESSONS.filter(x => x.cat === c[0]).indexOf(l))), 3, 'lezioni'))(LESSONS.filter(l => l.cat === c[0]).sort((a, b) => lessonDone(a.id) - lessonDone(b.id))) + '</div>').join('') +
     bookCard() + '<div class="sec"><span class="label">Gli altri libri consigliati</span><div class="carousel books">' + BOOKS.map((b, k) => k === bookOfWeek() ? '' : '<div class="slide"><div class="book bmini"><b>' + esc(b[0]) + '</b><span class="small y">' + esc(b[1]) + '</span><span class="btag">' + esc(b[4]) + '</span></div></div>').join('') + '</div><p class="small muted">Scorri ↔ · ' + BOOKS.length + ' libri, ogni lunedì uno nuovo in evidenza con tutti i dettagli. Una selezione indicativa, senza link commerciali.</p></div></div>';
   bindQ(renderLearn);
 }
@@ -5092,7 +5122,7 @@ function showLock(){
   o.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'bio') return bio(); if (busy) return; if (k === 'del') pin = pin.slice(0, -1); else if (pin.length < S.lock.len) pin += k; dots(); msg(''); if (pin.length === S.lock.len) check(); });
   o.querySelector('#lk-forgot').onclick = () => { o.querySelector('.lk').innerHTML = '<b class="lkt">PIN dimenticato</b><p class="small" style="text-align:center;margin:0">Il PIN non si può recuperare: non lo conosciamo nemmeno noi. Puoi cancellare i dati di questa app e ricominciare, poi ripristinare il tuo ultimo backup.</p><label class="check small"><input type="checkbox" id="lk-sure"> Ho capito: si cancellano tutti i dati su questo telefono</label><button class="btn danger" id="lk-wipe">Cancella e ricomincia</button><button class="btn ghost" id="lk-back">Torna al PIN</button>';
     o.querySelector('#lk-back').onclick = () => { mo.disconnect(); o.remove(); showLock(); };
-    o.querySelector('#lk-wipe').onclick = () => { if (!o.querySelector('#lk-sure').checked) return toast('Spunta la casella per confermare'); try { localStorage.removeItem(LS_KEY); localStorage.removeItem('b4f-lock-fails'); } catch(e) {} try { clearTimeout(copiaT); copiaT = 0; if (window.B4FNative && window.B4FNative.copiaCancella) window.B4FNative.copiaCancella(); } catch(e) {} S = freshState(); save(); location.reload(); }; };
+    o.querySelector('#lk-wipe').onclick = () => { if (!o.querySelector('#lk-sure').checked) return toast('Spunta la casella per confermare'); try { localStorage.removeItem(LS_KEY); localStorage.removeItem('b4f-lock-fails'); localStorage.removeItem(VITA.KEY); localStorage.removeItem('b4f-vita-x'); } catch(e) {} try { clearTimeout(copiaT); copiaT = 0; if (window.B4FNative && window.B4FNative.copiaCancella) window.B4FNative.copiaCancella(); } catch(e) {} S = freshState(); save(); location.reload(); }; };
   document.addEventListener('keydown', function kd(e){ if (!o.isConnected) return document.removeEventListener('keydown', kd); const k = o.querySelector('[data-k="' + (/^\d$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'del' : '-') + '"]'); if (k) k.click(); });
   if (S.lock.bio) {
     /* app Android 2.3+: l'impronta può essere già stata chiesta dalla parte nativa all'apertura, mentre la pagina si caricava */
@@ -5140,7 +5170,7 @@ async function lockCard(){
 const MENU = [
   ['Il mio denaro', [['tx', 'Movimenti', 'list'], ['rec', 'Ricorrenti', 'repeat'], ['dues', 'Scadenze e rinnovi', 'calendar'], ['owe', 'Chi deve cosa', 'users'], ['stats', 'Statistiche', 'chart'], ['review', 'Revisione mensile', 'check']]],
   ['Patrimonio', [['pillars', 'I 4 pilastri', 'pillars'], ['goals', 'Obiettivi', 'target'], ['sim', 'Simulatore del futuro', 'chart'], ['debts', 'Finanziamenti e debiti', 'bank']]],
-  ['Crescere', [['gym', 'Palestra: percorso', 'dumbbell'], ['missions', 'Sfide e missioni', 'star'], ['learn', 'Impara', 'book'], ['well', 'Benessere', 'leaf']]],
+  ['Crescere', [['gym', 'Palestra: percorso', 'dumbbell'], ['missions', 'Sfide e missioni', 'star'], ['learn', 'Impara', 'book'], ['game', 'Vita virtuale, il gioco', 'play'], ['well', 'Benessere', 'leaf']]],
   ['App', [['settings', 'Impostazioni', 'gear'], ['help', 'Aiuto e guida', 'book'], ['support', 'Sostieni Buddy4Free', 'heart']]]
 ];
 function openDrawer(open){
@@ -5192,7 +5222,7 @@ function postRender(){
 /* scorrimento laterale tra le sezioni principali: la pagina segue il dito */
 (function(){
   let x0 = null, y0 = null, t0 = 0, dx = 0, lock = null, skip = false, busy = false;
-  const SUB = {missions:'gym', learn:'gym', an:'stats', cmp:'stats'}, cur = () => SUB[R.screen] || R.screen, order = () => TABS.map(t => t[0]), reset = () => { view.style.transition = ''; view.style.transform = ''; view.style.opacity = ''; };
+  const SUB = {missions:'gym', learn:'gym', game:'gym', an:'stats', cmp:'stats'}, cur = () => SUB[R.screen] || R.screen, order = () => TABS.map(t => t[0]), reset = () => { view.style.transition = ''; view.style.transform = ''; view.style.opacity = ''; };
   view.addEventListener('touchstart', e => { if (busy) return; const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = 0; lock = null; skip = !!e.target.closest('.hscroll, input, textarea, select, .carousel, .disc, .psheet') || order().indexOf(cur()) < 0; }, {passive:true});
   view.addEventListener('touchmove', e => {
     if (x0 === null || skip) return; const t = e.touches[0]; dx = t.clientX - x0; const dy = t.clientY - y0;

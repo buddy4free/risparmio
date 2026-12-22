@@ -15,6 +15,8 @@ if not chiave:
 html = open(D + 'index.html', encoding='utf-8').read()
 ver = re.search(r'name="b4f-build" content="(\d+)"', html).group(1)
 nativo = int(open(D + 'sorgente/nativo.txt').read().strip())
+# canale prova: numero aumentato di 1000, così le app sul canale pubblico rifiutano questo elenco anche se finisse al posto giusto
+if os.environ.get('B4F_CANALE') == 'prova': nativo += 1000
 # i file della pagina che cambiano con le pubblicazioni (guida e lettore scontrini restano quelli inclusi nell'app)
 files = ['index.html', 'manifest.webmanifest', 'vendor/jspdf.umd.min.js'] + sorted(glob.glob('fonts/*', root_dir=D)) + sorted(glob.glob('icons/*', root_dir=D))
 imp = {f: hashlib.sha256(open(D + f, 'rb').read()).hexdigest() for f in files if os.path.isfile(D + f)}

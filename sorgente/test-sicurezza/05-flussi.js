@@ -121,6 +121,10 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => { const l = addMonths(curYM(), -1); CP = {k:'pick', A:{from:addMonths(l, -2), to:l}, B:{from:curYM(), to:curYM()}}; nav({screen:'cmp'}); }); await p.waitForTimeout(300);
   ok('Confronta: periodi di durata diversa in media al mese', await p.evaluate(() => document.getElementById('view').innerText.includes('medie al mese')), '');
   ok('Confronta senza errori', !errs.length, errs.join(' | '));
+  // canale prova: nascosto finché non si tocca 7 volte la versione; si attiva e si disattiva; assente fuori dall'app Android
+  const can = await p.evaluate(() => { const had = window.B4FNative; nav({screen:'settings', sec:'info'}); const web = !document.getElementById('can-c'); let c = 'pubblico'; window.B4FNative = {version:() => '9.9.9', canale:() => c, scegliCanale:v => { c = v ? 'prova' : 'rientro'; }};
+    nav({screen:'settings', sec:'info'}); const nas = !document.getElementById('can-c'); for (let i = 0; i < 7; i++) document.getElementById('app-ver').click(); const vis = !!document.getElementById('can-c'); document.getElementById('can-b').click(); const on = c; document.getElementById('can-b').click(); const off = c; if (had) window.B4FNative = had; else delete window.B4FNative; return {web, nas, vis, on, off}; });
+  ok('canale prova: nascosto, si attiva e si torna indietro', can.web && can.nas && can.vis && can.on === 'prova' && can.off === 'rientro', JSON.stringify(can));
   ok('nessun errore in tutto il percorso', !errs.length, errs.join(' | '));
   ok('nessun codice eseguito o iniettato', !hits.length, hits.join(' | '));
   await b.close(); fine();

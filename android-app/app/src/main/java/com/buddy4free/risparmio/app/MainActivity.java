@@ -614,6 +614,18 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Canale degli aggiornamenti: "pubblico", "prova" o "rientro" (uscita dalla prova in corso). */
+        @JavascriptInterface
+        public String canale() {
+            return Aggiornamenti.canale(getApplicationContext());
+        }
+
+        @JavascriptInterface
+        public void scegliCanale(boolean prova) {
+            Aggiornamenti.scegliCanale(getApplicationContext(), prova);
+            runOnUiThread(() -> controllaAggiornamenti(true));
+        }
+
         @JavascriptInterface
         public String version() {
             try {

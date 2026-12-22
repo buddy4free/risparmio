@@ -115,23 +115,70 @@ final class Aggiornamenti {
     }
 
     /**
+     * Canale prova: su questo telefono arrivano anche le schermate non ancora pubblicate per tutti (cartella prova/ del sito).
+     * canale.txt: assente = pubblico; "prova"; "rientro" = si è scelto di uscire e si aspetta di riscaricare la versione pubblica.
+     */
+    static String canale(Context c) {
+        try {
+            String v = leggiTesto(new File(c.getFilesDir(), "canale.txt")).trim();
+            return v.equals("prova") || v.equals("rientro") ? v : "pubblico";
+        } catch (Exception e) {
+            return "pubblico";
+        }
+    }
+
+    static synchronized void scegliCanale(Context c, boolean prova) {
+        String ora = canale(c);
+        if (prova == ora.equals("prova") || (!prova && ora.equals("rientro"))) return;
+        try (FileOutputStream o = new FileOutputStream(new File(c.getFilesDir(), "canale.txt"))) {
+            o.write((prova ? "prova" : "rientro").getBytes(StandardCharsets.US_ASCII));
+        } catch (Exception ignored) { }
+    }
+
+    /**
+     * Elenco dei file di un canale, solo se firmato da Lorenzo e compatibile con questa app. Gli elenchi di prova hanno "nativo"
+     * aumentato di 1000: anche se finissero al posto di quello pubblico, le app sul canale pubblico li rifiuterebbero.
+     */
+    private static JSONObject elenco(String sito, boolean prova) throws Exception {
+        byte[] elenco = scarica(sito + "app/aggiornamento.json?t=" + System.currentTimeMillis(), 256 * 1024);
+        byte[] firma = android.util.Base64.decode(new String(scarica(sito + "app/aggiornamento.sig?t=" + System.currentTimeMillis(), 4096), StandardCharsets.US_ASCII).trim(), android.util.Base64.DEFAULT);
+        PublicKey k = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(android.util.Base64.decode(CHIAVE, android.util.Base64.DEFAULT)));
+        Signature s = Signature.getInstance("SHA256withECDSA");
+        s.initVerify(k);
+        s.update(elenco);
+        if (!s.verify(firma)) return null; // non firmato da Lorenzo: si ignora
+        JSONObject j = new JSONObject(new String(elenco, StandardCharsets.UTF_8));
+        if (!j.getString("ver").matches("\\d{6,}")) return null;
+        int n = j.optInt("nativo", 1);
+        if (prova) {
+            if (n < 1000) return null; // non è un elenco di prova
+            n -= 1000;
+        }
+        return n > NATIVO ? null : j; // più alto: serve un'app più nuova dal Play Store
+    }
+
+    /**
      * Controlla il sito: se c'è una versione più nuova, firmata e compatibile, la scarica, verifica ogni file
      * e la attiva per la prossima apertura della pagina. Restituisce true se ne ha installata una nuova.
+     * Sul canale prova si prende la più recente tra quella di prova e quella pubblica.
      */
     static synchronized boolean controlla(Context c) {
         try {
-            byte[] elenco = scarica(SITO + "app/aggiornamento.json?t=" + System.currentTimeMillis(), 256 * 1024);
-            byte[] firma = android.util.Base64.decode(new String(scarica(SITO + "app/aggiornamento.sig?t=" + System.currentTimeMillis(), 4096), StandardCharsets.US_ASCII).trim(), android.util.Base64.DEFAULT);
-            PublicKey k = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(android.util.Base64.decode(CHIAVE, android.util.Base64.DEFAULT)));
-            Signature s = Signature.getInstance("SHA256withECDSA");
-            s.initVerify(k);
-            s.update(elenco);
-            if (!s.verify(firma)) return false; // non firmato da Lorenzo: si ignora
-
-            JSONObject j = new JSONObject(new String(elenco, StandardCharsets.UTF_8));
+            String canale = canale(c), sito = SITO;
+            boolean rientro = canale.equals("rientro");
+            JSONObject j = null;
+            try { j = elenco(SITO, false); } catch (Exception e) { if (!canale.equals("prova")) throw e; }
+            if (canale.equals("prova")) {
+                try {
+                    JSONObject p = elenco(SITO + "prova/", true);
+                    if (p != null && (j == null || p.getString("ver").compareTo(j.getString("ver")) > 0)) { j = p; sito = SITO + "prova/"; }
+                } catch (Exception ignored) { } // nessuna prova in corso
+            }
+            if (j == null) return false;
             String ver = j.getString("ver");
-            if (!ver.matches("\\d{6,}") || ver.compareTo(versioneInUso(c)) <= 0) return false; // niente di nuovo (o più vecchio)
-            if (j.optInt("nativo", 1) > NATIVO) return false; // serve un'app più nuova dal Play Store
+            int confronto = ver.compareTo(versioneInUso(c));
+            if (rientro && confronto == 0) { cancella(new File(c.getFilesDir(), "canale.txt")); return false; }
+            if (confronto <= 0 && !rientro) return false; // niente di nuovo (o più vecchio); tornando dal canale prova si accetta anche una più vecchia
 
             File dir = new File(base(c), ver), tmp = new File(base(c), ver + ".tmp");
             cancella(tmp);
@@ -139,7 +186,7 @@ final class Aggiornamenti {
             for (Iterator<String> it = files.keys(); it.hasNext(); ) {
                 String p = it.next(), atteso = files.getString(p);
                 if (!PERCORSO.matcher(p).matches() || p.contains("..")) { cancella(tmp); return false; }
-                byte[] d = scarica(SITO + p + "?v=" + ver, 30 * 1024 * 1024);
+                byte[] d = scarica(sito + p + "?v=" + ver, 30 * 1024 * 1024);
                 if (!hex(MessageDigest.getInstance("SHA-256").digest(d)).equals(atteso)) { cancella(tmp); return false; } // file diverso da quello firmato
                 File f = new File(tmp, p);
                 File parent = f.getParentFile();
@@ -151,6 +198,11 @@ final class Aggiornamenti {
             File a = new File(base(c), "attiva.txt.tmp");
             try (FileOutputStream o = new FileOutputStream(a)) { o.write(ver.getBytes(StandardCharsets.US_ASCII)); }
             if (!a.renameTo(new File(base(c), "attiva.txt"))) return false;
+            if (rientro) { // uscita dal canale prova completata: si tolgono anche le versioni di prova
+                cancella(new File(c.getFilesDir(), "canale.txt"));
+                File[] v = base(c).listFiles();
+                if (v != null) for (File x : v) if (x.isDirectory() && x.getName().compareTo(ver) > 0) cancella(x);
+            }
             // si tengono solo la versione nuova e quella di prima
             File[] tutte = base(c).listFiles();
             if (tutte != null) for (File x : tutte) if (x.isDirectory() && !x.getName().equals(ver) && x.getName().compareTo(ver) < 0 && !x.getName().equals(versionePrecedente(tutte, ver))) cancella(x);

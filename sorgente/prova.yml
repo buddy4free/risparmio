@@ -1,0 +1,59 @@
+# Canale prova: manda le schermate del ramo "prova" SOLO ai telefoni che hanno attivato il canale prova.
+# Questo file è un modello: vive in .github/workflows/ soltanto sul ramo "prova" (non va unito a prossima, perché la
+# pubblicazione automatica non può portare su main modifiche ai workflow). Vedi store/ANDROID.md, "Canale prova".
+name: Manda in prova a Lorenzo
+on:
+  push:
+    branches: [prova]
+permissions:
+  contents: write
+concurrency: pubblica
+jobs:
+  prova:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: prova
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepara il browser per i test
+        run: npm install --no-save playwright@1.55.0 && npx playwright install --with-deps chromium
+      - name: Costruisci e lancia i test di sicurezza
+        run: |
+          set -o pipefail
+          sh sorgente/test-sicurezza/esegui.sh 2>&1 | tee test.log || { grep -E 'FAIL|Error|error' test.log | head -20 | while read -r l; do echo "::error::$l"; done; exit 1; }
+      - name: Guardiano
+        run: python3 sorgente/guardiano.py
+      - name: Firma per il canale prova
+        env:
+          B4F_FIRMA_PRIVATA: ${{ secrets.B4F_FIRMA_PRIVATA }}
+          B4F_CANALE: prova
+        run: |
+          python3 sorgente/firma_app.py
+          rm -rf /tmp/prova && mkdir -p /tmp/prova/app
+          python3 - <<'P'
+          import json, os, shutil
+          j = json.load(open('app/aggiornamento.json'))
+          assert j['nativo'] >= 1000, 'elenco senza il segno di prova'
+          for f in j['files']:
+              os.makedirs(os.path.dirname('/tmp/prova/' + f) or '.', exist_ok=True); shutil.copy(f, '/tmp/prova/' + f)
+          for f in ('app/aggiornamento.json', 'app/aggiornamento.sig'): shutil.copy(f, '/tmp/prova/' + f)
+          P
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: sito
+      - name: Metti la prova nella cartella prova/ del sito (il resto non cambia)
+        working-directory: sito
+        run: |
+          rm -rf prova && cp -r /tmp/prova prova
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A prova
+          git commit -m "Allinea prossima: schermate del canale prova" || exit 0
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }

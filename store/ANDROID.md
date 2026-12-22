@@ -26,3 +26,13 @@ valutare un pacchetto con motore interno (WebView), con migrazione dei dati tram
 - **Icone più nitide** (già nel progetto, versione 3 compilata il 26/10/2026 ma **non caricata**).
   Al prossimo rilascio: avviare il workflow con `version_code` **3** (o più alto) così include tutte le modifiche Android accumulate.
   Il file compilato su GitHub scade dopo 7 giorni: se è scaduto basta rilanciare il workflow.
+
+## Canale prova (preparato il 22/12/2026)
+Sul telefono di Lorenzo arrivano le novità prima che a tutti gli altri, nella sua app vera e con i suoi dati.
+- Serve la versione Android successiva alla 2.3.4 (parte nativa: `canale()` e `scegliCanale()` in `Aggiornamenti.java`).
+- **Attivare**: Impostazioni → Informazioni, 7 tocchi su "Versione installata", poi "Attiva il canale prova". Prima, un backup.
+- **Uscire**: stesso posto, "Torna alla versione pubblica": l'app riscarica quella pubblica, anche se più vecchia. I dati restano.
+- **Mandare una prova**: il ramo `prova` = `prossima` + il lavoro da provare + `sorgente/prova.yml` copiato in `.github/workflows/prova.yml`.
+  Al push girano test, guardiano e firma, poi i file vanno nella cartella `prova/` del sito. Il file del workflow resta solo sul ramo `prova`.
+- L'app prende la più recente tra prova e pubblica: dopo una pubblicazione automatica, se la prova è ancora aperta, va rimandata aggiornata.
+- Gli elenchi di prova hanno `nativo` aumentato di 1000: le app sul canale pubblico li rifiutano.

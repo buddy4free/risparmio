@@ -5,6 +5,7 @@ P=os.environ.get('B4F_SRC',_HERE+'/')
 D=os.path.dirname(_HERE)+'/'
 s=open(P+'fin-app.html').read()
 L=json.load(open(P+'logo.json'))
+assert s.count('/*__VITA__*/')==1; s=s.replace('/*__VITA__*/',open(P+'vita-virtuale/gioco.js').read())
 for k in ['ENSO','WORD','FULL']: s=s.replace('__'+k+'__',L[k.lower()])
 def rep(a,b,cnt=1):
     global s

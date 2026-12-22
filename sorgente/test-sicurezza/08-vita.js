@@ -1,0 +1,34 @@
+// Gioco "Vita virtuale": partite a caso dentro l'app, uscita e ripresa, dati dell'utente mai toccati, avviso solo se chiesto
+const {OUT, ok, fine, apri, demo} = require('./comune');
+(async () => { const {b, p, errs} = await apri();
+  await demo(p); await p.emulateMedia({reducedMotion:'reduce'});
+  await p.evaluate(() => { S.newsSeen = NEWS.map(n => n.k); save(); window.__rem = []; nav({screen:'missions'}); }); await p.waitForTimeout(400);
+  const dati = () => p.evaluate(() => JSON.stringify([S.tx, S.goals, S.pil, S.mis, S.cats, S.rec])), prima = await dati();
+  ok('la scheda del gioco è in cima alle Sfide', await p.evaluate(() => !!document.querySelector('#vita-card .btn')));
+  await p.click('#vita-card .btn'); await p.waitForTimeout(400);
+  ok('il gioco si apre a tutto schermo', await p.evaluate(() => R.screen === 'vita' && document.getElementById('tabs').hidden && document.getElementById('fab').hidden && !!document.getElementById('vita').shadowRoot.querySelector('#box button')));
+  const gioca = n => p.evaluate(async n => { const E = new Set, T = new Set, q = s => { const h = document.getElementById('vita'); return h ? [...h.shadowRoot.querySelectorAll(s)] : []; };
+    for (let i = 0; i < n; i++) { if (i % 40 === 0) await new Promise(r => setTimeout(r)); const box = q('#box')[0]; if (!box) { E.add('gioco sparito'); break; } const h = (q('#box h2, #box h1')[0] || {}).textContent || '?'; T.add(h);
+      if (/undefined|NaN|Infinity|\[object/.test(q('main')[0].textContent)) E.add('testo rotto: ' + h); if (document.documentElement.scrollWidth > innerWidth) E.add('largo: ' + h);
+      const nome = q('#ob-n')[0]; let B;
+      if (nome) { nome.value = '<img src=x onerror=alert(1)>'; q('#ob-c')[0].value = '1500'; B = [q('#ob-ok')[0]]; }
+      else B = q('#box button:not(:disabled)').filter(x => !x.dataset.vai && !/Esci dal gioco|Chiudi il gioco|Comincia una vita/.test(x.textContent));
+      if (!B.length) B = q('#box button').filter(x => /Comincia una vita/.test(x.textContent)); /* in pensione: la partita è finita */
+      if (!B.length) { E.add('fermo: ' + h); break; } B[Math.floor(Math.random() * B.length)].click(); }
+    return {E:[...E], T:T.size, img:q('img').length}; }, n);
+  const g1 = await gioca(1500); ok('1.500 tocchi a caso senza errori (' + g1.T + ' schermate diverse)', !g1.E.length && g1.T > 40, g1.E.join(' | ')); ok('il nome dell\'obiettivo non esegue codice', g1.img === 0);
+  /* una partita nota, a metà, da ritrovare */
+  await p.evaluate(() => { document.getElementById('vita').shadowRoot.getElementById('ex').click(); localStorage.removeItem(VITA.KEY); nav({screen:'vita'}); }); await gioca(60);
+  const st = await p.evaluate(() => VITA.stato());
+  await p.evaluate(() => document.getElementById('vita').shadowRoot.getElementById('ex').click()); await p.waitForTimeout(400);
+  ok('Esci riporta alle Sfide', await p.evaluate(() => R.screen === 'missions' && !document.getElementById('vita') && !document.getElementById('tabs').hidden));
+  ok('la scheda ricorda la partita', !!st && await p.evaluate(n => document.getElementById('vita-card').innerText.includes(n), st.n));
+  await p.click('#vita-card .btn'); await p.waitForTimeout(400);
+  ok('si riprende da dove si era', await p.evaluate(() => /Riprendi/.test(document.getElementById('vita').shadowRoot.getElementById('box').textContent)));
+  await p.evaluate(() => { document.getElementById('vita').shadowRoot.querySelector('#box button').click(); }); await p.goBack(); await p.waitForTimeout(500);
+  ok('il tasto Indietro del telefono esce dal gioco', await p.evaluate(() => R.screen !== 'vita' && !document.getElementById('vita')), await p.evaluate(() => R.screen));
+  ok('i dati dell\'utente non cambiano', await dati() === prima);
+  const lista = await p.evaluate(() => { const L = []; window.B4FNative = {setReminders:x => L.push(JSON.parse(x)), notifPermission:() => 'granted'}; const ha = () => { remNative(); const x = L[L.length - 1]; return {c:x.list.some(r => r.id === 'vita'), s:x.skip.vita === today()}; };
+    const R1 = ha(); vitaAvviso('Sara').cambia(() => {}); const R2 = ha(); vitaSet({d:dayOffset(today(), -5)}); const R3 = ha(); vitaAvviso('Sara').cambia(() => {}); const R4 = ha(); delete window.B4FNative; return [R1, R2, R3, R4]; });
+  ok('avviso del gioco: solo se chiesto, non nel giorno in cui si gioca, mai all\'infinito', !lista[0].c && lista[1].c && lista[1].s && !lista[2].c && !lista[3].c, JSON.stringify(lista));
+  ok('nessun errore nella pagina', !errs.length, errs.join(' | ')); await b.close(); fine(); })();

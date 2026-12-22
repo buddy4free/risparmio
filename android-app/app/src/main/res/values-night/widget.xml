@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_fondo">#161616</color>
+    <color name="w_testo">#F5F4EF</color>
+    <color name="w_grigio_testo">#A8A59B</color>
+    <color name="w_tasto">#2A2A2A</color>
+</resources>

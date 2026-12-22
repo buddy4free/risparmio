@@ -67,6 +67,13 @@
             </intent-filter>
         </activity-alias>
         <receiver android:name=".Promemoria" android:exported="false" />
+        <!-- widget della schermata Home: riceve gli aggiornamenti solo dal sistema -->
+        <receiver android:name=".Widget" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
         <receiver android:name=".Avvio" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

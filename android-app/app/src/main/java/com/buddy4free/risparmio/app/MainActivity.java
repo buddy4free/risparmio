@@ -182,6 +182,7 @@ public class MainActivity extends Activity {
         if (perInformativa(getIntent())) vaiA = "privacy";
         daImportare = leggiCondiviso(getIntent());
         Promemoria.canale(this);
+        Widget.scorciatoie(this);
         web.loadUrl(HOME);
         controllaAggiornamenti(true);
     }
@@ -485,6 +486,18 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setBars(boolean chiaro) {
             runOnUiThread(() -> barre(chiaro));
+        }
+
+        /** Testi già pronti per il widget della schermata Home (vuoto = niente dati). */
+        @JavascriptInterface
+        public void widgetSalva(String json) {
+            Widget.salva(getApplicationContext(), json);
+        }
+
+        /** Propone di mettere il widget nella schermata Home; false se il telefono non lo permette da qui. */
+        @JavascriptInterface
+        public boolean widgetAggiungi() {
+            return Widget.aggiungi(getApplicationContext());
         }
 
         /** Elenco dei promemoria attivi, con orari, e cosa risulta già fatto oggi. */

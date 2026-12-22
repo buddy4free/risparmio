@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_descrizione">Il tuo mese a colpo d\'occhio e i tasti per registrare</string>
+    <color name="w_fondo">#FFFFFF</color>
+    <color name="w_testo">#1A1915</color>
+    <color name="w_grigio_testo">#6B675C</color>
+    <color name="w_tasto">#ECEAE2</color>
+</resources>

@@ -110,6 +110,10 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Risparmio automatico: a ogni stagione si vede comunque dove vanno i soldi e si può cambiare o tornare a dividerli a mano (Lorenzo, 22/12: altrimenti non resta in testa). Solo Giulia ha un figlio (`figlio()`), finché ha 18 anni: mai dedurlo da `G.fi`, che contiene anche il gatto.
 - Avviso «ti aspetta» solo nell'app Android, solo se chiesto dalla pausa, mai nel giorno in cui si è giocato.
 
+## Garanzie e resi (22/12/2026, senza foto per scelta di Lorenzo)
+- Elenco a parte `S.gar` (nel backup), collegato alla spesa con `tx` o inserito a mano; schermata `gar` accanto ai Rinnovi. La riga nella spesa compare solo per `garCat` sopra i 50 €. Le date le conferma sempre l'utente. Avvisi in Home (Oggi, coach) 3 giorni prima del reso e 30 prima della garanzia.
+- Notifica nella data giusta: serve la prossima versione Android (campo `giorno` in `Promemoria.java`, `remindersDate()`), preparata e non compilata. La pagina la usa solo se c'è: le versioni di prima ripeterebbero l'avviso ogni giorno.
+
 ## Linguaggio dei testi (coach, suggerimenti, obiettivi)
 - Mai frasi che sembrino consigli finanziari o ordini ("fai questo", "sposta questo", "riduci", "imposta un bonifico"): l'app descrive i dati e le conseguenze ("al ritmo attuale…", "servirebbero…", "con il 30% in meno…"), la scelta resta all'utente.
 - Niente budget né regole tipo 50/30/20: Lorenzo lavora con la **capacità di risparmio** (entrate − spese essenziali) e con il confronto con se stessi (mese scorso, propria media, propri record), deciso il 19/11/2026.

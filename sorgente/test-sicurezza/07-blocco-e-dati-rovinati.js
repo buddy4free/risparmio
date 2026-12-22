@@ -45,7 +45,7 @@ const P = PAYLOAD, ROTTI = {
   'moves null':d => { d.moves = null; }, 'moves con null':d => { d.moves = [null]; }, 'pilastri null':d => { d.pil = null; }, 'obiettivi null':d => { d.goals = null; }, 'obiettivi con null':d => { d.goals = [null]; }, 'ricorrenti con null':d => { d.rec = [null]; }, 'ricorrenti testo':d => { d.rec = 'abc'; },
   'palestra null':d => { d.gym = null; }, 'revisioni null':d => { d.reviews = null; }, 'benessere null':d => { d.well = null; }, 'letture null':d => { d.read = null; }, 'debiti con null':d => { d.debts = [null]; }, 'debiti oggetto':d => { d.debts = {}; }, 'scadenze con null':d => { d.dues = [null]; }, 'giroconti con null':d => { d.xfers = [null]; },
   'missioni testo':d => { d.mis = 'x'; }, 'spese essenziali testo':d => { d.ess = 'x'; }, 'novità numeri':d => { d.newsSeen = 5; d.discX = 5; }, 'orari null':d => { d.times = null; d.remOn = 5; }, 'solo categorie e movimenti':d => { for (const k in d) if (!['cats', 'tx', 'setup'].includes(k)) delete d[k]; }};
-const GIRO = ['home', 'tx', 'stats', 'an', 'cmp', 'pillars', 'dues', 'debts', 'rec', 'gym', 'missions', 'review', 'sim', 'well', 'settings'];
+const GIRO = ['home', 'tx', 'stats', 'an', 'cmp', 'pillars', 'dues','gar', 'debts', 'rec', 'gym', 'missions', 'review', 'sim', 'well', 'settings'];
 async function rotti(nomi){
   const {b, p, errs, hits} = await apri(); await demo(p); const buono = await copia(p), n0 = JSON.parse(buono).tx.length;
   for (const k of nomi) {

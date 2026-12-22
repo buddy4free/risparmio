@@ -52,7 +52,8 @@ public class Promemoria extends BroadcastReceiver {
             JSONObject r = L.optJSONObject(k);
             if (r == null) continue;
             String id = r.optString("id");
-            long t = prossimo(r.optString("at", "21:00"), r.optBoolean("m"));
+            String giorno = r.optString("giorno");
+            long t = giorno.isEmpty() ? prossimo(r.optString("at", "21:00"), r.optBoolean("m")) : unaVolta(giorno, r.optString("at", "10:00"));
             if (id.isEmpty() || t <= 0) continue;
             ora.add(id);
             // suona anche con il telefono a riposo. Puntuale al minuto se l'utente ha concesso "Sveglie e promemoria",
@@ -101,6 +102,18 @@ public class Promemoria extends BroadcastReceiver {
             t.add(Calendar.DAY_OF_MONTH, 1);
         }
         return t.getTimeInMillis();
+    }
+
+    /** Una volta sola, in una data precisa (garanzie e resi): -1 se è già passata. */
+    private static long unaVolta(String giorno, String hhmm) {
+        try {
+            SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ITALY);
+            f.setLenient(false);
+            long t = f.parse(giorno + " " + hhmm).getTime();
+            return t > System.currentTimeMillis() ? t : -1;
+        } catch (Exception e) {
+            return -1;
+        }
     }
 
     static void canale(Context c) {

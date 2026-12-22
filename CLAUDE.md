@@ -114,6 +114,10 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Risparmio automatico: a ogni stagione si vede comunque dove vanno i soldi e si può cambiare o tornare a dividerli a mano (Lorenzo, 22/12: altrimenti non resta in testa). Solo Giulia ha un figlio (`figlio()`), finché ha 18 anni: mai dedurlo da `G.fi`, che contiene anche il gatto.
 - Avviso «ti aspetta» solo nell'app Android, solo se chiesto dalla pausa, mai nel giorno in cui si è giocato.
 
+## Io e il mio lavoro (22/12/2026, scelte di Lorenzo)
+- Palestra → `renderSkill`, dati in `S.skill` (nel backup, ripuliti da `skSane`). Tre passi: soddisfazione (`skSat`), autoanalisi con domande aperte (`skMe`), confronto con quello che dicono gli altri. Non insegna una competenza specifica: aiuta a farsi domande e a farle agli altri.
+- Mai voti sulle proprie capacità: le skill e i punti da migliorare sono quelli detti dagli altri (contano le persone diverse, `skSum`). Domande semplici, come le direbbe Lorenzo. Niente nomi. Test: `15-lavoro.js`.
+
 ## Garanzie e resi (22/12/2026, senza foto per scelta di Lorenzo)
 - Elenco a parte `S.gar` (nel backup), collegato alla spesa con `tx` o inserito a mano; schermata `gar` accanto ai Rinnovi. La riga nella spesa compare solo per `garCat` sopra i 50 €. Le date le conferma sempre l'utente. Avvisi in Home (Oggi, coach) 3 giorni prima del reso e 30 prima della garanzia.
 - Notifica nella data giusta: serve la prossima versione Android (campo `giorno` in `Promemoria.java`, `remindersDate()`), preparata e non compilata. La pagina la usa solo se c'è: le versioni di prima ripeterebbero l'avviso ogni giorno.

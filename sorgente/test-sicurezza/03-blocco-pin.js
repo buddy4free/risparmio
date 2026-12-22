@@ -5,7 +5,7 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await demo(p);
   const locked = () => p.evaluate(() => !!document.getElementById('lock'));
   const reopen = async (agoMin) => { await p.addInitScript(m => { if (m != null && !sessionStorage['r' + m]) { sessionStorage['r' + m] = 1; localStorage.setItem('b4f-lock-seen', String(Date.now() - m * 60000)); } }, agoMin); await p.reload(); await p.waitForTimeout(900); };
-  const type = async pin => { for (const k of pin) await p.click('[data-k="' + k + '"]'); await p.waitForTimeout(450); };
+  const type = async pin => { for (const k of pin) await p.click('[data-k="' + k + '"]'); await p.waitForTimeout(450); await p.waitForFunction(() => !document.querySelector('#lock .lkdots i.on'), null, {timeout:8000}); /* il controllo del PIN è finito, anche col computer carico */ };
   await p.evaluate(() => nav({screen:'settings', sec:'sicurezza'})); await p.waitForTimeout(400);
   await p.click('#lk-on'); await p.fill('#pn1', '2580'); await p.fill('#pn2', '2580'); await p.click('#pn-ok'); await p.waitForTimeout(700);
   ok('PIN salvato solo come impronta (hash)', await p.evaluate(() => S.lock.on && S.lock.hash && !JSON.stringify(S).includes('"2580"')));

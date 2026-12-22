@@ -42,7 +42,7 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Chiaro: sfondo bianco caldo (#F5F4EF), schede bianche con bordo leggero, testo quasi nero; giallo Buddy4Free per pulsanti, + e bordo della scheda principale; verdi/arancioni/rossi un po' più scuri.
 - Logo nel tondo nero (cerchio giallo + BUDDY + 4 FREE, come sulla maglietta); "Risparmio" in alto in ambra (#9A6A00); icone in alto nere.
 - Barra in basso: voce attiva con icona nera dentro una pillola gialla piena (come il +), scritta nera in grassetto; le altre grigie.
-- RIFINITO il 22/12/2026: le scritte colorate passano da `scrC()` (nel chiaro sono più scure, `--tmix`; barre e grafici restano con i loro colori); test di contrasto su tutte le schermate `14-leggibilita.js`.
+- RIFINITO il 22/12/2026: le scritte colorate passano da `scrC()` (nel chiaro sono più scure, `--tmix`; barre e grafici restano con i loro colori; l'ambra `#C98500` delle uscite NON si scurisce, Lorenzo la preferisce così); test di contrasto su tutte le schermate `14-leggibilita.js`.
 - Era da rifinire: grafici, illustrazioni, PDF, immagini della guida anche in versione chiara. Prova di riferimento: script `light.js` nello scratchpad della sessione del 27/10.
 
 ## Da fare prima dell'uscita pubblica

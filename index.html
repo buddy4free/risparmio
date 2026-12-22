@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612222036">
+<meta name="b4f-build" content="202612222044">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z4gpo/IJ0radbLZ3zz3SSpMw5zQdRqtQ2dcBgh3uFds='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8xniLI03myH8e91UZhS4V47iy6vwbj6jhDLWSkaWFqI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -758,14 +758,16 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 .planhead{display:flex;flex-direction:column;gap:2px;margin:22px 0 2px;padding-top:14px;border-top:2px dashed var(--line)}
 .updbar{position:fixed;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top, 0px));z-index:70;display:flex;align-items:center;gap:10px;background:var(--soft);border:2px solid var(--yellow);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:.9rem}.updbar span{flex:1}.updbar .updx{background:none;border:0;color:var(--muted);font-size:1.4rem;line-height:1;padding:4px 6px;cursor:pointer}
 /* ---------- tema chiaro (Impostazioni → Visualizzazione) ---------- */
-:root{--tmix:100%}:root[data-theme="light"]{--tmix:71%;--bg:#F5F4EF;--soft:#FFFFFF;--soft2:#ECEAE3;--fg:#17170F;--muted:#6A685F;--line:#E0DDD3;--ytext:#8A5E00;--yic:#FFFFFF;--yring:#9C978A;--yrw:1;--yol:#17170F;--good:#0B8A0B;--warn:#B77900;--serious:#C9562B;--critical:#D23B40;--cmpa:#B5B2A8;--cmpb:#C98500;color-scheme:light}
+:root{--tmix:100%}:root[data-theme="light"]{--tmix:71%;--bg:#F5F4EF;--soft:#FFFFFF;--soft2:#ECEAE3;--fg:#17170F;--muted:#6A685F;--line:#E0DDD3;--ytext:#9A6A00;--yic:#FFFFFF;--yring:#9C978A;--yrw:1;--yol:#17170F;--good:#0B8A0B;--warn:#B77900;--serious:#C9562B;--critical:#D23B40;--cmpa:#B5B2A8;--cmpb:#C98500;color-scheme:light}
 :root[data-theme="light"],[data-theme="light"] body{background:var(--bg);color:var(--fg)}
 [data-theme="light"] .kpbar .btn.ghost{color:#fff;border-color:#5a5a55}
 [data-theme="light"] .dream{background:var(--soft)}
 /* scheda del traguardo: resta nera come la card da condividere, quindi le scritte restano chiare */
 [data-theme="light"] .trophy{color:#fff}[data-theme="light"] .trophy h1,[data-theme="light"] .trophy p{color:#fff}[data-theme="light"] .trophy .y,[data-theme="light"] .trophy .big{color:#FFC90A}
-/* con il giallo il telefono disegna la guida nera: con l'ambra resta chiara */
-[data-theme="light"] input[type="range"]{accent-color:#B77900!important}
+/* con il giallo il telefono disegna la guida nera: qui la si disegna chiara, con la parte percorsa in giallo (--p) */
+[data-theme="light"] input[type="range"]{-webkit-appearance:none;appearance:none;height:8px;min-height:0;margin:14px 0;border-radius:99px;background:linear-gradient(to right,var(--yellow) var(--p,50%),#E0DDD3 var(--p,50%))!important}
+[data-theme="light"] input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+[data-theme="light"] input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--yellow);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 [data-theme="light"] body::before{background:var(--bg)}
 [data-theme="light"] .top{background:var(--bg)}
 [data-theme="light"] .tabs{background:rgba(255,255,255,.97)}
@@ -968,8 +970,8 @@ const ic = (n, cls) => '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 
 
 const GROUPS = {casa:['Casa e utenze','#3987e5'], cibo:['Cibo','#d95926'], mobilita:['Trasporti','#199e70'], acquisti:['Acquisti','#c98500'], salute:['Salute e cura','#d55181'], famiglia:['Famiglia e crescita','#008300'], svago:['Tempo libero','#9085e9'], finanza:['Finanza e tasse','#e66767'], altro:['Altro','#5f5f5a']};
 const IN_COL = '#22A45D', OUT_COL = '#C98500';
-/* colore di una scritta: quello dei grafici, un po' più scuro nel tema chiaro (--tmix) perché si legga bene */
-const scrC = c => 'color-mix(in srgb, ' + c + ' var(--tmix), #17170F)';
+/* colore di una scritta: quello dei grafici, un po' più scuro nel tema chiaro (--tmix) perché si legga bene. L'ambra delle uscite resta la sua: scelta di Lorenzo del 22/12/2026 */
+const scrC = c => /^(#c98500|#e3a008|var\(--warn\))$/i.test(c) ? c : 'color-mix(in srgb, ' + c + ' var(--tmix), #17170F)';
 const IN_GROUPS = {lavoro:['Lavoro','#3987e5'], pensione:['Pensione e sussidi','#199e70'], rendite:['Rendite','#c98500'], vendite:['Vendite e regali','#d55181'], rimborsi:['Rimborsi e cashback','#008300'], extra:['Extra','#9085e9']};
 const DEF_IN = [
   {id:'stipendio', g:'lavoro', n:'Stipendio', i:'briefcase'}, {id:'tredicesima', g:'lavoro', n:'Tredicesima e quattordicesima', i:'calendar'}, {id:'bonus', g:'lavoro', n:'Bonus e premi', i:'star'},
@@ -3748,7 +3750,7 @@ function renderSim(){
   view.innerHTML = '<div class="sec" style="gap:20px">' + backBtn('Pilastri', {screen:'pillars'}) +
     '<div class="intro"><span class="marker y" style="font-size:1.05rem">Simulatore del futuro</span><h2>Quanto possono diventare i tuoi risparmi?</h2><p class="muted">Il tempo e l\'interesse composto lavorano per te: guarda cosa succede cambiando cifra, anni e rendimento.</p></div>' +
     '<div class="card"><div class="grid2"><div class="field"><label for="sm-cap">Capitale iniziale</label><div class="eur"><input id="sm-cap" inputmode="none" readonly data-pad value="' + P.cap + '"></div></div><div class="field"><label for="sm-mon">Risparmio mensile</label><div class="eur"><input id="sm-mon" inputmode="none" readonly data-pad value="' + P.mon + '"></div></div></div>' +
-      '<div class="field"><label for="sm-y">Anni: <b style="color:var(--fg)">' + P.years + '</b></label><input id="sm-y" type="range" min="1" max="40" value="' + P.years + '" style="padding:0;border:0;background:none;accent-color:var(--yellow)"></div>' +
+      '<div class="field"><label for="sm-y">Anni: <b style="color:var(--fg)">' + P.years + '</b></label><input id="sm-y" type="range" min="1" max="40" value="' + P.years + '" style="padding:0;border:0;background:none;accent-color:var(--yellow);--p:' + ((P.years - 1) / 39 * 100).toFixed(1) + '%"></div>' +
       '<div class="sec" style="gap:8px"><span class="label">Rendimento annuo ipotizzato</span><div class="seg">' + SIM_PRESETS.map(x => '<button data-pre="' + x[0] + '" aria-pressed="' + (P.preset === x[0]) + '">' + x[1] + ' ' + String(x[2]).replace('.', ',') + '%</button>').join('') + '<button data-pre="custom" aria-pressed="' + (P.preset === 'custom') + '">Personalizzato</button></div>' +
       (P.preset === 'custom' ? '<div class="field"><label for="sm-r">Rendimento annuo (%)</label><input id="sm-r" inputmode="none" readonly data-pad value="' + String(P.rate).replace('.', ',') + '"></div>' : '<p class="small muted">' + SIM_PRESETS.find(x => x[0] === P.preset)[3] + '. Ipotesi vicina alle medie storiche di lungo periodo, non una promessa: negli anni singoli i rendimenti possono essere anche negativi.</p>') + '</div>' +
       '<div class="sec" style="gap:8px"><span class="label">Inflazione annua ipotizzata</span><div class="seg">' + [2, 2.5, 3].map(v => '<button data-ir="' + v + '" aria-pressed="' + (ir === v && !P.irc) + '">' + String(v).replace('.', ',') + '%</button>').join('') + '<button data-ir="c" aria-pressed="' + !!P.irc + '">Altro</button></div>' +

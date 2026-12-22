@@ -115,8 +115,9 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Avviso «ti aspetta» solo nell'app Android, solo se chiesto dalla pausa, mai nel giorno in cui si è giocato.
 
 ## Registra veloce (22/12/2026, scelte di Lorenzo)
-- Nel tasto + (`sayPanel`), sopra le scorciatoie di sempre che non cambiano posto: riga da scrivere o dettare (`sayParse`: importo, giorno, categoria), spese frequenti (`sayFreq`, da categoria e sottocategoria), domande ai propri dati (`askRun`), «Se lo compro?» (`buyPop`, `buyRows`). Niente si salva senza conferma.
-- Tutto sul telefono, niente servizi esterni. `S.say` = correzioni dell'utente, valgono più del vocabolario `SAY_D`. Se una domanda non si capisce lo si dice: mai una risposta inventata. Test: `16-registra-veloce.js`.
+- Nel tasto + (`sayPanel`), sopra le scorciatoie di sempre che non cambiano posto: spese frequenti (`sayFreq`, da categoria e sottocategoria), domande ai propri dati (`askRun`, con Indietro a ogni passo, anche dal tasto del telefono: `DIALB`), «Se lo compro?» (`buyPop`, `buyRows`). Niente si salva senza conferma.
+- Tutto sul telefono, niente servizi esterni. Se una domanda non si capisce lo si dice: mai una risposta inventata. Test: `16-registra-veloce.js`.
+- Provata e tolta: la spesa scritta o dettata («benzina 40»), per Lorenzo più lenta dell'inserimento normale.
 - Scartate da Lorenzo: confronto con il saldo della banca (gli adeguamenti comprendono gli investimenti), «Cosa arriva», «Annulla» dopo l'eliminazione. «Io e il mio lavoro» in pausa (ramo `proposte/skill`): troppo schematico e noioso.
 
 ## Garanzie e resi (22/12/2026, senza foto per scelta di Lorenzo)

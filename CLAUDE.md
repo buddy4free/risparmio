@@ -114,6 +114,11 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Risparmio automatico: a ogni stagione si vede comunque dove vanno i soldi e si può cambiare o tornare a dividerli a mano (Lorenzo, 22/12: altrimenti non resta in testa). Solo Giulia ha un figlio (`figlio()`), finché ha 18 anni: mai dedurlo da `G.fi`, che contiene anche il gatto.
 - Avviso «ti aspetta» solo nell'app Android, solo se chiesto dalla pausa, mai nel giorno in cui si è giocato.
 
+## Registra veloce (22/12/2026, scelte di Lorenzo)
+- Nel tasto + (`sayPanel`), sopra le scorciatoie di sempre che non cambiano posto: riga da scrivere o dettare (`sayParse`: importo, giorno, categoria), spese frequenti (`sayFreq`, da categoria e sottocategoria), domande ai propri dati (`askRun`), «Se lo compro?» (`buyPop`, `buyRows`). Niente si salva senza conferma.
+- Tutto sul telefono, niente servizi esterni. `S.say` = correzioni dell'utente, valgono più del vocabolario `SAY_D`. Se una domanda non si capisce lo si dice: mai una risposta inventata. Test: `16-registra-veloce.js`.
+- Scartate da Lorenzo: confronto con il saldo della banca (gli adeguamenti comprendono gli investimenti), «Cosa arriva», «Annulla» dopo l'eliminazione. «Io e il mio lavoro» in pausa (ramo `proposte/skill`): troppo schematico e noioso.
+
 ## Garanzie e resi (22/12/2026, senza foto per scelta di Lorenzo)
 - Elenco a parte `S.gar` (nel backup), collegato alla spesa con `tx` o inserito a mano; schermata `gar` accanto ai Rinnovi. La riga nella spesa compare solo per `garCat` sopra i 50 €. Le date le conferma sempre l'utente. Avvisi in Home (Oggi, coach) 3 giorni prima del reso e 30 prima della garanzia.
 - Notifica nella data giusta: serve la prossima versione Android (campo `giorno` in `Promemoria.java`, `remindersDate()`), preparata e non compilata. La pagina la usa solo se c'è: le versioni di prima ripeterebbero l'avviso ogni giorno.

@@ -97,8 +97,9 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 
 ## Cosa ti è aumentato, quanto e quante volte (24/12/2026, al posto de «La tua inflazione»)
 - Deciso con Lorenzo dopo aver rifatto più volte l'inflazione personale (ramo `proposte/inflazione`): solo quello che si può verificare e che serve a chi usa l'app. Niente percentuale d'inflazione dell'utente: dagli importi non si separano prezzo e quantità (la spesa media per volta, provata con famiglie simulate, sbaglia di oltre 10 punti).
-- `aumenti()`: spese fisse che costano più o meno di un anno fa, con l'effetto in un anno. Mensili con `priceChains` (la stessa di `priceUp`), annuali 10-14 mesi prima (`AUM_ANNO`). Mai dove conta il consumo (`INFL_NO`, `INFL_NOS`), rispetta `S.priceNo`. Un importo più alto può essere un piano diverso scelto dall'utente: si dice «costa di più», mai «ti hanno aumentato».
-- `carrDati`/`carrHTML` (`CARR`): alimentari, carburante, ristoranti: al mese, volte al mese, ogni volta, 12 mesi contro 12 (6 o 3 con meno storia). L'Istat (`ISTATC`) è solo un paragone, scritto come tale.
+- Tutte e due le schede seguono SEMPRE i due periodi scelti in Confronta, scritti anche dentro la scheda (Lorenzo: altrimenti non si capisce cosa confrontano). Se non c'è nessun aumento si vedono comunque le spese controllate, con «uguale».
+- `aumenti(A, B)`: spese fisse, ultimo prezzo pagato in A contro ultimo pagato in B, con l'effetto in un anno. Mensili con `priceChains` (la stessa di `priceUp`), annuali con l'ultimo pagamento nei 12 mesi fino alla fine di ogni periodo (`AUM_ANNO`). Mai dove conta il consumo (`INFL_NO`, `INFL_NOS`), rispetta `S.priceNo`. Un importo più alto può essere un piano diverso scelto dall'utente: si dice «costa di più», mai «ti hanno aumentato».
+- `carrDati`/`carrHTML` (`CARR`): alimentari, carburante, ristoranti: al mese, volte, ogni volta nei due periodi. L'Istat (`ISTATC`, `istatGr`) è solo un paragone, scritto come tale, e compare solo se i periodi sono distanti almeno un anno. Nel PDF i periodi li sceglie `dueP` (12 mesi contro 12, o 6 o 3).
 - I numeri della riga `const ISTATC` li scrive solo `python3 sorgente/prezzi.py`, mai a mano. Una routine li aggiorna ogni 3 mesi in silenzio: niente fumetto NEWS, niente riga in NOVITA, nessun messaggio. Test: `13-inflazione.js`.
 
 ## Resoconto PDF (19/11/2026)

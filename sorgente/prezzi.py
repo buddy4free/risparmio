@@ -16,8 +16,8 @@ k = json.load(urllib.request.urlopen(BASE + ''.join('&coicop18=' + c for c in co
 assert k['id'] == ['freq', 'unit', 'coicop18', 'geo', 'time'] and k['size'][0] == k['size'][3] == 1, 'formato cambiato'
 ku, kc, kt = D['unit']['category']['index'], D['coicop18']['category']['index'], D['time']['category']['index']
 val = lambda u, c, m: k['value'].get(str((ku[u] * k['size'][2] + kc[c]) * N + kt[m]))
-mesi = [m for m in sorted(kt) if all(val('I25', c, m) is not None for c in codici)][-30:]
-assert len(mesi) == 30 and n(mesi[-1]) - n(mesi[0]) == 29, 'mesi mancanti'; assert n(mesi[-1]) >= n(vecchia[0]), 'i dati scaricati sono più vecchi'
+mesi = [m for m in sorted(kt) if all(val('I25', c, m) is not None for c in codici)][-48:]
+assert len(mesi) == 48 and n(mesi[-1]) - n(mesi[0]) == 47, 'mesi mancanti'; assert n(mesi[-1]) >= n(vecchia[0]), 'i dati scaricati sono più vecchi'
 gruppi = {}
 for c in codici:
     w = [val('I25', c, m) for m in mesi]

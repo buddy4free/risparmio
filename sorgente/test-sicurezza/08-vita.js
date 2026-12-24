@@ -24,7 +24,7 @@ const {OUT, ok, fine, apri, demo} = require('./comune');
     return {E:[...E], T:T.size, img:q('img').length}; }, n);
   const g1 = await gioca(1500); ok('1.500 tocchi a caso senza errori (' + g1.T + ' schermate diverse)', !g1.E.length && g1.T > 40, g1.E.join(' | ')); ok('il nome dell\'obiettivo non esegue codice', g1.img === 0);
   /* una partita nota, a metà, da ritrovare */
-  await p.evaluate(() => { document.getElementById('vita').shadowRoot.getElementById('ex').click(); localStorage.removeItem(VITA.KEY); nav({screen:'vita'}); }); await gioca(60);
+  await p.evaluate(() => { document.getElementById('vita').shadowRoot.getElementById('ex').click(); localStorage.removeItem(VITA.KEY); nav({screen:'vita'}); }); /* la partita si ricorda dalla fine della prima stagione: si gioca finché ci si arriva */ for (let i = 0; i < 6; i++) { await gioca(60); if (await p.evaluate(() => !!VITA.stato())) break; }
   const st = await p.evaluate(() => VITA.stato());
   await p.evaluate(() => document.getElementById('vita').shadowRoot.getElementById('ex').click()); await p.waitForTimeout(400);
   ok('Esci riporta alla scheda Gioco', await p.evaluate(() => R.screen === 'game' && !document.getElementById('vita') && !document.getElementById('tabs').hidden));

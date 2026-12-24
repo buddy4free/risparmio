@@ -122,7 +122,7 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Scartate da Lorenzo: confronto con il saldo della banca (gli adeguamenti comprendono gli investimenti), «Cosa arriva», «Annulla» dopo l'eliminazione. «Io e il mio lavoro» in pausa (ramo `proposte/skill`): troppo schematico e noioso.
 
 ## Quanto mi manca, cambiare vita, senza stipendio, prezzi aumentati (24/12/2026)
-- Schermata `futuro` (Pilastri → Quanto mi manca?), tre viste `R.v`: manca, vita, stip. Conto unico `futPlan`: euro di oggi, soldi fino a 95 anni, rendimento oltre l'inflazione (2%), pensione che scende se si smette prima (contributi). Oltre l'età della pensione niente data: si mostra quanto ci sarebbe al mese. `S.fut` tiene età, pensione e ipotesi; entrate e spese dalla media degli ultimi 12 mesi interi, senza i mesi quasi vuoti (`futBase`).
+- Dentro il Simulatore del futuro (scelta di Lorenzo del 24/12): quattro schede `futTabs`, la prima è `sim`, le altre `futuro` con `R.v` manca, vita, stip. Una sola voce nei Pilastri e nel menu. Conto unico `futPlan`: euro di oggi, soldi fino a 95 anni, rendimento oltre l'inflazione (2%), pensione che scende se si smette prima (contributi). Oltre l'età della pensione niente data: si mostra quanto ci sarebbe al mese. `S.fut` tiene età, pensione e ipotesi; entrate e spese dalla media degli ultimi 12 mesi interi, senza i mesi quasi vuoti (`futBase`).
 - `priceUp`: aumento = stesso prezzo almeno 3 volte e poi più alto, senza note, mai dove conta il consumo (`INFL_NO`, `INFL_NOS`); avviso nel coach e in Ricorrenti. `priceAsk`: per le ricorrenti ferme da un anno una domanda all'anno, mai per mutui e rate. Risposte in `S.priceNo`. Test: `18-futuro.js`.
 
 ## Garanzie e resi (22/12/2026, senza foto per scelta di Lorenzo)

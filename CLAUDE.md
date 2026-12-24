@@ -121,6 +121,10 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Provata e tolta: la spesa scritta o dettata («benzina 40»), per Lorenzo più lenta dell'inserimento normale.
 - Scartate da Lorenzo: confronto con il saldo della banca (gli adeguamenti comprendono gli investimenti), «Cosa arriva», «Annulla» dopo l'eliminazione. «Io e il mio lavoro» in pausa (ramo `proposte/skill`): troppo schematico e noioso.
 
+## Quanto mi manca, cambiare vita, senza stipendio, prezzi aumentati (24/12/2026)
+- Schermata `futuro` (Pilastri → Quanto mi manca?), tre viste `R.v`: manca, vita, stip. Conto unico `futPlan`: euro di oggi, soldi fino a 95 anni, rendimento oltre l'inflazione (2%), pensione che scende se si smette prima (contributi). Oltre l'età della pensione niente data: si mostra quanto ci sarebbe al mese. `S.fut` tiene età, pensione e ipotesi; entrate e spese dalla media degli ultimi 12 mesi interi, senza i mesi quasi vuoti (`futBase`).
+- `priceUp`: aumento = stesso prezzo almeno 3 volte e poi più alto, senza note, mai dove conta il consumo (`INFL_NO`, `INFL_NOS`); avviso nel coach e in Ricorrenti. `priceAsk`: per le ricorrenti ferme da un anno una domanda all'anno, mai per mutui e rate. Risposte in `S.priceNo`. Test: `18-futuro.js`.
+
 ## Garanzie e resi (22/12/2026, senza foto per scelta di Lorenzo)
 - Elenco a parte `S.gar` (nel backup), collegato alla spesa con `tx` o inserito a mano; schermata `gar` accanto ai Rinnovi. La riga nella spesa compare solo per `garCat` sopra i 50 €. Le date le conferma sempre l'utente. Avvisi in Home (Oggi, coach) 3 giorni prima del reso e 30 prima della garanzia.
 - Notifica nella data giusta: serve la prossima versione Android (campo `giorno` in `Promemoria.java`, `remindersDate()`), preparata e non compilata. La pagina la usa solo se c'è: le versioni di prima ripeterebbero l'avviso ogni giorno.

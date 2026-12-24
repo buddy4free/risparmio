@@ -128,6 +128,9 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 ## Grafici da toccare (24/12/2026, chiesto da Lorenzo)
 - Le etichette `title` si vedono solo col mouse: sul telefono ogni grafico nel tempo si legge toccandolo, con la cifra sopra (`futDico`) e la ✕ per tornare com'era. Nelle pagine e schede che scorrono di lato solo tocco (`futTocca`, mai trascinamento, altrimenti si perde lo scorrimento); dove non si scorre anche trascinamento (`futDito`). Quando ha senso, un collegamento apre i movimenti (`data-cal`, `data-stm`, `dnp$`). Restano fermi di proposito: barre di avanzamento, indice di benessere, PDF. Test: `19-grafici.js`.
 
+## Confronta (24/12/2026)
+- Una scheda di sintesi con un solo grafico (entrate, uscite, essenziali, extra, risparmio nei due periodi) e i totali scritti nella frase; poi «La tua inflazione» quando ha i numeri; poi le voci ordinate per quanto sono cambiate (`voci`: destra in più, sinistra in meno, stessa scala), con le due barre e i movimenti solo aprendole. La somma delle voci deve dare la differenza totale: nessuna voce sparisce in silenzio. Il PDF di confronto è a parte (`exportCompare`).
+
 ## Garanzie e resi (22/12/2026, senza foto per scelta di Lorenzo)
 - Elenco a parte `S.gar` (nel backup), collegato alla spesa con `tx` o inserito a mano; schermata `gar` accanto ai Rinnovi. La riga nella spesa compare solo per `garCat` sopra i 50 €. Le date le conferma sempre l'utente. Avvisi in Home (Oggi, coach) 3 giorni prima del reso e 30 prima della garanzia.
 - Notifica nella data giusta: serve la prossima versione Android (campo `giorno` in `Promemoria.java`, `remindersDate()`), preparata e non compilata. La pagina la usa solo se c'è: le versioni di prima ripeterebbero l'avviso ogni giorno.

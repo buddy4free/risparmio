@@ -92,12 +92,12 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   ok('etichette: il periodo filtra elenco, etichetta, famiglia e confronto', tp.tutto && tp.mese && tp.una && tp.mov === 1 && tp.togli && tp.per && tp.vuoto && tp.fam && tp.fam2 && tp.cmp, JSON.stringify(tp));
 
   // 3f. app Android vecchia: finestra con il link al Play Store all'apertura; niente nel browser
-  await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); delete S.updSnooze; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
+  await p.evaluate(() => { POPW = 300; POPD = false; S.newsSeen = NEWS.map(n => n.k); S.guideSeen = today(); document.querySelectorAll('.psheet').forEach(x => x.remove()); delete S.updSnooze; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
   ok('aggiornamento: nessuna finestra nel browser', await p.evaluate(() => !document.getElementById('upd-go')));
-  await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); window.B4FNative = {version:() => '2.0.0'}; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
+  await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); POPD = false; window.B4FNative = {version:() => '2.0.0'}; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
   ok('aggiornamento: finestra con link al Play Store se l\'app è vecchia', await p.evaluate(() => { const a = document.getElementById('upd-go'); return !!a && !!a.closest('.psheet') && a.href.startsWith('https://play.google.com/store/apps/details?id=com.buddy4free.risparmio'); }));
   await p.click('#upd-later'); await p.waitForTimeout(300);
-  await p.evaluate(() => { nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
+  await p.evaluate(() => { POPD = false; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
   ok('aggiornamento: «Più tardi» non la ripropone lo stesso giorno', await p.evaluate(() => !document.getElementById('upd-go')));
   await p.evaluate(() => { delete window.B4FNative; });
   // 3g. tasso a gradini: nomi positivi, rosso solo sotto zero, prossimo gradino in Home

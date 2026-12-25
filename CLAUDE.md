@@ -20,7 +20,7 @@ Prima di qualsiasi modifica sostanziale (dati salvati, calcoli, struttura delle 
 - L'artifact si aggiorna subito come anteprima per Lorenzo.
 - La pubblicazione è automatica: il workflow `.github/workflows/pubblica.yml` alle 06:30 e alle 13:30 (ora italiana d'inverno) unisce `prossima` in `main`, ricostruisce, lancia i test di sicurezza e pubblica solo se passano. Si può lanciare anche a mano quando Lorenzo dice "pubblica".
 - Le novità che i tester noteranno si scrivono in `store/NOVITA.md` (una riga "- " per novità): alla pubblicazione diventano una issue con il messaggio pronto per i tester.
-- Dal 22/11/2026, per ogni novità visibile si aggiunge anche un fumetto in `NEWS` (in `sorgente/fin-app.html`: chiave unica, data, titolo, testo, schermata `go` ed elemento `el` per "Mostrami"). All'apertura in Home i tester vedono i fumetti non ancora visti (max 3 per apertura, `S.newsSeen`, salvato nei dati); chi installa da zero li ha già tutti "visti". Elenco in Impostazioni → Aiuto → Novità dell'app.
+- Dal 22/11/2026, per ogni novità visibile si aggiunge anche un fumetto in `NEWS` (in `sorgente/fin-app.html`: chiave unica, data, titolo, testo, schermata `go` ed elemento `el` per "Mostrami"). All'apertura in Home i tester vedono i fumetti non ancora visti (uno per apertura, `S.newsSeen`, salvato nei dati); chi installa da zero li ha già tutti "visti". Elenco in Impostazioni → Aiuto → Novità dell'app.
 - Eccezione: correzioni urgenti (errori che bloccano l'app o rischi sui dati) si pubblicano subito, dicendolo a Lorenzo.
 
 ## Da fare il 28/10/2026 (sicurezza della pubblicazione)
@@ -156,6 +156,8 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 - Deciso con Lorenzo: non si toglie né si spegne niente e non si chiede niente a chi usa l'app; quello che non serve ogni giorno va un livello sotto. Barra a 5 voci (`TABS`), l'ultima è «Altro» (`renderAltro`, `ALTRO`): solo figura e nome, con un numero se c'è qualcosa da guardare. Una funzione nuova va in `ALTRO`, mai come voce nuova nella barra o nel menu; il menu (`MENU`) tiene solo tema, backup, impostazioni, aiuto e sostegno.
 - Home: stesso ordine di sempre, prima i numeri. Le spiegazioni stanno chiuse sotto «Come leggerlo» (`details.lite`), un solo avviso alla volta (`AVV`: backup e memoria, poi configurazione iniziale, poi revisione), «Oggi» è una riga di figure più le sole cose con una data. «Scopri l'app» sta in fondo ad Altro.
 - Bordo giallo solo alla scheda principale (`.hero`, tappa della Palestra) e agli avvisi; le altre schede hanno il bordo leggero. Chi arriva da Altro torna ad Altro (`backBtn`). Test: `17-essenziale.js`.
+- Secondo giro (idee mostrate a Lorenzo il 25/12/2026): in Movimenti ricerca e filtri si aprono da due icone (`TXO`), un filtro attivo resta sempre scritto; mese, anno o periodo si scelgono toccando il nome del mese (`perBtn`, `PERO`), anche in Panoramica e Analisi. Pilastri: le cifre solo nel grafico, sotto quattro righe. Panoramica: del patrimonio solo quanto è cambiato.
+- Finestre e fumetti all'apertura passano da `homePop`: una sola per apertura e dopo 5 secondi fermi in Home; una finestra nuova va aggiunta lì. Eccezione: «È arrivato lo stipendio?» (`payAsk`).
 
 ## Dati al sicuro (25/12/2026)
 - `save()` non fallisce mai in silenzio: se il telefono non lascia scrivere (`noSave`), striscia rossa `#nosave` su ogni schermata finché un salvataggio riesce, con «Fai il backup» (usa i dati in memoria, quindi contiene anche le modifiche non salvate). Non togliere né ignorare l'errore.

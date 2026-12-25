@@ -45,7 +45,7 @@ const {BASE, ok, fine} = require('./comune');
   ok('Home: toccando una categoria si apre la finestra veloce', await p.evaluate(() => !!document.getElementById('dnpop')));
   await p.evaluate(() => document.getElementById('dnpop').remove());
   // fumetti delle novità: tester con novità non viste sì, nuova installazione no
-  await p.evaluate(() => { S.newsSeen = []; NEWSN = 0; save(); nav({screen:'home'}); }); await p.waitForTimeout(400); await p.evaluate(() => document.querySelectorAll('.psheet').forEach(x => x.remove())); await p.waitForTimeout(2600);
+  await p.evaluate(() => { S.newsSeen = []; NEWSN = 0; POPD = false; POPW = 900; save(); nav({screen:'home'}); }); await p.waitForTimeout(400); await p.evaluate(() => document.querySelectorAll('.psheet').forEach(x => x.remove())); await p.waitForTimeout(2600);
   ok('novità: il fumetto compare a chi non l\'ha visto', await p.evaluate(() => !!document.querySelector('.tipb.nwb')));
   await p.click('.tipb.nwb .skip'); await p.waitForTimeout(300);
   ok('novità: "Salta tutte" le segna tutte come viste', await p.evaluate(() => newsTodo().length === 0));

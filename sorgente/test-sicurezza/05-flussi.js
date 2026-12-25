@@ -77,6 +77,20 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => nav({screen:'tags', cmp:'Viaggio Grecia|Viaggio Spagna'})); await p.waitForTimeout(400);
   ok('etichette: il confronto mostra totali e differenza', await p.evaluate(() => document.querySelectorAll('#view .tgb').length >= 4 && /\+100/.test(document.getElementById('view').innerText)));
 
+  // 3e. periodo delle etichette: parte da Tutto e vale per elenco, etichetta, famiglia e confronto
+  const tp = await p.evaluate(() => { const V = () => document.getElementById('view'), T = () => V().textContent, tap = s => V().querySelector(s).click(), r = {}, m1 = addMonths(curYM(), -1), y = curYM().slice(0, 4);
+    S.tx.push({id:'tp1', t:'in', c:S.cats.in[0].id, s:'', a:11, d:m1 + '-02', n:'', p:'liq', tag:'Interessi'}, {id:'tp2', t:'in', c:S.cats.in[0].id, s:'', a:7, d:addMonths(m1, -1) + '-02', n:'', p:'liq', tag:'Interessi'}, {id:'tp3', t:'in', c:S.cats.in[0].id, s:'', a:500, d:'2025-03-02', n:'', p:'liq', tag:'Interessi'}); save();
+    nav({screen:'tags'}); r.tutto = V().querySelector('[data-tgp="a"]').getAttribute('aria-pressed') === 'true' && /\+518/.test(T());
+    tap('[data-tgp="m"]'); tap('[data-tgs="-1"]'); r.mese = /\+11\s€/.test(T()) && !/Prova etichetta/.test(T()) && !/Archivio/i.test(T());
+    nav({screen:'tags', tag:'Interessi'}); r.una = /^\+11\s€/.test(document.getElementById('tg-tot').textContent); document.getElementById('tg-see').click(); r.mov = document.querySelectorAll('#dnpop .item').length; document.getElementById('dnpop').remove();
+    document.getElementById('tg-del').click(); r.togli = /da 3 movimenti/.test(document.body.innerText); document.querySelectorAll('.psheet').forEach(x => x.remove());
+    tap('[data-tgp="p"]'); const i = document.getElementById('tg-fr'); i.value = addMonths(m1, -1); i.dispatchEvent(new Event('change')); r.per = /^\+18\s€/.test(document.getElementById('tg-tot').textContent);
+    const k = document.getElementById('tg-fr'); k.value = '2025-01'; k.dispatchEvent(new Event('change')); const z = document.getElementById('tg-to'); z.value = '2025-02'; z.dispatchEvent(new Event('change')); r.vuoto = /Nessun movimento con questa etichetta nel periodo/.test(T());
+    TGP = {m:'y'}; nav({screen:'tags', fam:'viaggio'}); r.fam = /Viaggio · 1/i.test(T()) || +m1.slice(0, 4) < +y; tap('[data-tgs="-1"]'); r.fam2 = /Grecia/.test(T()) && !/Spagna/.test(T()) || +m1.slice(0, 4) < +y;
+    nav({screen:'tags', cmp:'Viaggio Grecia|Viaggio Spagna'}); r.cmp = /nessun movimento nel periodo/.test(T()) || +m1.slice(0, 4) < +y;
+    TGP = {m:'a'}; S.tx = S.tx.filter(x => !/^tp\d$/.test(x.id)); save(); return r; });
+  ok('etichette: il periodo filtra elenco, etichetta, famiglia e confronto', tp.tutto && tp.mese && tp.una && tp.mov === 1 && tp.togli && tp.per && tp.vuoto && tp.fam && tp.fam2 && tp.cmp, JSON.stringify(tp));
+
   // 3f. app Android vecchia: finestra con il link al Play Store all'apertura; niente nel browser
   await p.evaluate(() => { document.querySelectorAll('.psheet').forEach(x => x.remove()); delete S.updSnooze; nav({screen:'tx'}); nav({screen:'home'}); }); await p.waitForTimeout(1300);
   ok('aggiornamento: nessuna finestra nel browser', await p.evaluate(() => !document.getElementById('upd-go')));

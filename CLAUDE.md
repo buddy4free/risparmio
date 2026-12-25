@@ -179,6 +179,7 @@ Ordine deciso con Lorenzo: 1) verifica in due passaggi sui suoi account (15 minu
 ## Dove stanno le cose
 - Sorgente unica: `sorgente/fin-app.html` → `python3 sorgente/build_pwa.py` genera `index.html` e `sw.js`.
 - Anteprima per Lorenzo (artifact https://claude.ai/artifact/SKGYXcdzEhsYz7Btngm8hq): `python3 sorgente/anteprima.py <file.html>` e poi pubblicare quel file sull'artifact (le immagini della guida `guida/` sono già caricate lì).
+- Immagini della guida: `sorgente/immagini_guida.js` (le fotografa dall'app con i dati di esempio, scuro e chiaro) e `sorgente/immagini_guida.py` (le mette in `guida/`). Da rifare quando cambia l'aspetto di una schermata, poi caricarle anche sull'anteprima.
 - Pacchetto Android e rilasci: `android/`, `store/ANDROID.md`, workflow `.github/workflows/android.yml`.
 - Testi Play Store e tester: `store/SCHEDA-PLAY.md`, `store/POST-TESTER.md`.
 - Link nei testi pubblici (video, post, descrizioni): sempre sia Play Store (Android) sia versione web (iPhone), vedi `store/LINK.md` (deciso il 17/11/2026).

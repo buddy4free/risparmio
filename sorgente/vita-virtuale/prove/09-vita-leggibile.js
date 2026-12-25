@@ -1,5 +1,5 @@
 // Gioco "Vita virtuale": in chiaro e in scuro ogni testo deve staccare dallo sfondo (contrasto almeno 4,5 a 1; 3 a 1 per i testi grandi)
-const {ok, fine, apri, demo} = require('./comune');
+const {ok, fine, apri, demo} = require('../../test-sicurezza/comune');
 (async () => { await Promise.all(['light', 'dark'].map(async tema => { const {b, p, errs} = await apri(); await demo(p); await p.emulateMedia({reducedMotion:'reduce'});
   const r = await p.evaluate(async tema => { S.newsSeen = NEWS.map(n => n.k); save(); localStorage.setItem('b4f-theme', tema); applyTheme(); nav({screen:'game'}); await new Promise(r => setTimeout(r, 300));
     const num = c => (c.match(/[\d.]+/g) || []).map(Number), lum = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };

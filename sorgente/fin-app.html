@@ -819,6 +819,8 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 <img id="logo-full" src="data:image/jpeg;base64,__FULL__" alt="" hidden>
 
 <script>
+/* Vita virtuale in stand-by dal 25/12/2026: con false il gioco non compare da nessuna parte e non viene nemmeno messo nella pagina. Le partite salvate restano sul telefono */
+const GIOCO = false;
 /* ---------- rete di sicurezza all'avvio ----------
    Se l'apertura precedente non è arrivata in fondo (un calcolo bloccato o un errore), questa volta l'app si apre
    in modalità sicura: niente calcoli, i dati restano dove sono e si possono salvare o mandare i dettagli. */
@@ -1906,6 +1908,7 @@ const TAB_OF = {vita:'gym', game:'gym', import:'home', privacy:'home', terms:'ho
 function backBtn(label, r){ return '<button class="back" ' + nav$(r) + '>' + ic('left') + esc(label) + '</button>'; }
 let TABQ = null;
 function render(){
+  if (!GIOCO && ['vita', 'game'].includes(R.screen)) R = {screen:'gym'};
   const inApp = S.setup && !['welcome','setup'].includes(R.screen);
   const tabs = document.getElementById('tabs'); tabs.hidden = !inApp || ['add', 'howto', 'vita'].includes(R.screen); if (R.screen !== 'vita') VITA.smonta();
   tabs.firstElementChild.innerHTML = TABS.map(t => '<button data-tab="' + t[0] + '" aria-current="' + (TAB_OF[R.screen] === t[0]) + '">' + ic(t[2]) + t[1] + '</button>').join('');
@@ -2028,7 +2031,7 @@ const GUIDE = [
   ['Pilastri e obiettivi', 'Finanziamenti e "Simula prima"', 'finanziamenti', 'Quanto costano davvero i finanziamenti in corso. Prima di firmarne uno: dalla rata o dal TAEG vedi costo totale e peso sulle tue entrate.', 'Pilastri → Finanziamenti e debiti'],
   ['Crescere', 'La palestra del risparmio', 'palestra', 'Un percorso a tappe: ogni giorno una lettura breve e un\'azione concreta sulle tue spese.', 'Barra in basso → Palestra'],
   ['Crescere', 'Impara', 'impara', 'La domanda del giorno e lezioni di pochi minuti su risparmio, debiti e investimenti, più il libro della settimana.', 'Palestra → Impara'],
-  ['Crescere', 'Vita virtuale, il gioco', 'gioco', 'Accompagni una persona tra lavoro, spese, imprevisti e sogni, e alla fine vedi perché il suo patrimonio è cresciuto o sceso. Cifre inventate, i tuoi dati non c\'entrano.', 'Palestra → Vita virtuale'],
+  ...(GIOCO ? [['Crescere', 'Vita virtuale, il gioco', 'gioco', 'Accompagni una persona tra lavoro, spese, imprevisti e sogni, e alla fine vedi perché il suo patrimonio è cresciuto o sceso. Cifre inventate, i tuoi dati non c\'entrano.', 'Palestra → Vita virtuale']] : []),
   ['Crescere', 'Benessere', 'benessere', 'L\'indice di benessere finanziario, la respirazione guidata e le abitudini che fanno bene anche al portafoglio.', 'Barra in basso → Benessere'],
   ['Dati e sicurezza', 'Importa da un\'altra app', 'importa', 'Carica un file CSV con lo storico: l\'app abbina le categorie, riconosce i rimborsi e segnala i doppioni dei ricorrenti.', 'Impostazioni → Importa movimenti'],
   ['Dati e sicurezza', 'Backup, report e PIN', 'impostazioni', 'Backup cifrato con password, report PDF e CSV, PIN e impronta per aprire l\'app. L\'occhio in alto a destra nasconde tutte le cifre.', 'Menu → Impostazioni']
@@ -2134,7 +2137,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
-  {k:'n2412-mus', d:'2026-12-24', t:'Vita virtuale: ora si gioca davvero', x:'Scova gli sprechi, segui le impronte del gatto ladro, riordina il frigo, trova le differenze, corri fino a fine mese: dodici giochi, ognuno con i suoi livelli. Cosa cambia ogni scelta si scopre dopo averla fatta, e in alto vedi sempre quanto manca al sogno. Musica e suoni si spengono con i pulsanti in alto.', go:{screen:'game'}, el:'#vita-card', h:'La partita già iniziata continua da dov\'era.'},
+  ...(GIOCO ? [{k:'n2412-mus', d:'2026-12-24', t:'Vita virtuale: ora si gioca davvero', x:'Scova gli sprechi, segui le impronte del gatto ladro, riordina il frigo, trova le differenze, corri fino a fine mese: dodici giochi, ognuno con i suoi livelli. Cosa cambia ogni scelta si scopre dopo averla fatta, e in alto vedi sempre quanto manca al sogno. Musica e suoni si spengono con i pulsanti in alto.', go:{screen:'game'}, el:'#vita-card', h:'La partita già iniziata continua da dov\'era.'}] : []),
   {k:'n2412-aum', d:'2026-12-24', t:'Cosa ti è aumentato', x:'Al posto di «La tua inflazione», che per quasi tutte le spese era una stima, ora vedi quali spese fisse costano di più tra i due periodi che scegli, e quanto fanno in un anno. Per alimentari, carburante e ristoranti vedi quanto spendi, quante volte e quanto ogni volta.', go:{screen:'cmp'}, el:'#cp-aum', h:'Tocca una spesa per vedere i pagamenti.'},
   {k:'n2412-fut', d:'2026-12-24', t:'Il Simulatore del futuro si allarga', x:'Ora risponde anche ad altre tre domande. A che età i risparmi basterebbero per smettere di lavorare, contando anche la pensione. Che cosa cambierebbe con un part-time, una casa da comprare o un figlio. E quanti mesi andresti avanti senza stipendio. Entrate, spese e risparmi li prende dai tuoi dati.', go:{screen:'futuro'}, el:'.seg3.views', h:'Le domande sono qui.'},
   {k:'n2412-cmp', d:'2026-12-24', t:'Confronta: cosa ha fatto la differenza', x:'In Statistiche → Confronta le colonne mettono a fianco i due periodi, e scorrendo di lato vedi dove sono andate le entrate. Sotto, le voci partono da quella cambiata di più: a destra hai speso di più, a sinistra di meno. Tocca una voce per capire se hai speso più volte o di più ogni volta, e per vedere i movimenti.', go:{screen:'cmp'}, el:'#cp-cat', h:'Tocca una voce per i dettagli.'},
@@ -2142,7 +2145,7 @@ const NEWS = [
   {k:'n2412-prz', d:'2026-12-24', t:'L\'app si accorge degli aumenti', x:'Se una spesa che paghi ogni mese, come internet, affitto o palestra, è rimasta uguale per un po\' e poi sale, il coach in Home ti dice quanto fa in più all\'anno. Non devi scrivere note. Per le ricorrenti, una volta all\'anno ti chiede se il prezzo è ancora quello.', go:{screen:'rec'}, el:'#view h2', h:'Gli avvisi compaiono qui e in Home.'},
   {k:'n2412-say', d:'2026-12-24', t:'Novità nel tasto +', x:'Tocca il +: in alto trovi le spese che fai più spesso, scegli e scrivi solo l\'importo. Con «Fai una domanda» chiedi, per esempio, quanto hai speso di benzina quest\'anno. E con «Se lo compro?» vedi che cosa cambierebbe prima di un acquisto. I pulsanti di sempre sono al loro posto.', go:{screen:'home'}, el:'#fab', h:'Si parte da qui.'},
   {k:'n2412-gar', d:'2026-12-24', t:'Garanzie e resi', x:'Quando registri un acquisto che si può rompere o restituire, puoi segnare fino a quando vale il reso e la garanzia. Li ritrovi in Scadenze → Garanzie e resi, e l\'app te lo ricorda prima che finiscano. È facoltativo: per le altre spese non cambia niente.', go:{screen:'gar'}, el:'#gw-new', h:'Aggiungi il primo acquisto da qui.'},
-  {k:'n2312-vita', d:'2026-12-23', t:'Vita virtuale: il gioco', x:'In Palestra c\'è la nuova scheda «Vita virtuale», un gioco. Accompagni Sara, Amina, Giulia o Carla nella loro vita: lavoro, colloqui, imprevisti, tentazioni e sogni. Alla fine vedi perché il patrimonio è cresciuto o sceso. Le cifre sono inventate e i tuoi dati non c\'entrano. La partita resta su questo telefono e non entra nel backup.', go:{screen:'game'}, el:'#vita-card', h:'Scegli chi accompagnare.'},
+  ...(GIOCO ? [{k:'n2312-vita', d:'2026-12-23', t:'Vita virtuale: il gioco', x:'In Palestra c\'è la nuova scheda «Vita virtuale», un gioco. Accompagni Sara, Amina, Giulia o Carla nella loro vita: lavoro, colloqui, imprevisti, tentazioni e sogni. Alla fine vedi perché il patrimonio è cresciuto o sceso. Le cifre sono inventate e i tuoi dati non c\'entrano. La partita resta su questo telefono e non entra nel backup.', go:{screen:'game'}, el:'#vita-card', h:'Scegli chi accompagnare.'}] : []),
   {k:'n2212-home', d:'2026-12-22', t:'Una Home più corta', x:'L\'ordine è lo stesso, i riquadri sono più brevi. «Dove vanno i tuoi soldi» mostra le prime 3 voci: tutte le altre sono in Statistiche. Il coach mostra l\'osservazione più importante, le altre si aprono con un tocco, e «La tua prossima mossa» è nello stesso riquadro.', go:{screen:'home'}, el:'.coach', h:'Il coach e la prossima mossa ora sono insieme.'},
   {k:'n2212-stat', d:'2026-12-22', t:'Statistiche più ordinate', x:'Ogni vista risponde a una domanda. Panoramica: come sta andando. Analisi: dove vanno i soldi, con le entrate per voce e le etichette. Confronta: cosa è cambiato, con questo mese e la media dei 3 prima. I dati sono gli stessi.', go:{screen:'stats'}, el:'.seg3.views', h:'Le tre viste sono qui.'},
   {k:'n2212-owe', d:'2026-12-22', t:'I conti del viaggio', x:'Per una vacanza crei un gruppo con le persone, una volta sola. In ogni spesa tocchi il gruppo e scegli chi ha pagato. Alla fine «Chiudi i conti» dice chi dà quanto a chi per tornare pari. Tra i tuoi movimenti entra solo la tua parte. Nomi e importi restano sul telefono.', go:{screen:'owe'}, el:'#view h2', h:'La trovi nel menu: «Chi deve cosa».'},
@@ -2193,7 +2196,7 @@ const DISC = [
   {k:'pil', i:'pillars', t:'I 4 pilastri', d:'Conto, fondo di emergenza, obiettivi e investimenti: scrivi quanto hai in ognuno e vedi il quadro completo.', b:'Apri i pilastri', go:{screen:'pillars'}, done:() => (S.pil.emerg || 0) + (S.pil.inv || 0) > 0},
   {k:'ocr', i:'receipt', t:'Fotografa lo scontrino', d:'L\'app legge importo, data e negozio direttamente sul telefono, e ricorda la categoria per la prossima volta.', b:'Prova con uno scontrino', ocr:true, done:() => Object.keys(S.ocrMap || {}).length > 0},
   {k:'gym', i:'dumbbell', t:'La palestra del risparmio', d:'21 tappe, una piccola abitudine alla volta: dal tracciamento agli investimenti.', b:'Inizia la prima tappa', go:{screen:'gym'}, done:() => Object.keys(S.gym.log || {}).length > 0},
-  {k:'vita', i:'play', t:'Vita virtuale, il gioco', d:'Accompagna una persona tra lavoro, spese, imprevisti e sogni: ogni scelta cambia il suo futuro.', b:'Gioca', go:{screen:'game'}, done:() => !!VITA.stato()},
+  ...(GIOCO ? [{k:'vita', i:'play', t:'Vita virtuale, il gioco', d:'Accompagna una persona tra lavoro, spese, imprevisti e sogni: ogni scelta cambia il suo futuro.', b:'Gioca', go:{screen:'game'}, done:() => !!VITA.stato()}] : []),
   {k:'steps', i:'feet', t:'I passi di ogni giorno', d:'Collega Samsung Health, Garmin e le altre app con Connessione Salute: i passi restano sul telefono.', b:'Collega i passi', go:{screen:'well'}, only:() => hcCan(), done:() => Object.values(S.well || {}).some(w => w && w.hc)},
   {k:'guide', i:'book', t:'La guida in un minuto', d:'Il metodo e tutti gli strumenti dell\'app, ognuno con il pulsante per andarci.', b:'Apri la guida', go:{screen:'howto'}, done:() => false}
 ];
@@ -4386,7 +4389,7 @@ const vitaX = () => { let x; try { x = JSON.parse(localStorage.getItem('b4f-vita
 const vitaSet = o => { try { localStorage.setItem('b4f-vita-x', JSON.stringify(Object.assign(vitaX(), o))); } catch(e) {} };
 function vitaAvviso(n){ if (!nativeRem()) return null; const x = vitaX(); return {on:!!x.on, at:'19:30', cambia:poi => { const on = !vitaX().on; vitaSet({on, n, d:today()}); remNative();
   if (on && window.B4FNative.notifPermission() !== 'granted') { window.__b4fNotifPerm = st => { if (st !== 'granted') { vitaSet({on:false}); remNative(); notifHelpNative(); } poi(); }; window.B4FNative.askNotif(); } else poi(); }}; }
-const vitaRem = () => { const x = vitaX(); return x.on && x.d && dayOffset(x.d, 3) >= today() && VITA.stato() ? x : null; };
+const vitaRem = () => { const x = vitaX(); return GIOCO && x.on && x.d && dayOffset(x.d, 3) >= today() && VITA.stato() ? x : null; };
 const vitaVai = (go, id) => nav(Object.assign({screen:'vita'}, go ? {go, id} : {}));
 function renderGame(){ const v = VITA.stato(), x = vitaX(), W = (x.vite || []).slice().reverse();
   view.innerHTML = '<div class="sec" style="gap:20px">' + gymTabs('game') +
@@ -4436,7 +4439,7 @@ function mCheckDone(M){
 }
 /* elenco corto: le prime righe, il resto si apre con un tocco */
 const corta = (L, n, nome) => '<div class="list">' + L.slice(0, n).join('') + '</div>' + (L.length > n ? '<details class="piu"><summary>' + (L.length - n === 1 ? 'Ancora una' : 'Altre ' + (L.length - n) + ' ' + nome) + '</summary><div class="list">' + L.slice(n).join('') + '</div></details>' : '');
-function gymTabs(cur){ return '<div class="seg3 gymtabs" style="grid-template-columns:repeat(3,auto) max-content">' + [['gym', 'Percorso'], ['missions', 'Sfide'], ['learn', 'Impara'], ['game', 'Vita virtuale']].map(t => '<button ' + nav$({screen:t[0]}) + ' aria-pressed="' + (cur === t[0]) + '">' + t[1] + '</button>').join('') + '</div>'; }
+function gymTabs(cur){ return '<div class="seg3 gymtabs" style="grid-template-columns:' + (GIOCO ? 'repeat(3,auto) max-content' : 'repeat(3,1fr)') + '">' + [['gym', 'Percorso'], ['missions', 'Sfide'], ['learn', 'Impara'], ...(GIOCO ? [['game', 'Vita virtuale']] : [])].map(t => '<button ' + nav$({screen:t[0]}) + ' aria-pressed="' + (cur === t[0]) + '">' + t[1] + '</button>').join('') + '</div>'; }
 /* per ogni missione, cosa dicono i tuoi dati: serve a mettere prima quelle più legate alle tue spese */
 function mRel(M){
   const out = (fn) => leverAvg(fn), days = n => new Set(S.tx.filter(x => x.t === 'out' && x.d <= today() && daysBetween(x.d, today()) < n).map(x => x.d)).size;
@@ -5635,7 +5638,7 @@ async function lockCard(){
 const MENU = [
   ['Il mio denaro', [['tx', 'Movimenti', 'list'], ['rec', 'Ricorrenti', 'repeat'], ['dues', 'Scadenze e rinnovi', 'calendar'], ['gar', 'Garanzie e resi', 'shield'], ['owe', 'Chi deve cosa', 'users'], ['stats', 'Statistiche', 'chart'], ['review', 'Revisione mensile', 'check']]],
   ['Patrimonio', [['pillars', 'I 4 pilastri', 'pillars'], ['goals', 'Obiettivi', 'target'], ['sim', 'Simulatore del futuro', 'chart'], ['debts', 'Finanziamenti e debiti', 'bank']]],
-  ['Crescere', [['gym', 'Palestra: percorso', 'dumbbell'], ['missions', 'Sfide e missioni', 'star'], ['learn', 'Impara', 'book'], ['game', 'Vita virtuale, il gioco', 'play'], ['well', 'Benessere', 'leaf']]],
+  ['Crescere', [['gym', 'Palestra: percorso', 'dumbbell'], ['missions', 'Sfide e missioni', 'star'], ['learn', 'Impara', 'book'], ...(GIOCO ? [['game', 'Vita virtuale, il gioco', 'play']] : []), ['well', 'Benessere', 'leaf']]],
   ['App', [['settings', 'Impostazioni', 'gear'], ['help', 'Aiuto e guida', 'book'], ['support', 'Sostieni Buddy4Free', 'heart']]]
 ];
 function openDrawer(open){

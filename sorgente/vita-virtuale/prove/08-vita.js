@@ -1,5 +1,5 @@
 // Gioco "Vita virtuale": partite a caso dentro l'app, uscita e ripresa, dati dell'utente mai toccati, avviso solo se chiesto
-const {OUT, ok, fine, apri, demo} = require('./comune');
+const {OUT, ok, fine, apri, demo} = require('../../test-sicurezza/comune');
 (async () => { const {b, p, errs} = await apri();
   await demo(p); await p.emulateMedia({reducedMotion:'reduce'});
   await p.evaluate(() => { S.newsSeen = NEWS.map(n => n.k); save(); window.__rem = []; nav({screen:'game'}); }); await p.waitForTimeout(400);

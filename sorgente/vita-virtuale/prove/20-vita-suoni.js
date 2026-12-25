@@ -1,5 +1,5 @@
 // Vita virtuale, musica e suoni: partono con un tocco, si spengono separati, si fermano uscendo o cambiando app, volumi sensati, niente file
-const {ok, fine, apri, demo} = require('./comune');
+const {ok, fine, apri, demo} = require('../../test-sicurezza/comune');
 (async () => { const {b, p, errs} = await apri({viewport:{width:320, height:700}}); await demo(p); const E = (f, a) => p.evaluate(f, a), W = t => p.waitForTimeout(t), rete = []; p.on('request', q => rete.push(q.url()));
   await E(() => { S.newsSeen = NEWS.map(n => n.k); save(); nav({screen:'game'}); window.st = () => VITA.suoni.stato(); window.q = s => document.getElementById('vita').shadowRoot.querySelector(s); window.sent = []; Object.keys(VITA.suoni.SU).forEach(k => { const f = VITA.suoni.SU[k]; VITA.suoni.SU[k] = (...a) => { sent.push(k); f(...a); }; }); });
   ok('fuori dal gioco nessun suono', await E(() => !st().on && !st().ctx)); await p.locator('#vita-chi').locator('[data-c=sara]').click(); await W(500);

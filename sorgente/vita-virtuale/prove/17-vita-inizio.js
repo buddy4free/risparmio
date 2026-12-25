@@ -1,5 +1,5 @@
 // Vita virtuale, la prima volta: la persona spiega il gioco mentre si gioca. Una volta sola, mai a partita iniziata, pulsanti sempre in vista
-const {ok, fine, apri, demo} = require('./comune');
+const {ok, fine, apri, demo} = require('../../test-sicurezza/comune');
 async function nuova(tema){ const x = await apri({viewport:{width:360, height:680}}); await demo(x.p); await x.p.emulateMedia({reducedMotion:'reduce'}); await x.p.evaluate(t => { S.newsSeen = NEWS.map(n => n.k); S.theme = t; localStorage.setItem('b4f-theme', t); save(); applyTheme();
     window.q = s => document.getElementById('vita').shadowRoot.querySelector(s); window.tit = () => (q('#box h2') || {}).textContent || ''; window.dice = () => (q('#box .say') || {}).textContent || '';
     window.tocca = r => { const b = [...q('#box').querySelectorAll('button:not(:disabled)')].find(b => new RegExp(r).test(b.textContent)); if (!b) throw new Error('manca «' + r + '» in ' + tit()); b.click(); };

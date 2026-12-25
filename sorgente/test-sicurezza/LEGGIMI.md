@@ -17,6 +17,7 @@ Servono Node e Playwright con Chromium. Lo script ricostruisce l'app, la serve s
 | `05-flussi.js` | Flussi di tutti i giorni: aggiungere un'uscita dal tasto + (categoria, sottocategoria, tastierina, nota), backup protetto e ripristino completo, import CSV, apertura di tutte le schermate e delle Impostazioni senza errori |
 | `06-gesti.js` | Gesti col dito su un telefono simulato (scorrere sopra il grafico, girare il cerchio, cambiare scheda, finestra veloce, fumetti delle novità) e col mouse (trascinare le schede) |
 | `07-blocco-e-dati-rovinati.js` | Il PIN non esce con i backup, PIN provati a raffica (schermo di blocco e "Disattiva"), dati mandati da un'altra app mentre è bloccata, trenta backup rovinati: o si ripristinano bene o restano i dati di prima |
+| `08-gioco-nascosto.js` | «Vita virtuale» in stand-by: non si vede da nessuna parte e le partite salvate restano. Le prove del gioco sono in `sorgente/vita-virtuale/prove/` |
 
 I file generati durante le prove finiscono in `out/`, che non va nel repository.
 

@@ -1,5 +1,5 @@
 // Vita virtuale, le stanze: «Cerca gli sprechi», «Metti in ordine», «Trova le differenze», «La valigia», «Il mercatino», «Segui le impronte» e «Il frigo». Un giocatore automatico li finisce a tutti i livelli, tutto è in vista, le cose da trovare non sono mai coperte
-const {ok, fine, apri, demo} = require('./comune');
+const {ok, fine, apri, demo} = require('../../test-sicurezza/comune');
 async function nuova(o){ const x = await apri({viewport:{width:360, height:680}}); await demo(x.p); await x.p.emulateMedia({reducedMotion:'reduce'}); await x.p.evaluate(o => { S.newsSeen = NEWS.map(n => n.k); save(); localStorage.setItem('b4f-vita-g', '1');
   window.q = s => document.getElementById('vita').shadowRoot.querySelector(s); window.qa = s => [...document.getElementById('vita').shadowRoot.querySelectorAll(s)]; window.txt = () => q('#box').innerText; window.salvo = () => JSON.parse(localStorage.getItem(VITA.KEY));
   window.T = r => { const b = qa('#box button:not(:disabled)').find(b => new RegExp(r).test(b.textContent)); if (!b) throw new Error('manca «' + r + '» in: ' + txt()); b.click(); };

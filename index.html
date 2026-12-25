@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612252112">
+<meta name="b4f-build" content="202612252128">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YhE9YoRSNzl99xgwHBWKLP7pz7LNwJTf2g/S8qGGMOQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-19YWUUAZcRWwT5N8Kno1srvxj3dqhdgzaGbsfCimcBM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -574,8 +574,6 @@ details.lite{padding:0}.lite summary{cursor:pointer;list-style:none;display:inli
 .month .perb{width:auto;height:40px;border:0;padding:0 12px;display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:1.05rem;color:inherit}.perb::after{content:'';width:7px;height:7px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}.perb[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
 .icb{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:inherit;display:grid;place-items:center}.icb .i{width:20px;height:20px}.icb[aria-expanded="true"]{background:var(--yellow);border-color:var(--yellow);color:#000}.icb.on::after{content:'';position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--yellow);border:2px solid var(--bg)}
 .txnote{display:flex;flex-wrap:wrap;gap:8px}.txnote button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:99px;padding:7px 12px;font-size:.84rem;font-weight:700}.txnote .i{width:16px;height:16px;color:var(--ytext)}
-.pilr{margin-bottom:56px}.pilr .bar{display:block;height:5px;border-radius:3px;background:var(--soft2);margin-top:6px;overflow:hidden}.pilr .bar i{display:block;height:100%;border-radius:3px}
-.pil4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pil4 button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:12px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}.pil4 span{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px}.pil4 i{width:8px;height:8px;border-radius:50%;flex:none}.pil4 b{font-size:1.05rem;font-variant-numeric:tabular-nums}
 #h-oggi{padding-bottom:58px}.gmini .spread{flex-wrap:nowrap}.gmini .gname{min-width:0}
 .mossa{border:0;background:none;color:inherit;text-align:left;padding:0;width:100%;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.mossa > span{display:flex;flex-direction:column;gap:4px}
 .list{border-top-color:rgba(255,201,10,.38)}
@@ -714,7 +712,7 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 .dlegend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.82rem}
 .dlegend span{display:inline-flex;align-items:center;gap:6px}
 .dlegend i{width:10px;height:10px;border-radius:3px}
-.pt{font-size:.66rem;text-align:center}
+.pilx{margin-bottom:58px}@media (max-width:345px){.pcols{gap:5px}.pn{font-size:.66rem}}.pt{font-size:.7rem;text-align:center;line-height:1.3}.pt b{display:block;font-size:.86rem;color:var(--fg)}.pic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-top:4px}.pic .i{width:21px;height:21px}
 .stepbar{display:flex;flex-direction:column;gap:6px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px}
 .crumb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:4px 10px 4px 4px;font-weight:600;font-size:.85rem}
@@ -3133,7 +3131,7 @@ function pillarChart(){
     const br = cut && r.v > max, h = br ? H : r.v > 0 ? Math.max(3, r.v / max * H) : 0, th = r.t && r.t <= max ? r.t / max * H : null;
     return '<button class="pcol" ' + nav$({screen:'pillar', id:r.p.id}) + ' title="' + r.p.n + ': ' + eur(r.v) + (r.t ? ' su ' + eur(r.t) : '') + '"><span class="pv num">' + eur(r.v) + '</span>' +
       '<span class="pplot" style="height:' + H + 'px"><span class="pbarv' + (br ? ' pbreak' : '') + '" style="height:' + h + 'px;background:' + r.p.c + '"></span>' + (th ? '<span class="ptgt" style="bottom:' + th + 'px"></span>' : '') + '</span>' +
-      '<span class="pn"><i style="background:' + r.p.c + '"></i>' + r.p.short + '</span>' + (r.t ? '<span class="pt small muted">obiettivo ' + eur(r.t) + '</span>' : '') + '</button>'; }).join('') + '</div>' +
+      '<span class="pic" style="background:' + r.p.c + '">' + ic(r.p.i) + '</span><span class="pn">' + r.p.short + '</span><span class="pt muted">' + (r.t ? '<b>' + Math.min(100, Math.round(r.v / r.t * 100)) + '%</b> di ' + eur(r.t) : 'senza tetto') + '</span></button>'; }).join('') + '</div>' +
     '<div class="legend small muted"><span><i class="tgt-key"></i>Obiettivo del pilastro</span>' + (cut ? '<span><i class="brk-key"></i>Colonna accorciata: fuori scala</span>' : '') + '</div>';
 }
 let EQ = 'y', EQD = null;
@@ -3170,10 +3168,9 @@ function targetBox(k){
 }
 function renderPillars(){
   const total = PILLARS.reduce((t, p) => t + pilBalance(p.id), 0);
-  view.innerHTML = '<div class="sec" style="gap:22px">' + demoBar() + '<div class="intro"><div class="spread"><h2>I 4 pilastri</h2><button class="btn sm" ' + nav$({screen:'add', xfer:true}) + '>' + ic('repeat') + 'Sposta soldi</button></div><div class="txlinks"><button ' + nav$({screen:'sim'}) + '>' + ic('chart') + '<span class="t"><b>Simulatore</b><span>Il tuo futuro</span></span></button><button class="debtcard" ' + nav$({screen:'debts'}) + '>' + ic('bank') + '<span class="t"><b>Debiti</b><span>' + ((S.debts || []).length ? eur(S.debts.reduce((t, d) => t + debtInfo(d).pv, 0)) + ' da ridare' : 'Mutui e prestiti') + '</span></span></button></div><p class="muted">Si riempiono in ordine: prima la liquidità, poi il fondo di emergenza, poi il salvadanaio degli obiettivi, poi gli investimenti.</p></div>' +
-    '<div class="card"><div class="spread"><span class="label">Patrimonio nei pilastri</span><b class="num" style="font-family:var(--display);font-size:1.5rem">' + eur(total) + '</b></div><div class="carousel"><div class="slide">' + pillarChart() + '</div><div class="slide">' + pillarEquity() + '</div></div><div class="dots"><i class="on"></i><i></i></div><span class="small muted" style="text-align:center">Scorri per vedere l\'andamento nel tempo · tocca un pilastro per i dettagli</span></div>' +
-    '<div class="list pilr">' + PILLARS.map((p, i) => { const v = pilBalance(p.id), t = pilTarget(p.id), q = t ? Math.min(100, Math.max(0, Math.round(v / t * 100))) : null, ng = S.goals.filter(g => !linkedGoal(g)).length;
-      return '<button class="item" ' + nav$({screen:'pillar', id:p.id}) + '><span class="ic" style="background:' + p.c + ';color:#fff">' + ic(p.i) + '</span><span class="t"><b>' + (i + 1) + '. ' + p.n + '</b><span class="sub">' + (q === null ? 'senza tetto' : q + '% dell\'obiettivo') + (p.id === 'goal' ? ' · ' + (ng === 1 ? '1 obiettivo' : ng + ' obiettivi') : '') + '</span>' + (q === null ? '' : '<span class="bar"><i style="width:' + q + '%;background:' + p.c + '"></i></span>') + '</span>' + ic('right') + '</button>'; }).join('') + '</div>' +
+  view.innerHTML = '<div class="sec" style="gap:22px">' + demoBar() + '<div class="intro"><div class="spread"><h2>I 4 pilastri</h2><button class="btn sm" ' + nav$({screen:'add', xfer:true}) + '>' + ic('repeat') + 'Sposta soldi</button></div><p class="muted">Si riempiono in ordine: prima la liquidità, poi il fondo di emergenza, poi il salvadanaio degli obiettivi, poi gli investimenti.</p></div>' +
+    '<div class="card"><div class="spread"><span class="label">Patrimonio nei pilastri</span><b class="num" style="font-family:var(--display);font-size:1.5rem">' + eur(total) + '</b></div><div class="carousel"><div class="slide">' + pillarChart() + '</div><div class="slide">' + pillarEquity() + '</div></div><div class="dots"><i class="on"></i><i></i></div><span class="small muted" style="text-align:center">Tocca un pilastro per aprirlo · scorri per l\'andamento nel tempo</span></div>' +
+    '<div class="txlinks pilx"><button ' + nav$({screen:'sim'}) + '>' + ic('chart') + '<span class="t"><b>Simulatore</b><span>Il tuo futuro</span></span></button><button class="debtcard" ' + nav$({screen:'debts'}) + '>' + ic('bank') + '<span class="t"><b>Debiti</b><span>' + ((S.debts || []).length ? eur(S.debts.reduce((t, d) => t + debtInfo(d).pv, 0)) + ' da ridare' : 'Mutui e prestiti') + '</span></span></button></div>' +
   '</div>';
   bindDemo(); bindPil(renderPillars); bindEq();
 }
@@ -3631,11 +3628,11 @@ function renderStats(){
   const outRows = Object.entries(byCat).sort((a, c) => c[1] - a[1]).map(([c, a]) => { const k = catOf('out', c); return {id:c, disc:!!k.disc, n:k.n, v:a, c:catColor('out', k), tile:catTile('out', k), dnp:months.length ? dnp$('out', c, months[0], months[months.length - 1]) : null}; });
   const fcR = ST.mode === 'm' && months[0] === curYM() ? fcNow(curYM()) : null, bn = bandNow({inc, rate}, fcR);
   const PIL = '<div class="card"><div class="spread"><span class="label">Patrimonio nei 4 pilastri</span><b class="num" style="font-family:var(--display);font-size:1.3rem">' + eur(totP) + '</b></div>' +
-      '<div class="pil4">' + pil.map(x => { const d = x.v - x.v0, z = Math.abs(d) < .5; return '<button ' + nav$({screen:'pillar', id:x.p.id}) + '><span><i style="background:' + x.p.c + '"></i>' + (x.p.short || x.p.n) + '</span><b' + (z ? ' class="muted"' : ' style="color:' + scrC(d > 0 ? 'var(--good)' : 'var(--critical)') + '"') + '>' + (z ? 'uguale' : (d > 0 ? '+' : '−') + eur(Math.abs(d))) + '</b></button>'; }).join('') + '</div>' +
+      '<div class="carousel"><div class="slide">' + hbarsHTML(pil.map(x => ({n:x.p.n, v:x.v, c:x.p.c, tile:'<span class="ic" style="background:' + x.p.c + '">' + ic(x.p.i) + '</span>', sub:(x.v - x.v0 >= 0 ? '+' : '−') + eur(Math.abs(x.v - x.v0)), go:{screen:'pillar', id:x.p.id}}))) + '</div><div class="slide">' + (totP > 0 ? donutHTML(pil.filter(x => x.v > 0).map(x => ({n:x.p.short || x.p.n, v:x.v, c:x.p.c})), pil.reduce((t, x) => t + Math.max(0, x.v), 0)) : '<p class="small muted">Ancora nessun saldo nei pilastri.</p>') + '</div></div><div class="dots"><i class="on"></i><i></i></div>' +
       (d => { const endD = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); },
         fine = lastYM >= curYM() ? 'oggi' : 'il ' + endD(lastYM), da = 'il ' + endD(firstPrev);
       return '<p class="small muted" style="margin-bottom:0">In totale il tuo patrimonio ' + (Math.abs(d) < 0.5 ? '<span style="white-space:nowrap">è rimasto uguale ' : (d > 0 ? 'è cresciuto di ' : 'è sceso di ') + '<span style="white-space:nowrap"><b style="color:' + scrC(d > 0 ? 'var(--good)' : 'var(--critical)') + '">' + (d > 0 ? '+' : '−') + eur(Math.abs(d)) + '</b> ') + '<button class="infobtn" id="pat-i" aria-label="Come si calcola" aria-expanded="false">i</button></span></p>' +
-        '<p class="infonote" id="pat-d" hidden>Saldi ' + (fine === 'oggi' ? 'a oggi' : 'al ' + endD(lastYM)) + '. Ogni riquadro dice quanto è cambiato tra ' + da + ' e ' + fine + '.' + (hasStart ? ' Il primo saldo inserito per un pilastro, nello storico o all\'inizio, è il suo punto di partenza: la crescita si conta da lì.' : '') + '</p></div>'; })(totP - totP0);
+        '<p class="infonote" id="pat-d" hidden>Saldi ' + (fine === 'oggi' ? 'a oggi' : 'al ' + endD(lastYM)) + '. Il numero piccolo sotto ogni cifra è quanto è cambiato tra ' + da + ' e ' + fine + '.' + (hasStart ? ' Il primo saldo inserito per un pilastro, nello storico o all\'inizio, è il suo punto di partenza: la crescita si conta da lì.' : '') + '</p></div>'; })(totP - totP0);
   view.innerHTML = '<div class="sec" style="gap:20px">' + demoBar() + '<div class="intro"><h2>Statistiche</h2></div>' +
     statViews('stats') + stPeriodHTML() +
     '<div class="card"><div class="spread"><span class="label">Riepilogo · ' + label + '</span>' + (fcR ? '' : stBadge(b, rate === null ? 'Nessuna entrata' : Math.round(rate) + '% · ' + b.l)) + '</div>' +

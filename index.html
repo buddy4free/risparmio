@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612252038">
+<meta name="b4f-build" content="202612252056">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-en5isjhZzmXjSrMULN1xFiG4VJ7cG5Daa1K8ecxH8/I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+GTls7dHt5/Y4cwgSOLXp4jaujZ0W3uQOQLiKouiHW4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -80,8 +80,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(0,0,0,.94);border-top:1px solid var(--line);padding:6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));display:flex;justify-content:center}
-.tabs div{display:grid;grid-template-columns:repeat(6,1fr);max-width:560px;width:100%}
-.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.62rem;font-weight:700;color:var(--muted);min-width:0;letter-spacing:-.01em}
+.tabs div{display:grid;grid-template-columns:repeat(5,1fr);max-width:560px;width:100%}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.7rem;font-weight:700;color:var(--muted);min-width:0;letter-spacing:-.01em}
 .tabs button[aria-current="true"]{color:var(--ytext)}
 .fab{position:fixed;right:max(18px, calc(env(safe-area-inset-right, 0px) + 18px));bottom:calc(84px + env(safe-area-inset-bottom, 0px));z-index:16;width:58px;height:58px;border-radius:50%;border:0;background:var(--yellow);color:#000;display:grid;place-items:center;box-shadow:0 6px 24px rgba(255,201,10,.35)}
 .fab svg.i{width:28px;height:28px;stroke-width:2.6}
@@ -565,7 +565,14 @@ p.grrd{margin:0;min-height:1.5em}p.grrd.sel{color:var(--fg)}.daily,.io12,.eqsvg{
 
 .topbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,201,10,.6);background:var(--soft);color:var(--ytext);display:grid;place-items:center;font-weight:900;font-family:var(--display);font-size:1rem;padding:0}
 .topbtn svg.i{width:20px;height:20px}
-.card,.hero,.readcard,.tbox,.dstep,.goal2:not([style]){border:2px solid var(--yellow)}
+.hero{border:2px solid var(--yellow)}
+/* essenziale (26/12/2026): il bordo giallo resta solo alla scheda principale */
+.readcard{background:var(--soft)}
+details.lite{padding:0}.lite summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:.88rem;font-weight:700;color:var(--muted)}.lite summary::-webkit-details-marker{display:none}.lite summary::after{content:'';width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.lite[open] summary::after{transform:translateY(2px) rotate(225deg)}.lite > .sec{padding-top:6px}
+.oggi{display:flex;justify-content:space-between;gap:4px}.oggi button{flex:1 1 0;min-width:0;border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;font-size:.78rem;font-weight:700}.oggi .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line)}.oggi .ic.y{background:var(--yellow);border-color:var(--yellow);color:#000}
+.altri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.altri button{position:relative;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:16px;padding:16px 4px 13px;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:.84rem;font-weight:700;line-height:1.2;text-align:center}.altri .i{width:26px;height:26px;color:var(--ytext)}.altri em{position:absolute;top:7px;right:7px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;background:var(--yellow);color:#000;font:800 .72rem/20px var(--body)}
+#h-oggi{padding-bottom:58px}.gmini .spread{flex-wrap:nowrap}.gmini .gname{min-width:0}
+.mossa{border:0;background:none;color:inherit;text-align:left;padding:0;width:100%;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.mossa > span{display:flex;flex-direction:column;gap:4px}
 .list{border-top-color:rgba(255,201,10,.38)}
 .lg{display:flex;gap:12px;align-items:center}
 .lg > i{width:18px;height:18px;border-radius:5px;flex:0 0 18px}
@@ -626,7 +633,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nosave{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 78px);z-index:13;background:#B3261E;color:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;display:grid;gap:8px;font-size:.92rem;line-height:1.4}.nosave[hidden]{display:none}.nosave .row{flex-wrap:wrap}.nosave button{border:0;border-radius:10px;background:#fff;color:#111;font-weight:700;padding:10px 14px;min-height:44px}.nosave button+button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
 .drawer button[data-go]{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:10px;padding:10px 8px;font-weight:600;text-align:left}
 .drawer button[aria-current="true"]{background:var(--yellow);color:#000}
-.infobtn{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:8px;border-radius:50%;border:1.5px solid var(--yellow);background:none;color:var(--ytext);font:700 .8rem var(--body);vertical-align:4px;padding:0}
+.infobtn{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:8px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font:700 .8rem var(--body);vertical-align:4px;padding:0}
 .infobtn.on{background:var(--yellow);color:#000}
 .fab{transition:transform .25s ease, opacity .25s}
 .fab.away{transform:translateY(140px);opacity:0;pointer-events:none}
@@ -963,6 +970,7 @@ const IC = {
   plane:'<path d="M10.5 13.5L3 11l1.5-1.5 8 1 5-5a2 2 0 0 1 3 3l-5 5 1 8L15 23l-2.5-7.5"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7M16 4.5a3.5 3.5 0 0 1 0 7M18 13.3c2.4.9 4 3.3 4 6.7"/>',
   bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
   dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
   wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/>',
@@ -1943,9 +1951,10 @@ window.addEventListener('popstate', () => {
   if (HIGN) { HIGN = 0; return; }
   phoneBack();
 });
-const TABS = [['home','Home','house'],['tx','Movimenti','list'],['stats','Statistiche','chart'],['pillars','Pilastri','pillars'],['gym','Palestra','dumbbell'],['well','Benessere','leaf']];
-const TAB_OF = {vita:'gym', game:'gym', import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'gym', mission:'gym', learn:'gym', lesson:'gym', wbi:'home', dues:'tx', gar:'tx', owe:'tx', an:'stats', cmp:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', futuro:'pillars', gym:'gym', read:'gym', champ:'gym', well:'well', breath:'well'};
-function backBtn(label, r){ return '<button class="back" ' + nav$(r) + '>' + ic('left') + esc(label) + '</button>'; }
+const TABS = [['home','Home','house'],['tx','Movimenti','list'],['stats','Statistiche','chart'],['pillars','Pilastri','pillars'],['altro','Altro','grid']];
+const TAB_OF = {vita:'altro', game:'altro', import:'home', privacy:'home', terms:'home', support:'home', whatif:'pillars', debts:'pillars', missions:'altro', mission:'altro', learn:'altro', lesson:'altro', wbi:'home', dues:'tx', gar:'tx', owe:'tx', an:'stats', cmp:'stats', notif:'home', home:'home', tx:'tx', stats:'stats', charts:'stats', add:'tx', review:'stats', pillars:'pillars', pillar:'pillars', goal:'pillars', gtips:'pillars', sim:'pillars', futuro:'pillars', gym:'altro', read:'altro', champ:'altro', well:'altro', breath:'altro', altro:'altro'};
+/* chi arriva da Altro torna ad Altro, non alla schermata da cui di solito si apre quella voce */
+function backBtn(label, r){ const p = NAVSTACK[NAVSTACK.length - 1]; if (p && p.screen === 'altro') { label = 'Altro'; r = {screen:'altro'}; } return '<button class="back" ' + nav$(r) + '>' + ic('left') + esc(label) + '</button>'; }
 let TABQ = null;
 function render(){
   if (!GIOCO && ['vita', 'game'].includes(R.screen)) R = {screen:'gym'};
@@ -1960,7 +1969,7 @@ function render(){
   document.getElementById('topbar').hidden = ['welcome', 'add', 'vita'].includes(R.screen);
   document.getElementById('gear').hidden = true; document.getElementById('help').hidden = true;
   ({welcome:renderWelcome, setup:renderSetup, home:renderHome, tx:renderTx, charts:renderStats, stats:renderStats, add:renderAdd, pillars:renderPillars, pillar:renderPillar, goal:renderGoal,
-    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, cmp:renderCmp, notif:renderNotif, legend:renderLegend, howto:renderHowto, vita:renderVita, game:renderGame, sim:renderSim, dues:renderDues, gar:renderGar, rec:renderRec, owe:renderOwe, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf, futuro:renderFuturo})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
+    gtips:renderGoalTips, gym:renderGym, read:renderRead, breath:renderBreath, review:renderReview, champ:renderChamp, well:renderWell, settings:renderSettings, pay:renderPay, support:renderSupport, terms:renderTerms, privacy:renderPrivacy, trasloco:renderTrasloco, tags:renderTags, import:renderImport, cats:renderCats, an:renderAn, cmp:renderCmp, notif:renderNotif, legend:renderLegend, howto:renderHowto, vita:renderVita, game:renderGame, sim:renderSim, dues:renderDues, gar:renderGar, rec:renderRec, owe:renderOwe, wbi:renderWbi, missions:renderMissions, mission:renderMission, learn:renderLearn, lesson:renderLesson, debts:renderDebts, whatif:renderWhatIf, futuro:renderFuturo, altro:renderAltro})[R.screen](); if (R.screen === 'home') remAskOnce(); tipNext(); if (R.screen === 'home') newsNext();
   postRender(); bindCarousels();
 }
 function demoBar(){ return S.demo ? '<div class="demo"><span>Stai guardando dati di esempio.</span><button id="demo-end">Inizia con i tuoi dati</button></div>' : ''; }
@@ -2058,7 +2067,7 @@ const GUIDE = [
   ['Movimenti', 'Tutti i movimenti', 'movimenti', 'Ricerca, filtri per tipo, categoria e periodo. Tocca un movimento per modificarlo, segnarlo come rimborso di una spesa o farlo ripetere.', 'Barra in basso → Movimenti'],
   ['Movimenti', 'Ricorrenti', 'ricorrenti', 'Stipendio, affitto, abbonamenti: si inseriscono da soli alla data giusta. Qui li vedi tutti, con quanto entra ed esce ogni mese.', 'Movimenti → Ricorrenti, in alto'],
   ['Movimenti', 'Scadenze e rinnovi', 'scadenze', 'Bollo, assicurazioni, abbonamenti annuali: quanto costano all\'anno e quanti giorni mancano. Il coach te le ricorda quando si avvicinano.', 'Movimenti → Scadenze, in alto'],
-  ['Movimenti', 'Garanzie e resi', 'garanzie', 'Fino a quando un acquisto si può restituire e fino a quando è in garanzia, con un avviso prima che finiscano.', 'Movimenti → Scadenze → Garanzie e resi'],
+  ['Movimenti', 'Garanzie e resi', 'garanzie', 'Fino a quando un acquisto si può restituire e fino a quando è in garanzia, con un avviso prima che finiscano.', 'Altro → Garanzie e resi'],
   ['Statistiche', 'Il riepilogo', 'statistiche', 'Mese, anno o un periodo a scelta. Le schede si scorrono di lato: risparmio, uscite per categoria, giorni del mese, pilastri.', 'Barra in basso → Statistiche'],
   ['Statistiche', 'Analisi', 'analisi', 'Uscite ed entrate: da una categoria alle sue sottocategorie, fino al singolo movimento. Da qui si aprono anche le etichette.', 'Statistiche → Analisi'],
   ['Statistiche', 'Confronta', 'confronta', 'Due periodi uno accanto all\'altro, questo mese e la media dei 3 prima. E cosa ti è aumentato: le spese fisse che costano più di prima.', 'Statistiche → Confronta'],
@@ -2067,12 +2076,12 @@ const GUIDE = [
   ['Pilastri e obiettivi', 'Investimenti: versato e plus/minus', 'investimenti', 'Quando correggi il saldo degli investimenti puoi indicare quanto hai versato: l\'app separa i tuoi versamenti dall\'andamento dei mercati.', 'Pilastri → Investimenti'],
   ['Pilastri e obiettivi', 'I tuoi obiettivi', 'obiettivo', 'Quanto manca, il passo che servirebbe al mese e il tuo ritmo reale, calcolato su tutto lo storico. Anche "Patrimonio totale", che somma i 4 pilastri.', 'Home, oppure Pilastri → Salvadanaio'],
   ['Pilastri e obiettivi', 'E se…?', 'ese', 'Per ogni obiettivo: quando ci arriveresti con qualche euro in più al mese o con una data diversa, e cosa potresti permetterti con quella cifra.', 'Dentro un obiettivo, in fondo'],
-  ['Pilastri e obiettivi', 'Quanto mi manca?', 'futuro', 'A che età i risparmi basterebbero per smettere di lavorare, che cosa cambia con una scelta grande come part-time o casa da comprare, e quanti mesi andresti avanti senza stipendio.', 'Pilastri → Simulatore del futuro'],
-  ['Pilastri e obiettivi', 'Finanziamenti e "Simula prima"', 'finanziamenti', 'Quanto costano davvero i finanziamenti in corso. Prima di firmarne uno: dalla rata o dal TAEG vedi costo totale e peso sulle tue entrate.', 'Pilastri → Finanziamenti e debiti'],
-  ['Crescere', 'La palestra del risparmio', 'palestra', 'Un percorso a tappe: ogni giorno una lettura breve e un\'azione concreta sulle tue spese.', 'Barra in basso → Palestra'],
-  ['Crescere', 'Impara', 'impara', 'La domanda del giorno e lezioni di pochi minuti su risparmio, debiti e investimenti, più il libro della settimana.', 'Palestra → Impara'],
+  ['Pilastri e obiettivi', 'Quanto mi manca?', 'futuro', 'A che età i risparmi basterebbero per smettere di lavorare, che cosa cambia con una scelta grande come part-time o casa da comprare, e quanti mesi andresti avanti senza stipendio.', 'Pilastri → Simulatore'],
+  ['Pilastri e obiettivi', 'Finanziamenti e "Simula prima"', 'finanziamenti', 'Quanto costano davvero i finanziamenti in corso. Prima di firmarne uno: dalla rata o dal TAEG vedi costo totale e peso sulle tue entrate.', 'Pilastri → Debiti'],
+  ['Crescere', 'La palestra del risparmio', 'palestra', 'Un percorso a tappe: ogni giorno una lettura breve e un\'azione concreta sulle tue spese.', 'Altro → Palestra e sfide'],
+  ['Crescere', 'Impara', 'impara', 'La domanda del giorno e lezioni di pochi minuti su risparmio, debiti e investimenti, più il libro della settimana.', 'Altro → Impara'],
   ...(GIOCO ? [['Crescere', 'Vita virtuale, il gioco', 'gioco', 'Accompagni una persona tra lavoro, spese, imprevisti e sogni, e alla fine vedi perché il suo patrimonio è cresciuto o sceso. Cifre inventate, i tuoi dati non c\'entrano.', 'Palestra → Vita virtuale']] : []),
-  ['Crescere', 'Benessere', 'benessere', 'L\'indice di benessere finanziario, la respirazione guidata e le abitudini che fanno bene anche al portafoglio.', 'Barra in basso → Benessere'],
+  ['Crescere', 'Benessere', 'benessere', 'L\'indice di benessere finanziario, la respirazione guidata e le abitudini che fanno bene anche al portafoglio.', 'Altro → Benessere'],
   ['Dati e sicurezza', 'Importa da un\'altra app', 'importa', 'Carica un file CSV con lo storico: l\'app abbina le categorie, riconosce i rimborsi e segnala i doppioni dei ricorrenti.', 'Impostazioni → Importa movimenti'],
   ['Dati e sicurezza', 'Backup, report e PIN', 'impostazioni', 'Backup cifrato con password, report PDF e CSV, PIN e impronta per aprire l\'app. Nel menu vedi sempre a quando risale l\'ultimo backup. L\'occhio in alto a destra nasconde tutte le cifre.', 'Menu → Impostazioni']
 ];
@@ -2150,9 +2159,8 @@ function renderSetupLight(){
 const TIPS = [
   {k:'fab', s:'home', el:'#fab', t:'Tocca qui per registrare la tua prima spesa o entrata. Bastano pochi secondi.', when:() => !S.tx.length},
   {k:'first', s:'tx', el:'#view .list > .item', t:'Ecco il tuo movimento. Toccalo per modificarlo o eliminarlo.', when:() => S.tx.length > 0},
-  {k:'scopri', s:'home', el:'#scopri', t:'Qui trovi le funzioni principali, una alla volta: scorri di lato e scegli da dove partire.', when:() => S.tx.length > 0 && !!document.getElementById('scopri')},
   {k:'pil', s:'home', el:'#tabs [data-tab="pillars"]', t:'I 4 pilastri: dove stanno i tuoi soldi, dal conto corrente agli investimenti.', when:() => S.tx.length > 0},
-  {k:'gym', s:'home', el:'#tabs [data-tab="gym"]', t:'La palestra del risparmio: una piccola abitudine alla volta, in 21 tappe.', when:() => S.tx.length > 0}
+  {k:'altro', s:'home', el:'#tabs [data-tab="altro"]', t:'Qui c\'è tutto il resto: spese ricorrenti, scadenze, simulatore, palestra del risparmio. Aprilo quando ti serve.', when:() => S.tx.length > 0}
 ];
 const tipsOn = () => { try { return localStorage.getItem('b4f-guida') === '1'; } catch(e) { return false; } };
 const tipSeen = () => { try { return JSON.parse(localStorage.getItem('b4f-tips') || '[]') || []; } catch(e) { return []; } };
@@ -2178,6 +2186,7 @@ window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true})
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
   ...(GIOCO ? [{k:'n2412-mus', d:'2026-12-24', t:'Vita virtuale: ora si gioca davvero', x:'Scova gli sprechi, segui le impronte del gatto ladro, riordina il frigo, trova le differenze, corri fino a fine mese: dodici giochi, ognuno con i suoi livelli. Cosa cambia ogni scelta si scopre dopo averla fatta, e in alto vedi sempre quanto manca al sogno. Musica e suoni si spengono con i pulsanti in alto.', go:{screen:'game'}, el:'#vita-card', h:'La partita già iniziata continua da dov\'era.'}] : []),
+  {k:'n2612-snella', d:'2026-12-26', t:'L\'app è più leggera', x:'Non manca niente: Palestra, Benessere, Ricorrenti, Scadenze e tutto quello che non serve ogni giorno ora stanno in «Altro», nella barra in basso. La Home mostra prima i numeri, e le spiegazioni si aprono con un tocco.', go:{screen:'home'}, el:'#tabs [data-tab="altro"]', h:'Tutto il resto è qui.'},
   {k:'n2512-dati', d:'2026-12-25', t:'I tuoi dati, più al sicuro', x:'Nel menu vedi sempre da quanto tempo non fai un backup. In Impostazioni → Sicurezza e backup trovi quanti movimenti hai segnato da allora e quanto spazio usa l\'app. E se un giorno il telefono non riuscisse a salvare, una striscia rossa te lo dice subito.', go:{screen:'settings', sec:'sicurezza'}, el:'#s-dati', h:'Backup e spazio sono riassunti qui.'},
   {k:'n2412-aum', d:'2026-12-24', t:'Cosa ti è aumentato', x:'Al posto di «La tua inflazione», che per quasi tutte le spese era una stima, ora vedi quali spese fisse costano di più tra i due periodi che scegli, e quanto fanno in un anno. Per alimentari, carburante e ristoranti vedi quanto spendi, quante volte e quanto ogni volta.', go:{screen:'cmp'}, el:'#cp-aum', h:'Tocca una spesa per vedere i pagamenti.'},
   {k:'n2412-fut', d:'2026-12-24', t:'Il Simulatore del futuro si allarga', x:'Ora risponde anche ad altre tre domande. A che età i risparmi basterebbero per smettere di lavorare, contando anche la pensione. Che cosa cambierebbe con un part-time, una casa da comprare o un figlio. E quanti mesi andresti avanti senza stipendio. Entrate, spese e risparmi li prende dai tuoi dati.', go:{screen:'futuro'}, el:'.seg3.views', h:'Le domande sono qui.'},
@@ -2248,7 +2257,7 @@ function discHTML(){ if (S.demo || !S.setup) return ''; const L = discList(); if
     '</div>' + (L.length > 1 ? '<div class="discdots">' + L.map((D, j) => '<i' + (j ? '' : ' class="on"') + '></i>').join('') + '</div>' : '') + '</div>'; }
 function bindDisc(){ const c = document.getElementById('disc'); if (!c) return;
   c.onscroll = () => { const w = c.firstElementChild ? c.firstElementChild.offsetWidth + 12 : 1, j = Math.round(c.scrollLeft / w); document.querySelectorAll('.discdots i').forEach((x, k) => x.classList.toggle('on', k === j)); };
-  c.querySelectorAll('[data-dx]').forEach(b => b.onclick = () => { S.discX = (S.discX || []).concat(b.dataset.dx); save(); const y = window.scrollY; renderHome(); window.scrollTo({top:y}); });
+  c.querySelectorAll('[data-dx]').forEach(b => b.onclick = () => { S.discX = (S.discX || []).concat(b.dataset.dx); save(); const y = window.scrollY; render(); window.scrollTo({top:y}); });
   c.querySelectorAll('[data-dgo]').forEach(b => b.onclick = () => { const D = DISC.find(x => x.k === b.dataset.dgo); if (!D) return; if (D.ocr) return ocrPick(); nav(D.go); }); }
 function renderSetup(){
   if (R.light || SU.light) { SU.light = true; return renderSetupLight(); }
@@ -2358,8 +2367,8 @@ function rateHero(s){
     '<div class="rate"><span class="big num">' + (s.rate === null ? '–' : Math.round(s.rate) + '%') + '</span>' + stBadge(b, b.l + (fc && !b.arr ? ' oggi' : '')) + (fc ? '<span class="status fcst">previsto ' + Math.round(fc.rate) + '%</span>' : '') + '</div>' +
     '<p class="num" style="font-size:1.05rem"><b>' + eur(s.save) + '</b> <span class="muted">' + (s.save >= 0 ? 'rimasti' : 'oltre le entrate') + ' su ' + eur(s.inc) + ' di entrate</span></p>' +
     '<div class="sec" style="gap:5px"><div class="scale" role="img" aria-label="Gradini: Si parte fino al 10%, In cammino fino al 25%, Solido dal 26%, Libero dal 40%"><span class="sgrad" style="background:' + grad + '"></span>' + (s.rate === null ? '' : '<i style="left:' + pos + '%"></i>') + (fc ? '<i class="fc" style="left:' + fpos + '%;background:' + band(fc.rate).c + '" title="Previsione di fine mese"></i>' : '') + '</div>' +
-    scLbl + (fc ? '<p class="small muted fclegend" style="margin:0"><i class="lgt"></i> oggi <i class="lgf"></i> previsto a fine mese</p>' : '') + '</div>' + stepBox(s) +
-    '<div class="io"><div><span class="label">Entrate</span><b style="color:' + scrC(IN_COL) + '">' + eur(s.inc) + '</b></div><div><span class="label">Uscite</span><b style="color:' + scrC(OUT_COL) + '">' + eur(s.out) + '</b></div></div>' + planLine(s) + '</div>';
+    scLbl + (fc ? '<p class="small muted fclegend" style="margin:0"><i class="lgt"></i> oggi <i class="lgf"></i> previsto a fine mese</p>' : '') + '</div>' +
+    '<div class="io"><div><span class="label">Entrate</span><b style="color:' + scrC(IN_COL) + '">' + eur(s.inc) + '</b></div><div><span class="label">Uscite</span><b style="color:' + scrC(OUT_COL) + '">' + eur(s.out) + '</b></div></div>' + (x => x ? '<details class="lite" id="h-come"><summary>Come leggerlo</summary><div class="sec" style="gap:12px">' + x + '</div></details>' : '')(stepBox(s) + planLine(s)) + '</div>';
 }
 /* previsione di fine mese: i numeri sopra sono reali a oggi, qui si aggiungono i movimenti programmati */
 function planLine(s){ if (viewYM !== curYM()) return ''; const f = fcStats(curYM()), k = f.n - s.n; if (k < 1) return '';
@@ -2445,15 +2454,16 @@ function trend(){
 function todayList(){
   const t = today(), W = S.well[t] || {}, items = [];
   const gd = gymDay();
-  if (gd.idx < 21) items.push({i:'dumbbell', n:'Palestra · tappa ' + (gd.idx + 1) + ' di 21', d:gd.doneToday ? 'Fatta oggi' : GYM[gd.idx].t, done:gd.doneToday, go:{screen:'gym'}});
-  items.push({i:'book', n:'Domanda del giorno', d:qToday() ? 'Fatta oggi' : 'Un minuto, una domanda', done:!!qToday(), go:{screen:'learn'}});
-  items.push({i:'list', n:'Registra le spese di oggi', d:S.tx.some(x => x.d === t) ? 'Fatto' : 'Appena paghi: 5 secondi', done:S.tx.some(x => x.d === t), go:{screen:'add'}});
-  items.push({i:'feet', n:'Passi', d:fmtN(W.steps || 0) + ' di 8.000', done:(W.steps || 0) >= 8000, go:{screen:'well'}});
-  items.push({i:'wave', n:'Respirazione guidata', d:W.breath ? 'Fatta' : 'Alle ' + S.times.breath, done:!!W.breath, go:{screen:'breath'}});
+  if (gd.idx < 21) items.push({k:'Palestra', i:'dumbbell', n:'Palestra · tappa ' + (gd.idx + 1) + ' di 21', d:gd.doneToday ? 'Fatta oggi' : GYM[gd.idx].t, done:gd.doneToday, go:{screen:'gym'}});
+  items.push({k:'Domanda', i:'book', n:'Domanda del giorno', d:qToday() ? 'Fatta oggi' : 'Un minuto, una domanda', done:!!qToday(), go:{screen:'learn'}});
+  items.push({k:'Spese', i:'list', n:'Registra le spese di oggi', d:S.tx.some(x => x.d === t) ? 'Fatto' : 'Appena paghi: 5 secondi', done:S.tx.some(x => x.d === t), go:{screen:'add'}});
+  items.push({k:'Passi', i:'feet', n:'Passi', d:fmtN(W.steps || 0) + ' di 8.000', done:(W.steps || 0) >= 8000, go:{screen:'well'}});
+  items.push({k:'Respiro', i:'wave', n:'Respirazione guidata', d:W.breath ? 'Fatta' : 'Alle ' + S.times.breath, done:!!W.breath, go:{screen:'breath'}});
   upcomingDues().slice(0, 2).forEach(d => items.push({i:'calendar', n:'Scadenza: ' + esc(d.n), d:dueState(d).l + ' · ' + eur2(d.a), done:false, go:{screen:'dues', open:d.id}}));
   garSoon().slice(0, 2).forEach(({g, x}) => items.push({i:'shield', n:(x.k === 'res' ? 'Reso: ' : 'Garanzia: ') + esc(g.n), d:'Finisce ' + garWhen(x.n), done:false, go:{screen:'gar'}}));
-  if (new Date().getDate() <= 7 && !S.reviews[addMonths(curYM(), -1)] && !reviewTop()) items.push({i:'calendar', n:'Revisione mensile dei conti', d:'Il riepilogo di ' + ymLabel(addMonths(curYM(), -1), {month:'long'}), done:false, go:{screen:'review'}});
-  return '<div class="list">' + items.map(x => '<button class="item" ' + nav$(x.go) + '><span class="ic' + (x.done ? ' y' : '') + '">' + ic(x.done ? 'check' : x.i) + '</span><span class="t"><b>' + x.n + '</b><span class="sub">' + esc(x.d) + '</span></span>' + ic('right') + '</button>').join('') + '</div>';
+  if (AVV !== 'rev' && !S.demo && !S.reviews[addMonths(curYM(), -1)] && (reviewTop() || new Date().getDate() <= 7)) items.push({i:'calendar', n:'Revisione mensile dei conti', d:'Il riepilogo di ' + ymLabel(addMonths(curYM(), -1), {month:'long'}), done:false, go:{screen:'review'}});
+  const K = items.filter(x => x.k), D = items.filter(x => !x.k);
+  return '<div class="oggi">' + K.map(x => '<button ' + nav$(x.go) + ' aria-label="' + esc(x.n + ': ' + x.d) + '"><span class="ic' + (x.done ? ' y' : '') + '">' + ic(x.done ? 'check' : x.i) + '</span>' + x.k + '</button>').join('') + '</div>' + (D.length ? '<div class="list">' : '') + D.map(x => '<button class="item" ' + nav$(x.go) + '><span class="ic' + (x.done ? ' y' : '') + '">' + ic(x.done ? 'check' : x.i) + '</span><span class="t"><b>' + x.n + '</b><span class="sub">' + esc(x.d) + '</span></span>' + ic('right') + '</button>').join('') + (D.length ? '</div>' : '');
 }
 /* Samsung Internet con il suo tema scuro abbassa la luminosità di tutta la pagina: l'app non può impedirlo, quindi lo spiega una volta */
 const samsungDim = () => /SamsungBrowser/.test(navigator.userAgent) && !S.samsungSeen;
@@ -2466,19 +2476,21 @@ function samsungPop(){ if (!samsungDim() || document.getElementById('catpop') ||
 /* revisione del mese chiuso: in cima alla Home finché non la fai (o scegli "Più tardi"), solo se quel mese ha dei movimenti */
 function reviewTop(){ const pm = addMonths(curYM(), -1); if (viewYM !== curYM() || S.demo || S.reviews[pm] || S.reviewLater === pm || !monthTx(pm).length) return '';
   return '<div class="sec" style="gap:6px"><button class="readcard" ' + nav$({screen:'review'}) + '><span class="t"><b>' + ic('calendar') + ' Revisione mensile di ' + ymLabel(pm, {month:'long'}) + '</b><span>Il mese è chiuso: 15 minuti per tenere la rotta</span></span>' + ic('right') + '</button><button class="textlink small" id="rv-later" style="align-self:flex-end">Più tardi</button></div>'; }
+let AVV = '';
 function renderHome(){
   if (!S.setup) return nav({screen:'welcome'});
   const s = viewYM > curYM() ? fcStats(viewYM) : stats(viewYM), mv = nextMove(), ins = insights(viewYM);
   const sp = viewYM === curYM() ? splitPlan() : [];
+  /* un avviso alla volta: prima i dati al sicuro, poi la revisione (che intanto resta tra le cose di oggi) */
+  AVV = backupNotice() ? 'bk' : oldRecNotice() ? 'rec' : reviewTop() ? 'rev' : '';
   /* ordine deciso da Lorenzo (22/12/2026): prima i soldi, «Oggi» (palestra, passi, respirazione) resta in fondo */
-  const MOSSA = '<div class="sec" id="h-mossa" style="gap:8px"><span class="label">La tua prossima mossa</span><b>' + mv.t + '</b><p class="muted small" style="margin:0">' + mv.d + '</p>' +
-    (sp.length ? '<span class="small"><b>Sul conto hai ' + eur(sp.reduce((t, x) => t + x.v, 0)) + ' oltre la soglia di liquidità che hai scelto.</b></span><details class="histbox"><summary>Un esempio di ripartizione</summary><div class="sec" style="gap:6px"><span class="small">Segue l\'ordine dei 4 pilastri:</span><div class="split small">' + sp.map(x => '<div><span><i class="dot" style="background:' + destColor(x.k) + '"></i>' + esc(x.label) + '</span><b>' + eur(x.v) + '</b></div>').join('') + '</div><p class="small muted">Decidi tu se e come spostarli. Se lo fai in banca, registralo qui.</p><div class="row"><button class="btn ghost sm" ' + nav$({screen:'add', type:'xfer'}) + '>Registra un trasferimento</button><button class="textlink" id="sp-go">Registra questo esempio</button></div></div></details>' : '') +
-    '<button class="btn sm" style="align-self:flex-start" ' + nav$(mv.go) + '>Apri</button></div>';
-  view.innerHTML = '<div class="sec" style="gap:24px">' + demoBar() + monthNav() + reviewTop() + rateHero(s) + discHTML() + oldRecNotice() + backupNotice() +
+  const MOSSA = '<div class="sec" id="h-mossa" style="gap:8px"><span class="label">La tua prossima mossa</span><button class="mossa" ' + nav$(mv.go) + '><span><b>' + mv.t + '</b><span class="muted small">' + mv.d + '</span></span>' + ic('right') + '</button>' +
+    (sp.length ? '<span class="small"><b>Sul conto hai ' + eur(sp.reduce((t, x) => t + x.v, 0)) + ' oltre la soglia di liquidità che hai scelto.</b></span><details class="histbox"><summary>Un esempio di ripartizione</summary><div class="sec" style="gap:6px"><span class="small">Segue l\'ordine dei 4 pilastri:</span><div class="split small">' + sp.map(x => '<div><span><i class="dot" style="background:' + destColor(x.k) + '"></i>' + esc(x.label) + '</span><b>' + eur(x.v) + '</b></div>').join('') + '</div><p class="small muted">Decidi tu se e come spostarli. Se lo fai in banca, registralo qui.</p><div class="row"><button class="btn ghost sm" ' + nav$({screen:'add', type:'xfer'}) + '>Registra un trasferimento</button><button class="textlink" id="sp-go">Registra questo esempio</button></div></div></details>' : '') + '</div>';
+  view.innerHTML = '<div class="sec" style="gap:20px">' + demoBar() + monthNav() + (AVV === 'rev' ? reviewTop() : '') + rateHero(s) + (AVV === 'rec' ? oldRecNotice() : AVV === 'bk' ? backupNotice() : '') +
     '<div class="card" id="h-soldi"><span class="label">Dove vanno i tuoi soldi</span><div class="catscroll">' + catBars(s, 3) + '</div><button class="textlink small" data-allout style="align-self:flex-start">Vedi tutte le uscite del mese</button></div>' +
     goalsCarousel() + wbCard() + coachHTML(MOSSA) +
-    '<div class="sec" id="h-oggi"><span class="label">Oggi</span>' + todayList() + '</div></div>';
-  bindMonth(); bindDemo(); bindOldRec(); bindBackupNotice(); bindDisc();
+    '<div class="sec" id="h-oggi" style="gap:12px"><span class="label">Oggi</span>' + todayList() + '</div></div>';
+  bindMonth(); bindDemo(); bindOldRec(); bindBackupNotice();
   if (viewYM === curYM()) setTimeout(() => { if (R.screen === 'home' && !appUpdAsk() && !payAsk()) payOffer(); }, 900);
   const rl = document.getElementById('rv-later'); if (rl) rl.onclick = () => { S.reviewLater = addMonths(curYM(), -1); save(); renderHome(); };
   view.querySelectorAll('.catscroll .hbar:not([data-dnp]), [data-allout]').forEach(b => { b.removeAttribute('data-nav'); b.onclick = () => { txFilter = 'out'; nav({screen:'tx'}); }; });
@@ -3135,7 +3147,7 @@ function targetBox(k){
 }
 function renderPillars(){
   const total = PILLARS.reduce((t, p) => t + pilBalance(p.id), 0);
-  view.innerHTML = '<div class="sec" style="gap:22px">' + demoBar() + '<div class="intro"><div class="spread"><h2>I 4 pilastri</h2><button class="btn sm" ' + nav$({screen:'add', xfer:true}) + '>' + ic('repeat') + 'Sposta soldi</button></div><div class="row"><button class="readcard" ' + nav$({screen:'sim'}) + '><span class="t"><b>' + ic('chart') + ' Simulatore del futuro</b><span>Quanto crescono i risparmi, quando potresti smettere di lavorare, che cosa cambia con una scelta grande</span></span>' + ic('right') + '</button></div><div class="row"><button class="readcard debtcard" ' + nav$({screen:'debts'}) + '><span class="t"><b>' + ic('bank') + ' Finanziamenti e debiti</b><span>' + ((S.debts || []).length ? eur(S.debts.reduce((t, d) => t + debtInfo(d).pv, 0)) + ' di debito residuo · fuori dai pilastri' : 'Mutui, prestiti e rate: restano fuori dai pilastri') + '</span></span>' + ic('right') + '</button></div><p class="muted">Si riempiono in ordine: prima la liquidità, poi il fondo di emergenza, poi il salvadanaio degli obiettivi, poi gli investimenti.</p></div>' +
+  view.innerHTML = '<div class="sec" style="gap:22px">' + demoBar() + '<div class="intro"><div class="spread"><h2>I 4 pilastri</h2><button class="btn sm" ' + nav$({screen:'add', xfer:true}) + '>' + ic('repeat') + 'Sposta soldi</button></div><div class="txlinks"><button ' + nav$({screen:'sim'}) + '>' + ic('chart') + '<span class="t"><b>Simulatore</b><span>Il tuo futuro</span></span></button><button class="debtcard" ' + nav$({screen:'debts'}) + '>' + ic('bank') + '<span class="t"><b>Debiti</b><span>' + ((S.debts || []).length ? eur(S.debts.reduce((t, d) => t + debtInfo(d).pv, 0)) + ' da ridare' : 'Mutui e prestiti') + '</span></span></button></div><p class="muted">Si riempiono in ordine: prima la liquidità, poi il fondo di emergenza, poi il salvadanaio degli obiettivi, poi gli investimenti.</p></div>' +
     '<div class="card"><div class="spread"><span class="label">Patrimonio nei pilastri</span><b class="num" style="font-family:var(--display);font-size:1.5rem">' + eur(total) + '</b></div><div class="carousel"><div class="slide">' + pillarChart() + '</div><div class="slide">' + pillarEquity() + '</div></div><div class="dots"><i class="on"></i><i></i></div><span class="small muted" style="text-align:center">Scorri per vedere l\'andamento nel tempo · tocca un pilastro per i dettagli</span></div>' +
     PILLARS.map((p, i) => { const v = pilBalance(p.id), t = pilTarget(p.id), ng = S.goals.filter(g => !linkedGoal(g)).length;
       return '<button class="pillar pmini" style="--pc:' + p.c + '" ' + nav$({screen:'pillar', id:p.id}) + '><span class="head"><span class="ic" style="background:' + p.c + '">' + ic(p.i) + '</span><span class="t"><b>' + (i + 1) + '. ' + p.n + '</b>' + (p.id === 'goal' ? '<span>' + (ng === 1 ? '1 obiettivo' : ng + ' obiettivi') + '</span>' : '') + '</span>' + ic('right') + '</span>' +
@@ -3668,11 +3680,10 @@ function goalStatus(g){
 }
 function goalMini(g){
   const p = goalPlan(g), gs = goalStatus(g), k = KINDS.find(x => x[0] === g.kind);
-  return '<div class="gmini" style="--gc:' + gs.c + '"><div class="spread"><b class="gname"><span class="gic">' + ic(k[2]) + '</span>' + esc(g.name) + '</b><b class="gpct num" style="color:' + scrC(gs.c) + '">' + Math.round(p.pct) + '%</b></div>' +
+  return '<button class="gmini" ' + nav$({screen:'goal', id:g.id}) + ' style="--gc:' + gs.c + ';border:0;background:none;color:inherit;text-align:left;padding:0;width:100%"><div class="spread"><b class="gname"><span class="gic">' + ic(k[2]) + '</span>' + esc(g.name) + '</b><b class="gpct num" style="color:' + scrC(gs.c) + '">' + Math.round(p.pct) + '%</b></div>' +
     '<span class="small muted num">' + eur(goalSaved(g)) + ' di ' + eur(goalTarget(g)) + ' · entro ' + ymLabel(g.date, {month:'short', year:'numeric'}) + '</span>' +
     '<div class="gbar2"><i style="width:' + p.pct + '%;background:' + gs.c + '"></i><span style="left:25%"></span><span style="left:50%"></span><span style="left:75%"></span></div>' +
-    '<span class="small" style="color:' + scrC(gs.c) + ';font-weight:700">' + gs.l + (p.left ? ' · mancano ' + eur(p.left) : '') + '</span>' +
-    '<button class="btn sm" style="align-self:flex-start" ' + nav$({screen:'goal', id:g.id}) + '>Dettagli' + ic('right') + '</button></div>';
+    '<span class="small" style="color:' + scrC(gs.c) + ';font-weight:700">' + gs.l + (p.left ? ' · mancano ' + eur(p.left) : '') + '</span></button>';
 }
 function goalsCarousel(){
   const gs = S.goals.slice().sort((a, b) => (b.id === S.mainGoal) - (a.id === S.mainGoal));
@@ -3794,7 +3805,7 @@ function renderGym(){
       '<div class="field"><label for="gf-f">Risparmio trovato, all\'anno (facoltativo)</label><div class="eur"><input id="gf-f" inputmode="none" readonly data-pad placeholder="0"></div></div>' +
       '<button class="btn"' + (all ? '' : ' disabled') + '>' + (all ? 'Tappa completata' : 'Spunta tutte le azioni per completare') + '</button></form>';
   }
-  view.innerHTML = '<div class="sec" style="gap:22px">' + gymTabs('gym') + '<div class="intro"><span class="marker y" style="font-size:1.05rem">La palestra del risparmio</span><h2>21 tappe per una nuova abitudine</h2><p class="muted">Una tappa al giorno: una lettura di 3 minuti e da 2 a 3 azioni concrete. Servono circa tre settimane perché un gesto diventi abitudine.</p></div>' +
+  view.innerHTML = '<div class="sec" style="gap:22px">' + backAltro() + gymTabs('gym') + '<div class="intro"><span class="marker y" style="font-size:1.05rem">La palestra del risparmio</span><h2>21 tappe per una nuova abitudine</h2><p class="muted">Una tappa al giorno: una lettura di 3 minuti e da 2 a 3 azioni concrete. Servono circa tre settimane perché un gesto diventi abitudine.</p></div>' +
     '<div class="sec" style="gap:8px"><span class="small muted">Scorri ↔ · tocca una tappa fatta per rileggerla</span><div class="hscroll stops" id="stops">' + Array.from({length:21}, (_, i) => { const cls = i < g.idx ? 'done' : i === g.idx ? 'now' : '';
       const open = PREVIEW || i < g.idx || (i === g.idx && !g.doneToday);
       return '<button class="stop ' + cls + '"' + (open && i < 21 ? ' ' + nav$({screen:'read', i}) : ' disabled') + ' aria-label="Tappa ' + (i + 1) + (open ? '' : ', si apre più avanti') + '"><span class="bub">' + (i < g.idx ? '✓' : i === g.idx && g.doneToday ? '🔒' : i + 1) + '</span><span class="st">' + esc(GYM[i].t) + '</span></button>'; }).join('') + '</div>' +
@@ -3823,7 +3834,7 @@ function renderWell(){
   const t = today(), W = S.well[t] = S.well[t] || {};
   const days = Array.from({length:7}, (_, i) => dayOffset(t, i - 6));
   const maxS = Math.max(8000, ...days.map(d => (S.well[d] || {}).steps || 0));
-  view.innerHTML = '<div class="sec" style="gap:22px">' + yogaSVG('body') + '<div class="intro"><span class="marker y" style="font-size:1.05rem">Benessere</span><h2>Stare bene aiuta anche i conti</h2><p class="muted">Muoversi, staccare e respirare riducono lo stress, e con lo stress calano anche gli acquisti d\'impulso.</p></div>' +
+  view.innerHTML = '<div class="sec" style="gap:22px">' + backAltro() + yogaSVG('body') + '<div class="intro"><span class="marker y" style="font-size:1.05rem">Benessere</span><h2>Stare bene aiuta anche i conti</h2><p class="muted">Muoversi, staccare e respirare riducono lo stress, e con lo stress calano anche gli acquisti d\'impulso.</p></div>' +
     '<div class="sec"><span class="label">Oggi</span><div class="well">' +
       '<div class="wrow"><span class="ic">' + ic('feet') + '</span><span class="t"><b>Passi</b><span>Obiettivo 8.000 · dal contapassi del telefono</span></span><input class="steps-in" id="w-steps" inputmode="none" readonly data-pad="int" placeholder="0" value="' + (W.steps || '') + '" aria-label="Passi di oggi"></div>' +
       '<div class="wrow"><span class="ic">' + ic('coffee') + '</span><span class="t"><b>Pause dal lavoro</b><span>Due pause di 5 minuti, lontano dalla scrivania</span></span><span class="row" style="gap:6px"><button class="tick" data-p="1" aria-pressed="' + ((W.pause || 0) >= 1) + '" aria-label="Prima pausa">1</button><button class="tick" data-p="2" aria-pressed="' + ((W.pause || 0) >= 2) + '" aria-label="Seconda pausa">2</button></span></div>' +
@@ -3876,7 +3887,7 @@ function coachMsgs(){
 /* in Home: il primo messaggio (il più importante), gli altri con un tocco, poi la prossima mossa */
 function coachHTML(next){
   const M = coachMsgs(), one = m => '<' + (m.go ? 'button ' + nav$(m.go) : 'div') + ' class="cmsg"><span class="ic" style="background:' + m.c + ';color:#fff">' + ic(m.i) + '</span><span><span>' + esc(m.t) + '</span><br><span class="small muted">Basato su: ' + esc(m.b) + '</span></span></' + (m.go ? 'button' : 'div') + '>';
-  return '<div class="card coach">' + (M.length ? '<div class="spread"><span class="label">Il tuo coach</span><span class="small muted">dai tuoi dati</span></div>' + one(M[0]) + (M.length > 1 ? '<details class="histbox" id="h-coach"><summary>' + (M.length === 2 ? 'Un\'altra osservazione' : 'Altre ' + (M.length - 1) + ' osservazioni') + '</summary><div class="sec" style="gap:14px">' + M.slice(1).map(one).join('') + '</div></details>' : '') + '<hr style="border:0;border-top:1px solid var(--line);margin:0;width:100%">' : '') + next + '</div>';
+  return '<div class="card coach">' + (M.length ? '<div class="spread"><span class="label">Il tuo coach</span><span class="small muted">dai tuoi dati</span></div>' + one(M[0]) + (M.length > 1 ? '<details class="lite" id="h-coach"><summary>' + (M.length === 2 ? 'Un\'altra osservazione' : 'Altre ' + (M.length - 1) + ' osservazioni') + '</summary><div class="sec" style="gap:14px">' + M.slice(1).map(one).join('') + '</div></details>' : '') + '<hr style="border:0;border-top:1px solid var(--line);margin:0;width:100%">' : '') + next + '</div>';
 }
 
 /* ---------- simulatore ---------- */
@@ -4538,7 +4549,7 @@ function renderMissions(){
   MISSIONS.filter(M => ms.active[M.id] && M.type === 'auto').forEach(mCheckDone);
   const act = MISSIONS.filter(M => ms.active[M.id]), rel = Object.fromEntries(MISSIONS.map(M => [M.id, mRel(M)])), avail = MISSIONS.filter(M => !ms.active[M.id]).sort((a, b) => rel[b.id].v - rel[a.id].v);
   const doneIds = ms.done.map(d => d.id), saved = ms.done.reduce((t, d) => t + (d.saved || 0), 0);
-  view.innerHTML = '<div class="sec" style="gap:20px">' + gymTabs('missions') +
+  view.innerHTML = '<div class="sec" style="gap:20px">' + backAltro() + gymTabs('missions') +
     '<div class="intro"><span class="marker y" style="font-size:1.05rem">Sfide e missioni</span><h2>Dalla teoria alla pratica</h2><p class="muted">Piccole missioni concrete, al massimo ' + MAX_ACTIVE + ' alla volta. Nessuna classifica: gareggi solo con te stesso.</p></div>' +
     '<div class="card"><div class="spread"><span class="label">Il tuo livello</span><span class="status" style="background:var(--yellow)">' + L.name + '</span></div><div class="spread num"><b style="font-family:var(--display);font-size:1.6rem">' + L.x + ' punti</b><span class="small muted">' + (L.next ? 'prossimo livello: ' + L.next[1] + ' a ' + L.next[0] : 'livello massimo') + '</span></div><div class="wbbar" style="height:10px"><i style="width:' + L.pct + '%;background:var(--yellow)"></i></div>' +
       '<div class="spread small muted"><span>' + ms.done.length + ' missioni completate</span><span>Risparmi annotati: <b style="color:var(--fg)">' + eur(saved) + '</b></span></div></div>' +
@@ -4711,7 +4722,7 @@ function renderLearn(){
   const row = (l, i) => { const st = S.learn[l.id] || {}, u = lessonOpen(l.id), next = !u && lessonNext() === l.id, ok = lessonDone(l.id);
     if (!u) return '<div class="item off" aria-disabled="true"><span class="ic">🔒</span><span class="t"><b>' + l.t + '</b><span class="sub">' + (next ? 'Si sblocca domani' : 'Si sblocca più avanti, una lezione al giorno') + '</span></span></div>';
     return '<button class="item" ' + nav$({screen:'lesson', id:l.id}) + '><span class="ic' + (ok ? ' y' : '') + '">' + (ok ? ic('check') : (i + 1)) + '</span><span class="t"><b>' + l.t + '</b><span class="sub">' + (st.quiz !== undefined ? 'Fatta' + (st.ans ? ' · ' + st.quiz + ' su ' + l.q.length + ' giuste' : '') : '5 minuti · ' + l.q.length + ' domande · nuova') + '</span></span>' + ic('right') + '</button>'; };
-  view.innerHTML = '<div class="sec" style="gap:20px">' + gymTabs('learn') +
+  view.innerHTML = '<div class="sec" style="gap:20px">' + backAltro() + gymTabs('learn') +
     '<div class="intro"><span class="marker y" style="font-size:1.05rem">Impara</span><h2>Una domanda al giorno</h2><p class="muted">Un minuto al giorno per allenare la testa ai soldi, poi una lezione nuova al giorno, con 5 domande. ' + done + ' di ' + LESSONS.length + ' completate.</p></div>' + qCard() + (PREVIEW ? qAllHTML() : '') +
     '<div class="note">Contenuti educativi e generali. Non sono consigli su cosa comprare o vendere: per scelte personali rivolgiti a un consulente finanziario indipendente.</div>' +
     CATS.map(c => '<div class="sec"><span class="label">' + c[1] + '</span>' + (L => corta(L.map(l => row(l, LESSONS.filter(x => x.cat === c[0]).indexOf(l))), 3, 'lezioni'))(LESSONS.filter(l => l.cat === c[0]).sort((a, b) => lessonDone(a.id) - lessonDone(b.id))) + '</div>').join('') +
@@ -5706,11 +5717,19 @@ async function lockCard(){
 }
 
 /* ---------- shell: menù laterale, occhio, scorrimento, spiegazioni ---------- */
+/* ---------- Altro (26/12/2026, deciso con Lorenzo): tutto quello che non serve ogni giorno, solo figura e nome. Il numero dice quante cose aspettano ---------- */
+const backAltro = () => { const p = NAVSTACK[NAVSTACK.length - 1]; return p && p.screen === 'home' ? backBtn('Home', {screen:'home'}) : backBtn('Altro', {screen:'altro'}); };
+const ALTRO = [
+  ['Ogni mese', [['rec', 'Ricorrenti', 'repeat', () => subFind().length], ['dues', 'Scadenze', 'calendar', () => upcomingDues().length], ['gar', 'Garanzie e resi', 'shield', () => garSoon().length], ['owe', 'Chi deve cosa', 'users'], ['tags', 'Etichette', 'tag'], ['review', 'Revisione del mese', 'check', () => { const pm = addMonths(curYM(), -1); return !S.demo && !S.reviews[pm] && monthTx(pm).length ? 1 : 0; }]]],
+  ['Guardare avanti', [['goals', 'Obiettivi', 'target'], ['sim', 'Simulatore del futuro', 'chart'], ['debts', 'Prestiti e debiti', 'bank']]],
+  ['Per te', [['gym', 'Palestra e sfide', 'dumbbell'], ['learn', 'Impara', 'book'], ['well', 'Benessere', 'leaf']]]
+];
+function renderAltro(){
+  view.innerHTML = '<div class="sec" style="gap:22px">' + demoBar() + '<div class="intro"><h2>Altro</h2></div>' + ALTRO.map(([T, L]) => '<div class="sec" style="gap:10px"><span class="label">' + T + '</span><div class="altri">' + L.map(([k, n, i, q]) => { const c = q ? q() : 0; return '<button data-alt="' + k + '"' + (c ? ' aria-label="' + n + ', ' + c + ' da guardare"' : '') + '>' + ic(i) + '<span>' + n + '</span>' + (c ? '<em>' + c + '</em>' : '') + '</button>'; }).join('') + '</div></div>').join('') + discHTML() + '</div>';
+  view.querySelectorAll('[data-alt]').forEach(b => b.onclick = () => { const k = b.dataset.alt; nav(k === 'goals' ? {screen:'goal', id:mainGoal() ? mainGoal().id : 'new'} : {screen:k}); }); bindDemo(); bindDisc(); }
+/* il menu tiene solo quello che riguarda l'app: le funzioni stanno nella barra e in Altro */
 const MENU = [
-  ['Il mio denaro', [['tx', 'Movimenti', 'list'], ['rec', 'Ricorrenti', 'repeat'], ['dues', 'Scadenze e rinnovi', 'calendar'], ['gar', 'Garanzie e resi', 'shield'], ['owe', 'Chi deve cosa', 'users'], ['stats', 'Statistiche', 'chart'], ['review', 'Revisione mensile', 'check']]],
-  ['Patrimonio', [['pillars', 'I 4 pilastri', 'pillars'], ['goals', 'Obiettivi', 'target'], ['sim', 'Simulatore del futuro', 'chart'], ['debts', 'Finanziamenti e debiti', 'bank']]],
-  ['Crescere', [['gym', 'Palestra: percorso', 'dumbbell'], ['missions', 'Sfide e missioni', 'star'], ['learn', 'Impara', 'book'], ...(GIOCO ? [['game', 'Vita virtuale, il gioco', 'play']] : []), ['well', 'Benessere', 'leaf']]],
-  ['App', [['settings', 'Impostazioni', 'gear'], ['help', 'Aiuto e guida', 'book'], ['support', 'Sostieni Buddy4Free', 'heart']]]
+  ['App', [['altro', 'Tutte le funzioni', 'grid'], ['settings', 'Impostazioni', 'gear'], ['help', 'Aiuto e guida', 'book'], ['support', 'Sostieni Buddy4Free', 'heart']]]
 ];
 function openDrawer(open){
   const d = document.getElementById('drawer'), bg = document.getElementById('drawer-bg');
@@ -5718,14 +5737,14 @@ function openDrawer(open){
   d.innerHTML = '<div class="dhead"><span class="logo"><img src="' + document.querySelector('#logo img').src + '" alt="Buddy4Free"><img class="lgr" src="' + LOGO + '" alt=""></span><button class="topbtn" id="dclose" aria-label="Chiudi il menù">×</button></div>' +
     '<div class="dtheme"><span class="label">Tema</span><div class="catview">' + [['dark', 'Scuro'], ['light', 'Chiaro'], ['auto', 'Automatico']].map(t => '<button data-dth="' + t[0] + '" aria-pressed="' + (themePref() === t[0]) + '">' + t[1] + '</button>').join('') + '</div></div>' +
     (S.setup && !S.demo ? '<button class="dbk' + (S.tx.length >= 10 && (bkGg() === null || bkGg() >= 30) ? ' old' : '') + '" id="d-bk">' + ic('shield') + '<span><b>Ultimo backup: ' + (bkGg() === null ? 'mai' : bkFa(bkGg())) + '</b>' + (bkGg() > 1 && bkDopo() ? '<span class="small muted">' + (bkDopo() === 1 ? '1 movimento' : bkDopo() + ' movimenti') + ' da allora</span>' : '') + '</span></button>' : '') +
-    MENU.map(g => '<span class="label">' + g[0] + '</span>' + g[1].filter(x => (x[0] !== 'debts' || typeof renderDebts === 'function') && (x[0] !== 'guide' || VIDEO_SHORT || VIDEO_LONG)).map(x => '<button data-go="' + x[0] + '" aria-current="' + (R.screen === x[0]) + '">' + ic(x[2]) + x[1] + '</button>').join('')).join('');
+    MENU.map(g => g[1].filter(x => (x[0] !== 'debts' || typeof renderDebts === 'function') && (x[0] !== 'guide' || VIDEO_SHORT || VIDEO_LONG)).map(x => '<button data-go="' + x[0] + '" aria-current="' + (R.screen === x[0]) + '">' + ic(x[2]) + x[1] + '</button>').join('')).join('');
   d.hidden = false; bg.hidden = false; requestAnimationFrame(() => d.classList.add('on'));
   d.querySelector('#dclose').onclick = () => openDrawer(false);
   const db = d.querySelector('#d-bk'); if (db) db.onclick = () => { openDrawer(false); nav({screen:'settings', sec:'sicurezza'}); };
   d.querySelectorAll('[data-dth]').forEach(b => b.onclick = () => { try { localStorage.setItem('b4f-theme', b.dataset.dth); } catch(e) {} applyTheme(); d.querySelectorAll('[data-dth]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (R.screen === 'settings') renderSettings(); });
   d.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { openDrawer(false); const k = b.dataset.go;
     if (k === 'idea') { location.href = ideaMail(); return; } if (k === 'help') return nav({screen:'settings', sec:'aiuto'});
-    if (k === 'guide') return catPop('<b style="font-size:1.1rem">Video guida</b>' + videoLinks() + '<button class="textlink" data-x style="align-self:flex-start">Chiudi</button>', () => {}, true); nav(k === 'goals' ? (mainGoal() ? {screen:'goal', id:mainGoal().id} : {screen:'goal', id:'new'}) : {screen:k}); });
+    if (k === 'guide') return catPop('<b style="font-size:1.1rem">Video guida</b>' + videoLinks() + '<button class="textlink" data-x style="align-self:flex-start">Chiudi</button>', () => {}, true); nav({screen:k}); });
 }
 document.getElementById('burger').onclick = () => openDrawer(true);
 document.getElementById('drawer-bg').onclick = () => openDrawer(false);
@@ -5764,7 +5783,7 @@ function postRender(){
 /* scorrimento laterale tra le sezioni principali: la pagina segue il dito */
 (function(){
   let x0 = null, y0 = null, t0 = 0, dx = 0, lock = null, skip = false, busy = false;
-  const SUB = {missions:'gym', learn:'gym', game:'gym', an:'stats', cmp:'stats'}, cur = () => SUB[R.screen] || R.screen, order = () => TABS.map(t => t[0]), reset = () => { view.style.transition = ''; view.style.transform = ''; view.style.opacity = ''; };
+  const SUB = {an:'stats', cmp:'stats'}, cur = () => SUB[R.screen] || R.screen, order = () => TABS.map(t => t[0]), reset = () => { view.style.transition = ''; view.style.transform = ''; view.style.opacity = ''; };
   view.addEventListener('touchstart', e => { if (busy) return; const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = 0; lock = null; skip = !!e.target.closest('.hscroll, input, textarea, select, .carousel, .disc, .psheet') || order().indexOf(cur()) < 0; }, {passive:true});
   view.addEventListener('touchmove', e => {
     if (x0 === null || skip) return; const t = e.touches[0]; dx = t.clientX - x0; const dy = t.clientY - y0;

@@ -4,7 +4,7 @@ const {ok, fine, apri, demo} = require('./comune');
   await E(() => { S.newsSeen = NEWS.map(n => n.k); S.recAsked = true; save(); nav({screen:'home'}); }); await W(200);
   ok('barra in basso: 5 voci', await E(() => [...document.querySelectorAll('#tabs button')].map(x => x.textContent).join() === 'Home,Movimenti,Statistiche,Pilastri,Altro'));
   // tutto quello che c'era nel vecchio menu si apre con due tocchi al massimo dalla barra
-  const vecchio = {rec:'rec', dues:'dues', gar:'gar', owe:'owe', tags:'tags', review:'review', goals:'goal', sim:'sim', debts:'debts', gym:'gym', learn:'learn', well:'well'}, male = [];
+  const vecchio = {rec:'rec', dues:'dues', gar:'gar', owe:'owe', tags:'tags', review:'review', goals:'goal', sim:'sim', debts:'debts', imm:'imm', gym:'gym', learn:'learn', well:'well'}, male = [];
   for (const [k, scr] of Object.entries(vecchio)) { await p.click('#tabs [data-tab="altro"]'); await W(90); await p.click('[data-alt="' + k + '"]'); await W(110);
     const r = await E(() => ({s:R.screen, b:(document.querySelector('#view .back') || {}).textContent || ''})); if (r.s !== scr || r.b !== 'Altro') { male.push(k + ':' + JSON.stringify(r)); continue; }
     await p.click('#view .back'); await W(90); if (await E(() => R.screen) !== 'altro') male.push(k + ' non torna'); }

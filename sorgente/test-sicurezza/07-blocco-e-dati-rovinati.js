@@ -36,6 +36,9 @@ async function blocco(){
   let risp; await p.route('https://api.frankfurter.dev/**', r => r.fulfill({json:risp, headers:{'access-control-allow-origin':'*'}}));
   const cambio = async j => { risp = j; return p.evaluate(async () => { localStorage.removeItem('b4f-fx'); try { return JSON.stringify(await fxRate('USD', today())); } catch (e) { return 'no'; } }); };
   ok('cambio valuta manomesso: data pulita, tassi assurdi rifiutati', !/</.test(await cambio({date:PAYLOAD, rates:{EUR:0.9}})) && await cambio({rates:{EUR:PAYLOAD}}) === 'no' && await cambio({rates:{EUR:-1}}) === 'no' && await cambio({}) === 'no');
+  /* la preparazione dei dati all'avvio deve arrivare in fondo: dal 24 al 28/12/2026 si fermava a metà in silenzio, perché usava qualcosa definito più in basso nel file */
+  { await p.evaluate(() => { const d = JSON.parse(localStorage.getItem(LS_KEY)); delete d.pilFrom; d.priceNo = [1, 'x']; d.invUp = 'rotto'; d.gar = [{id:'g1', n:'Cuffie', d:'x'}]; d.invs = [{id:'i1', t:'zz', v:'abc'}]; d.fut = {nato:'x', sc:{casa:{pz:'x'}}}; d.pays = [{net:'1500'}]; d.savedAt = Date.now() + 1e6; localStorage.setItem(LS_KEY, JSON.stringify(d)); }); await p.reload(); await p.waitForTimeout(600);
+    const r = await p.evaluate(() => [MIGE, !!S.pilFrom, S.priceNo.join(), S.invUp, S.gar.length, S.invs[0].v, S.fut.nato, S.pays[0].net].join('|')); ok('all\'avvio i dati si preparano fino in fondo', r === '|true|x||1|0||1500', r); }
   ok('blocco: nessun errore o codice eseguito', !errs.length && !hits.length, errs.concat(hits).slice(0, 2).join(' | ')); await b.close();
 }
 const P = PAYLOAD, ROTTI = {

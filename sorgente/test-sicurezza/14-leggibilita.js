@@ -2,7 +2,7 @@
 const {ok, fine, apri, demo} = require('./comune');
 /* l'ambra delle uscite è una scelta di Lorenzo (22/12/2026) */
 const AMBRA = /rgb\((201, 133, 0|227, 160, 8|183, 121, 0)\)/;
-const SC = ['home', 'tx', 'rec', 'dues', 'gar', 'owe', 'tags', 'stats', 'an', 'cmp', 'whatif', 'pillars', 'debts', 'sim', 'futuro', 'gym', 'missions', 'learn', 'champ', 'game', 'well', 'wbi', 'legend', 'settings', 'notif', 'import', 'review', 'cats', 'add'];
+const SC = ['home', 'tx', 'rec', 'dues', 'gar', 'owe', 'tags', 'stats', 'an', 'cmp', 'whatif', 'pillars', 'pat', 'imm', 'debts', 'sim', 'futuro', 'gym', 'missions', 'learn', 'champ', 'game', 'well', 'wbi', 'legend', 'settings', 'notif', 'import', 'review', 'cats', 'add'];
 const scan=()=>{const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),P=c=>{cv.clearRect(0,0,1,1);cv.fillStyle='#000';cv.fillStyle=c;cv.fillRect(0,0,1,1);const d=cv.getImageData(0,0,1,1).data;return[d[0],d[1],d[2],d[3]/255]},ov=(a,b)=>{const k=a[3];return[0,1,2].map(i=>a[i]*k+b[i]*(1-k)).concat(1)},L=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])},CR=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const bg=e=>{const S=[];for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n);if(s.backgroundImage!=='none'&&!(n===document.body))return null;const c=P(s.backgroundColor);if(c[3]>0){S.push(c);if(c[3]>=.99)break}}let r=[245,244,239,1];if(!S.length||S[S.length-1][3]<.99)r=P(getComputedStyle(document.body).backgroundColor);else r=S.pop();while(S.length)r=ov(S.pop(),r);return r};
 const vis=e=>{for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.3)return false}const r=e.getBoundingClientRect();return r.width>0&&r.height>0},out={};
@@ -11,9 +11,10 @@ if(has&&vis(e)&&!e.closest('style')){const co=e.closest('.cocc'),b=co?P(getCompu
 });return out};
 
 async function tema(th){ const {b, p, errs} = await apri(); await demo(p);
-  await p.evaluate(t => { S.newsSeen = NEWS.map(n => n.k); S.theme = t; localStorage.setItem('b4f-theme', t); save(); }, th);
+  await p.evaluate(t => { S.newsSeen = NEWS.map(n => n.k); S.debts = [{id:'m1', kind:'mutuo', n:'Mutuo', rata:690, months:180, taeg:4.2, balloon:0, start:today()}]; S.imm = [{id:'i1', u:'vivo', n:'Casa', v:230000, up:today(), d:'m1', tx:21, b:'2016-05', p:240000, h:[]}, {id:'i2', u:'aff', n:'Bilocale', v:120000, up:'2025-01-01', d:'', am:650, tx:21, b:'2019-03', p:98000, h:[]}, {id:'i3', u:'aff', n:'Garage', v:20000, up:today(), d:'', am:80, tx:10, h:[]}, {id:'i4', u:'alt', n:'Mare', v:90000, up:today(), d:'', c:0, h:[]}]; S.theme = t; localStorage.setItem('b4f-theme', t); save(); }, th);
   const male = [], n = {v:0}; for (const s of SC) { await p.evaluate(([s, t]) => { F = null; nav({screen:s, t:'out', type:'out'}); document.documentElement.dataset.theme = t; document.querySelectorAll('details').forEach(d => d.open = true); }, [s, th]); await p.waitForTimeout(260); n.v++;
     const r = await p.evaluate(scan); for (const k in r) if (r[k].r < 3.9 && !AMBRA.test(k)) male.push(s + ' «' + r[k].t + '» ' + r[k].r); }
+  for (const id of ['i1', 'i2', 'i3']) { await p.evaluate(([id, t]) => { nav({screen:'imm', id}); document.documentElement.dataset.theme = t; }, [id, th]); await p.waitForTimeout(200); n.v++; const r = await p.evaluate(scan); for (const k in r) if (r[k].r < 3.9 && !AMBRA.test(k)) male.push(id + ' «' + r[k].t + '» ' + r[k].r); }
   /* la scheda del traguardo ha uno sfondo sfumato: si controlla a parte */
   const tr = await p.evaluate(() => { nav({screen:'champ'}); const c = getComputedStyle(document.querySelector('.trophy h1')).color.match(/\d+/g).map(Number); return c[0] > 200 && c[1] > 200; });
   ok(th + ': ' + n.v + ' schermate leggibili', !male.length, male.slice(0, 12).join(' | ')); ok(th + ': scritte chiare sulla scheda nera del traguardo', tr); ok(th + ': nessun errore', !errs.length, errs.join(' | ')); await b.close(); }

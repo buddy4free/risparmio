@@ -10,9 +10,11 @@ const V = {
   'home-risparmio':[{screen:'home'}, null, '.hero'], 'home-spese':[{screen:'home'}, null, '#h-soldi'], 'home-coach':[{screen:'home'}, null, '.coach'],
   'movimenti':[{screen:'tx'}, null, 540], 'ricorrenti':[{screen:'rec'}, null, H, 'Ogni mese, in media'], 'scadenze':[{screen:'dues'}, null, H], 'garanzie':[{screen:'gar'}, null, H],
   'statistiche':[{screen:'stats'}, null, 560], 'analisi':[{screen:'an'}, null, H], 'confronta':[{screen:'cmp'}, null, 560], 'revisione':[{screen:'review'}, null, H],
-  'pilastri':[{screen:'pillars'}, null, 560], 'investimenti':[{screen:'pillar', id:'inv'}, null, 530], 'obiettivo':[{screen:'goal'}, null, 480, 'Viaggio · entro'], 'ese':[{screen:'whatif'}, null, H],
+  'pilastri':[{screen:'pillars'}, async p => { await p.evaluate(() => { const d = S.debts; S.debts = []; nav({screen:'pillars'}); S.debts = d; }); await p.waitForTimeout(200); }, 560], 'investimenti':[{screen:'pillar', id:'inv'}, null, 530], 'obiettivo':[{screen:'goal'}, null, 480, 'Viaggio · entro'], 'ese':[{screen:'whatif'}, null, H],
   'futuro':[{screen:'futuro', v:'manca'}, null, H], 'finanziamenti':[{screen:'debts', sim:1}, null, H, '=Conosci il TAEG'], 'palestra':[{screen:'gym'}, null, H], 'impara':[{screen:'learn'}, null, H], 'benessere':[{screen:'well'}, null, H],
-  'importa':[{screen:'import'}, null, 414], 'impostazioni':[{screen:'settings', sec:'sicurezza'}, null, H]
+  'importa':[{screen:'import'}, null, 414], 'impostazioni':[{screen:'settings', sec:'sicurezza'}, null, H],
+  /* per ultima: aggiunge immobili e mutui agli esempi */
+  'immobili':[{screen:'home'}, async p => { await p.evaluate(() => { S.debts = [{id:'m1', kind:'mutuo', n:'Mutuo casa', rata:690, months:180, taeg:4.2, balloon:0, start:today()}, {id:'m2', kind:'mutuo', n:'Mutuo bilocale', rata:190, months:240, taeg:2.9, balloon:0, start:today()}]; S.imm = [{id:'i1', u:'vivo', n:'Casa', v:230000, up:today(), d:'m1', am:null, tx:21, b:'2016-05', p:205000, h:[]}, {id:'i2', u:'aff', n:'Bilocale', v:120000, up:today(), d:'m2', am:650, tx:21, b:'2019-03', p:98000, h:[]}]; save(); nav({screen:'imm'}); window.scrollTo(0, 0); }); await p.waitForTimeout(250); }, 500]
 };
 const ALTRO = ['rec', 'dues', 'gar', 'gym', 'learn', 'well'];
 (async () => { await Promise.all(['dark', 'light'].map(async tema => { const {b, p, errs} = await apri({viewport:{width:360, height:760}, deviceScaleFactor:5 / 3}); await p.clock.setFixedTime(new Date('2026-12-29T10:00:00')); await demo(p);

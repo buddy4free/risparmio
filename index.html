@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612281420">
+<meta name="b4f-build" content="202612281424">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iaKLmUEGqjD5iwfHWl/78JfDOgnIKEVRYJH3QAZfDyc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gp2Z59fXTJVD5nZh/PG9WVOocSrfDWJf9HEZGMxSd8A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -568,8 +568,8 @@ p.grrd{margin:0;min-height:1.5em}p.grrd.sel{color:var(--fg)}.daily,.io12,.eqsvg{
 .hero{border:2px solid var(--yellow)}
 /* essenziale (26/12/2026): il bordo giallo resta solo alla scheda principale */
 .readcard{background:var(--soft)}
-.hser{position:relative}.serie{position:absolute;top:8px;right:10px;width:46px;height:57px;padding:0;border:0;background:none;cursor:pointer}.cocc{width:100%;height:100%;display:block}.cocc text{font-family:var(--display);font-weight:900}
-.serie~.label{padding-right:38px}.sr-top{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.sr-top .cocc{width:84px;height:104px}
+.hser{position:relative}.hbd{position:absolute;top:8px;right:10px;width:46px;display:grid;gap:3px;justify-items:center}.serie{width:46px;height:57px;padding:0;border:0;background:none;cursor:pointer}.hwb{width:46px;height:46px;padding:0;border:0;background:none;cursor:pointer}.hwb svg{display:block;width:100%;height:100%}.hwb text{font-family:var(--display);font-weight:800}.cocc{width:100%;height:100%;display:block}.cocc text{font-family:var(--display);font-weight:900}
+.hbd~.label{padding-right:38px}.hbd~.rate{padding-right:44px}.sr-top{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.sr-top .cocc{width:84px;height:104px}
 .sr-m{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.sr-m i{font-style:normal;font-size:.7rem;color:var(--muted);text-align:center;text-transform:uppercase}.sr-m em{display:block;height:10px;border-radius:4px;margin-bottom:3px;background:color-mix(in srgb,var(--muted) 32%,transparent)}.sr-m .ok em{background:var(--good);opacity:.4}.sr-m .fila em{opacity:1}.sr-m .ora em{background:none;border:1.5px dashed var(--muted)}
 details.lite{padding:0}.lite summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:.88rem;font-weight:700;color:var(--muted)}.lite summary::-webkit-details-marker{display:none}.lite summary::after{content:'';width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.lite[open] summary::after{transform:translateY(2px) rotate(225deg)}.lite > .sec{padding-top:6px}
 .oggi{display:flex;justify-content:space-between;gap:4px}.oggi button{flex:1 1 0;min-width:0;border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;font-size:.78rem;font-weight:700}.oggi .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line)}.oggi .ic.y{background:var(--yellow);border-color:var(--yellow);color:#000}
@@ -596,8 +596,6 @@ details.lite{padding:0}.lite summary{cursor:pointer;list-style:none;display:inli
 
 .cmsg{border:0;background:none;padding:0;text-align:left;color:inherit;width:100%}
 button.cmsg span > span:first-child{text-decoration:underline;text-decoration-color:rgba(255,201,10,.6);text-underline-offset:3px}
-.wbcard .t{gap:6px}
-.wbcard .t b{display:flex;align-items:baseline;gap:6px}
 .wbnum{font-family:var(--display);font-size:1.8rem;font-weight:900}
 .wbbar{display:block;height:8px;border-radius:99px;background:var(--soft2);overflow:hidden}
 .wbbar i{display:block;height:100%;border-radius:99px}
@@ -700,6 +698,11 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 .esebtn.sm{width:auto;flex:1;padding:8px 12px;border-width:2px;gap:8px}
 .esebtn.sm .marker{font-size:1rem}
 .catscroll6{max-height:318px}
+/* Home: da dove arrivano e dove vanno i soldi, una pagina per volta */
+.io.hst button{background:var(--bg);color:inherit;border-radius:12px;padding:10px 12px 12px;border:1px solid var(--line);text-align:left;min-width:0}.io.hst [aria-pressed="true"]{background:linear-gradient(var(--yellow),var(--yellow)) left 12px bottom 5px/28px 3px no-repeat,var(--bg)}
+.hsw{display:grid;grid-template-columns:minmax(96px,118px) minmax(0,1fr);gap:16px;align-items:center;min-height:150px}.hsr{position:relative}.hsr>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1px;pointer-events:none}.hsr .i{width:22px;height:22px}.hsr b{font-family:var(--display);font-size:1.12rem;font-weight:800;line-height:1.1}
+.hsw .ivk button{min-height:30px;padding:5px 0}.hsw .ivk b{white-space:nowrap}
+@media (max-width:345px){.hsw{grid-template-columns:94px minmax(0,1fr);gap:12px}}
 /* mai overscroll-behavior:contain su un elenco dentro la pagina: Chrome recente lo applica anche se l'elenco non ha niente da scorrere, e col dito lì sopra la pagina resta ferma */
 .catscroll{max-height:212px;overflow-y:auto;overflow-x:hidden;padding-right:4px}
 .addgoal{align-items:center;justify-content:center;color:var(--muted);min-height:200px;background:none;border-style:dashed}
@@ -2103,8 +2106,8 @@ const GUIDE = [
   ['Registrare', 'Il tasto +', 'aggiungi', 'In basso a destra, in ogni schermata: entrata, uscita, trasferimento tra pilastri o la foto dello scontrino, che legge importo e data e propone la categoria.', 'Tasto + in basso a destra'],
   ['Registrare', 'Spese frequenti, domande e «Se lo compro?»', 'aggiungi', 'Sopra le scorciatoie del + trovi le spese che fai più spesso: ne tocchi una e scrivi solo l\'importo. Puoi anche fare domande, come «quanto ho speso di benzina quest\'anno?», o vedere con «Se lo compro?» che cosa cambierebbe.', 'Tasto + in basso a destra'],
   ['Registrare', 'Categoria e sottocategoria', 'categorie-scelta', 'Scegli dall\'elenco o dalla griglia. Il + accanto a una categoria apre le sottocategorie; "Nuova" ne crea una al momento.', 'Dopo aver toccato Entrata o Uscita'],
-  ['Home', 'Quanto risparmi questo mese', 'home-risparmio', 'Il risparmio reale fino a oggi, con entrate e uscite. Se hai movimenti programmati più avanti nel mese, sotto trovi la previsione di fine mese.', 'Barra in basso → Home'],
-  ['Home', 'Dove vanno i tuoi soldi', 'home-spese', 'Le categorie del mese dalla più alta, con la percentuale sul totale. Tocca una categoria per vederne i movimenti.', 'Home, subito sotto'],
+  ['Home', 'Quanto risparmi questo mese', 'home-risparmio', 'Il risparmio reale fino a oggi. Se hai movimenti programmati più avanti nel mese, sotto trovi la previsione di fine mese. In alto a destra la coccarda dei mesi in positivo e, sotto, il tuo benessere finanziario da 0 a 100: si toccano per i dettagli.', 'Barra in basso → Home'],
+  ['Home', 'Da dove arrivano e dove vanno i tuoi soldi', 'home-spese', 'Due pagine: le entrate e le uscite del mese divise per categoria, dalla più alta. Si passa dall\'una all\'altra scorrendo di lato o toccando i due totali. Tocca una voce per i suoi movimenti, uno spicchio per la percentuale.', 'Home, subito sotto'],
   ['Home', 'Il coach', 'home-coach', 'Legge i tuoi dati: scadenze vicine, ritmo degli obiettivi, spese in aumento, entrate e uscite già previste per il mese prossimo. Ogni messaggio dice su cosa si basa.', 'Home, più in basso'],
   ['Movimenti', 'Tutti i movimenti', 'movimenti', 'Cerchi e filtri dalle due icone in alto; toccando il nome del mese scegli anno, periodo o tutto. Tocca un movimento per modificarlo, segnarlo come rimborso di una spesa o farlo ripetere.', 'Barra in basso → Movimenti'],
   ['Movimenti', 'Ricorrenti', 'ricorrenti', 'Stipendio, affitto, abbonamenti: si inseriscono da soli alla data giusta. Qui li vedi tutti, con quanto entra ed esce ogni mese.', 'Altro → Ricorrenti'],
@@ -2235,6 +2238,7 @@ function tipPos(){ if (!TIPC) return; const b = document.querySelector('.tipb');
 window.addEventListener('scroll', () => { if (TIPC) tipPos(); }, {passive:true}); window.addEventListener('resize', () => { if (TIPC) tipPos(); });
 /* ---------- fumetti delle novità: dopo un aggiornamento, all'apertura, uno alla volta (max 3), con "Mostrami" che porta al punto giusto ---------- */
 const NEWS = [
+  {k:'n2912-home', d:'2026-12-28', t:'Da dove arrivano i tuoi soldi', x:'In Home, sotto il risparmio, ora vedi anche come si dividono le entrate, non solo le uscite. Tocca Entrate o Uscite, oppure scorri di lato, per passare dalle une alle altre; tocca una voce per i suoi movimenti. Il benessere finanziario è il cerchietto in alto a destra.', go:{screen:'home'}, el:'#h-soldi', h:'Scorri di lato per le uscite.'},
   {k:'n2812-imm', d:'2026-12-28', t:'Immobili e tutto il patrimonio', x:'Se hai una casa, dove vivi o in affitto, puoi aggiungerla: scrivi quanto vale, colleghi il mutuo e vedi quanto è già tuo, quanto rende l\'affitto e com\'è cambiato tutto il patrimonio nel tempo: soldi e immobili, meno i debiti. I saldi dei pilastri non cambiano.', go:{screen:'pillars'}, el:'#pl-imm', h:'Si parte da qui.'},
   {k:'n2812-inv', d:'2026-12-28', t:'I pilastri, tutti nuovi', x:'Apri un pilastro: in alto un riassunto, sotto i grafici. Tocca il periodo sotto il grafichino e cambiano cifre e grafico. Negli investimenti, se vuoi, aggiungi ETF, fondo pensione e altro. I saldi non cambiano.', go:{screen:'pillar', id:'inv'}, el:'#iv-do', h:'La freccia apre il dettaglio.'},
   {k:'n2712-fila', d:'2026-12-27', t:'Quanti mesi di fila in positivo', x:'In Home vedi da quanti mesi di seguito le entrate superano le uscite, e il tuo record. Tocca la coccarda per vedere i mesi uno per uno.', go:{screen:'home'}, el:'#h-serie', h:'Si calcola anche sui mesi già registrati.'},
@@ -2259,7 +2263,7 @@ const NEWS = [
   {k:'n1712-pubblica', d:'2026-12-17', t:'L\'app ora è pubblica', x:'Buddy4Free Risparmio è sul Play Store per tutti: grazie a chi l\'ha provata in questi mesi! Se vuoi farla conoscere, «Condividi l\'app» manda il link del Play Store per Android e quello della versione web per iPhone.', go:{screen:'support'}, el:'[data-share]', h:'Tocca per mandare i due link.'},
   {k:'n0712-gradini', d:'2026-12-08', t:'Il tasso di risparmio a gradini', x:'Il tasso ha nomi nuovi: «Si parte», «In cammino», «Solido» e «Libero»; il rosso compare solo se si spende più di quanto entra. Sotto trovi quante spese in meno servirebbero da qui a fine mese per il gradino successivo e quando il fondo di emergenza sarebbe pieno con mesi come questo. In Home e in Statistiche la previsione del mese conta tutti i movimenti programmati; prima che arrivi lo stipendio compare «Stipendio in arrivo» invece del rosso.', go:{screen:'home'}, el:'#stepn', h:'Il prossimo gradino del mese.'},
   {k:'n2611-cerchio', d:'2026-11-23', t:'Grafici a cerchio più chiari', x:'Ogni voce ha il nome accanto con una freccia. Tocca uno spicchio: al centro vedi importo e percentuale, sotto «Movimenti» e «Dettaglio» aprono una finestra solo per quella voce. Si apre anche «Altro».', go:{screen:'stats'}, el:'.donut svg:has(circle[data-dk])', h:'Tocca uno spicchio, poi «Movimenti» o «Dettaglio». Trascinando sull\'anello il cerchio gira.'},
-  {k:'n2611-barre', d:'2026-11-23', t:'Categorie a colpo d\'occhio', x:'In Home, in «Dove vanno i tuoi soldi», tocca una categoria: si apre la finestra veloce con l\'andamento del mese, i suoi movimenti e come si divide.', go:{screen:'home'}, el:'.catscroll .hbar[data-dnp]', h:'Tocca una categoria per aprire la finestra veloce.'},
+  {k:'n2611-barre', d:'2026-11-23', t:'Categorie a colpo d\'occhio', x:'In Home, in «Dove vanno i tuoi soldi», tocca una categoria: si apre la finestra veloce con l\'andamento del mese, i suoi movimenti e come si divide.', go:{screen:'home'}, el:'#h-soldi [data-dnp]', h:'Tocca una categoria per aprire la finestra veloce.'},
   {k:'n2911-termini', d:'2026-11-29', t:'Termini e condizioni 1.2', x:'Abbiamo aggiornato i Termini per descrivere funzioni già presenti: copia cifrata nel backup Google del telefono, salvataggio su Drive, tassi di cambio, Connessione Salute e aggiornamenti dell\'app Android. I tuoi dati restano tuoi.', go:{screen:'terms'}, el:'#view h2', h:'Qui trovi il testo completo.'},
   {k:'n2511-tag', d:'2026-11-26', t:'Etichette: prepara, raggruppa, confronta', x:'In Statistiche → Analisi → Etichette puoi creare un\'etichetta prima delle spese. Con la stessa prima parola («Viaggio Grecia», «Viaggio Spagna»; «Natale 2025», «Natale 2026») diventano una famiglia da confrontare: totale, spesa al giorno e categorie. Quelle vecchie vanno da sole nell\'archivio.', go:{screen:'tags'}, el:'#tg-new', h:'Crea un\'etichetta iniziando da un tipo, oppure tocca «Confronta».'},
   {k:'n2411-stip6', d:'2026-11-24', only:() => payOn(), t:'Fino a 6 stipendi e pensioni', x:'In «Il mio stipendio» puoi aggiungere fino a 6 stipendi o pensioni, per esempio quelli di chi vive con te: ognuno con il suo nome, la sua categoria e la conferma «È arrivato?».', go:{screen:'pay'}, el:'#view .list', h:'Sotto l\'elenco trovi «Aggiungi uno stipendio o una pensione».'},
@@ -2417,7 +2421,7 @@ function serie(){
 const coccarda = (n, giu) => { const c = giu ? ['#8F8E86', '#B9B8B0', '#E4E3DC'] : ['#E0A800', '#FFC90A', '#FFE58A']; return '<svg class="cocc" viewBox="0 0 50 62" aria-hidden="true"><path d="M15 34L9 55l8-3 5 6 5-20zM35 34l6 21-8-3-5 6-5-20z" fill="' + c[0] + '"/><path d="M25.0 1.0L29.0 4.5L34.1 3.1L36.2 7.9L41.4 8.9L41.2 14.2L45.5 17.3L43.0 22.0L45.5 26.7L41.2 29.8L41.4 35.1L36.2 36.1L34.1 40.9L29.0 39.5L25.0 43.0L21.0 39.5L15.9 40.9L13.8 36.1L8.6 35.1L8.8 29.8L4.5 26.7L7.0 22.0L4.5 17.3L8.8 14.2L8.6 8.9L13.8 7.9L15.9 3.1L21.0 4.5Z" fill="' + c[1] + '" stroke="' + c[1] + '" stroke-width="2" stroke-linejoin="round"/><circle cx="25" cy="22" r="14.5" fill="' + c[2] + '"/><text x="25" y="' + (n > 99 ? 26.5 : 28.5) + '" text-anchor="middle" font-size="' + (n > 99 ? 13 : n > 9 ? 17 : 19) + '" fill="#17170F">' + n + '</text></svg>'; };
 const serMesi = n => n + (n === 1 ? ' mese' : ' mesi');
 function serieHTML(){
-  if (viewYM !== curYM()) return ''; const q = serie(); if (!q.best) return '';
+  const q = serie(); if (!q.best) return '';
   return '<button class="serie" id="h-serie" aria-label="' + (q.ora ? serMesi(q.ora) + (q.ora > 1 ? ' di fila' : '') + ' in positivo' : 'Mesi in positivo, il tuo record: ' + serMesi(q.best)) + '">' + coccarda(q.ora || q.best, !q.ora) + '</button>';
 }
 function seriePop(){
@@ -2441,12 +2445,12 @@ function rateHero(s){
   const scLbl = '<div class="slbl">' + [10, 25, 40].map(t => '<span class="tk" style="left:' + P(t) + '%">' + t + '%</span>').join('') + (mx < 100 ? '<span class="tk end">' + mx + '%</span>' : '<span class="tk end">100%</span>') + '</div>' +
     '<div class="slbl nm">' + STEPS.map(([n], i) => { const w = (segs[i + 1] - segs[i]) / 100 * W, fit = w >= n.length * 6.2;
       return fit || onS === i ? '<span' + (onS === i ? ' class="on"' : '') + ' style="left:' + ((segs[i] + segs[i + 1]) / 2) + '%">' + n + '</span>' : ''; }).join('') + '</div>';
-  return '<div class="hero hser">' + serieHTML() + '<span class="label">' + (viewYM === curYM() ? 'Questo mese risparmi' : viewYM > curYM() ? 'Previsto per ' + ymLabel(viewYM, {month:'long'}) : 'Risparmio di ' + ymLabel(viewYM, {month:'long'})) + '</span>' +
+  return '<div class="hero hser">' + (viewYM === curYM() ? '<div class="hbd">' + serieHTML() + wbRing() + '</div>' : '') + '<span class="label">' + (viewYM === curYM() ? 'Questo mese risparmi' : viewYM > curYM() ? 'Previsto per ' + ymLabel(viewYM, {month:'long'}) : 'Risparmio di ' + ymLabel(viewYM, {month:'long'})) + '</span>' +
     '<div class="rate"><span class="big num">' + (s.rate === null ? '–' : Math.round(s.rate) + '%') + '</span>' + stBadge(b, b.l + (fc && !b.arr ? ' oggi' : '')) + (fc ? '<span class="status fcst">previsto ' + Math.round(fc.rate) + '%</span>' : '') + '</div>' +
     '<p class="num" style="font-size:1.05rem"><b>' + eur(s.save) + '</b> <span class="muted">' + (s.save >= 0 ? 'rimasti' : 'oltre le entrate') + ' su ' + eur(s.inc) + ' di entrate</span></p>' +
     '<div class="sec" style="gap:5px"><div class="scale" role="img" aria-label="Gradini: Si parte fino al 10%, In cammino fino al 25%, Solido dal 26%, Libero dal 40%"><span class="sgrad" style="background:' + grad + '"></span>' + (s.rate === null ? '' : '<i style="left:' + pos + '%"></i>') + (fc ? '<i class="fc" style="left:' + fpos + '%;background:' + band(fc.rate).c + '" title="Previsione di fine mese"></i>' : '') + '</div>' +
     scLbl + (fc ? '<p class="small muted fclegend" style="margin:0"><i class="lgt"></i> oggi <i class="lgf"></i> previsto a fine mese</p>' : '') + '</div>' +
-    '<div class="io"><div><span class="label">Entrate</span><b style="color:' + scrC(IN_COL) + '">' + eur(s.inc) + '</b></div><div><span class="label">Uscite</span><b style="color:' + scrC(OUT_COL) + '">' + eur(s.out) + '</b></div></div>' + (x => x ? '<details class="lite" id="h-come"><summary>Come leggerlo</summary><div class="sec" style="gap:12px">' + x + '</div></details>' : '')(stepBox(s) + planLine(s)) + '</div>';
+    (x => x ? '<details class="lite" id="h-come"><summary>Come leggerlo</summary><div class="sec" style="gap:12px">' + x + '</div></details>' : '')(stepBox(s) + planLine(s)) + '</div>';
 }
 /* previsione di fine mese: i numeri sopra sono reali a oggi, qui si aggiungono i movimenti programmati */
 function planLine(s){ if (viewYM !== curYM()) return ''; const f = fcStats(curYM()), k = f.n - s.n; if (k < 1) return '';
@@ -2516,13 +2520,6 @@ function goalCard(g){
     (p.left ? '<p>Mancano <b>' + eur(p.left) + '</b>: servono <b>' + eur(p.need) + ' al mese</b> per ' + p.months + (p.months === 1 ? ' mese' : ' mesi') + '.</p><span class="pill-ok">' + (onTrack ? 'In linea: risparmi in media ' + eur(Math.round(sv)) + ' al mese' : 'Ti mancano ' + eur(Math.round(p.need - Math.max(0, sv))) + ' al mese') + '</span>' : '<p><b>Obiettivo raggiunto!</b></p>') +
     '<button class="btn" ' + nav$({screen:'goal', id:g.id}) + '>Apri l\'obiettivo</button></div>';
 }
-function catBars(s, limit){
-  const ent = Object.entries(s.byCat).sort((a, b) => b[1] - a[1]);
-  if (!ent.length) return '<p class="muted small">Nessuna uscita registrata in questo mese.</p>';
-  const shown = ent.slice(0, limit || 6), rest = ent.slice(limit || 6).reduce((t, e) => t + e[1], 0), max = Math.max(ent[0][1], rest);
-  const rows = shown.map(([c, a]) => [catOf('out', c), a]); if (rest) rows.push([{id:'_', n:'Le altre', i:'dots'}, rest]);
-  return '<div class="hbars">' + rows.map(([c, a]) => '<button class="hbar" title="' + esc(c.n) + ': ' + eur2(a) + ' (' + Math.round(a / s.out * 100) + '%)"' + (c.id !== '_' ? ' ' + (viewYM <= curYM() ? dnp$('out', c.id, viewYM) : nav$({screen:'tx', cat:c.id})) : '') + '>' + (c.id === '_' ? '<span class="ic">' + ic('dots') + '</span>' : catTile('out', c)) + '<span class="t"><span>' + esc(c.n) + '</span><span class="track"><i style="width:' + (a / max * 100) + '%"></i></span></span><span class="v">' + eur(a) + '<small>' + Math.round(a / s.out * 100) + '%</small></span></button>').join('') + '</div>';
-}
 function trend(){
   const months = Array.from({length:6}, (_, i) => addMonths(viewYM, i - 5));
   const data = months.map(ym => ({ym, s:stats(ym)}));
@@ -2555,6 +2552,35 @@ function samsungPop(){ if (!samsungDim() || document.getElementById('catpop') ||
 function reviewTop(){ const pm = addMonths(curYM(), -1); if (viewYM !== curYM() || S.demo || S.reviews[pm] || S.reviewLater === pm || !monthTx(pm).length) return '';
   return '<div class="sec" style="gap:6px"><button class="readcard" ' + nav$({screen:'review'}) + '><span class="t"><b>' + ic('calendar') + ' Revisione mensile di ' + ymLabel(pm, {month:'long'}) + '</b><span>Il mese è chiuso: 15 minuti per tenere la rotta</span></span>' + ic('right') + '</button><button class="textlink small" id="rv-later" style="align-self:flex-end">Più tardi</button></div>'; }
 let AVV = '';
+/* Home, da dove arrivano e dove vanno i soldi (28/12/2026, Lorenzo: «vedo subito anche la distribuzione dei guadagni»): un cerchio per pagina. Si apre sulle entrate se le voci sono almeno due (con il solo stipendio il cerchio sarebbe sempre pieno: meglio le uscite), poi ricorda l'ultima pagina scelta.
+   I numeri sono quelli reali a oggi; se di entrate non ne è ancora arrivata nessuna si vedono quelle previste, scritte come previste */
+let HSP = null, HSS = {in:null, out:null};
+const hsPag = s => { if (!HSP) { try { const v = localStorage.getItem('b4f-soldi'); if (v === 'in' || v === 'out') HSP = v; } catch(e) {} } return HSP || (hsMix('in', s).L.length > 1 ? 'in' : 'out'); };
+function hsMix(t, s){
+  const M = {}, put = L => L.forEach(x => { if (x.t === t) M[x.c] = (M[x.c] || 0) + x.a; }), fut = viewYM > curYM(); let prev = fut;
+  put(s.L); if (fut) put(s.payP || []);
+  if (viewYM === curYM() && !Object.values(M).some(v => v > 0)) { put(monthTx(viewYM).filter(x => x.plan)); put(payPending(viewYM)); prev = true; }
+  const E = Object.entries(M).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]), T = E.reduce((a, e) => a + e[1], 0), usati = [];
+  const L = (E.length > 5 ? E.slice(0, 4) : E).map(([c, v]) => { const k = catOf(t, c); let col = catColor(t, k); if (usati.includes(col)) col = CAT_COLS.find(z => !usati.includes(z)) || col; usati.push(col); return {k:c, n:k.n, i:k.i, v, c:col}; });
+  if (E.length > 5) L.push({k:'a:' + E.slice(4).map(e => e[0]).join(','), n:'Le altre', i:'dots', v:E.slice(4).reduce((a, e) => a + e[1], 0), c:'#8a8a84'});
+  return {L, T, prev:prev && E.length > 0};
+}
+function hsSlide(t, s){
+  const M = hsMix(t, s), C = 2 * Math.PI * 46, sel = M.L.find(x => x.k === HSS[t]) || null, m = sel || M.L[0], pc = x => x.v / M.T < .01 ? '<1%' : Math.round(x.v / M.T * 100) + '%'; let a = 0;
+  if (!M.T) return '<div class="hsw" style="grid-template-columns:1fr"><p class="muted small" style="margin:0;text-align:center">' + (t === 'in' ? 'Nessuna entrata' : 'Nessuna uscita') + (viewYM > curYM() ? ' prevista' : ' registrata') + ' in questo mese.</p></div>';
+  return '<div class="hsw"><div class="hsr"><svg class="ivr" viewBox="8 8 112 112" role="img" aria-label="' + esc(M.L.map(x => x.n + ' ' + pc(x)).join(', ')) + '"><g transform="rotate(-90 64 64)" fill="none" stroke-width="19"' + (M.prev ? ' opacity=".6"' : '') + '>' + M.L.map(x => { const f = x.v / M.T * C, h = '<circle data-hs="' + esc(x.k) + '" pointer-events="stroke" cx="64" cy="64" r="46" style="stroke:' + x.c + (sel && sel !== x ? ';opacity:.25' : '') + '" stroke-dasharray="' + (M.L.length > 1 ? Math.max(.5, f - 1.5) : C).toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-a).toFixed(2) + '"/>'; a += f; return h; }).join('') + '</g></svg><div>' + ic(m.i) + '<b class="num">' + pc(m) + '</b></div></div>' +
+    '<div class="ivk">' + M.L.map(x => '<button ' + (M.prev ? nav$(x.k.startsWith('a:') ? {screen:'tx'} : {screen:'tx', cat:x.k}) : dnp$(t, x.k, viewYM)) + ' aria-label="' + esc(x.n) + ': ' + eur(Math.round(x.v)) + ', ' + pc(x) + '"><i style="background:' + x.c + '"></i><em>' + esc(x.n) + '</em><b class="num">' + eur(Math.round(x.v)) + '</b></button>').join('') + '</div></div>' +
+    (M.prev ? '<p class="small muted" style="margin:0">' + (t === 'in' ? 'Entrate previste, non ancora arrivate' : 'Uscite previste') + ': ' + eur(Math.round(M.T)) + '.</p>' : '');
+}
+const hsCard = (s, ora = hsPag(s)) => '<div class="card" id="h-soldi"><div class="io hst" role="group" aria-label="Da dove arrivano e dove vanno i soldi">' + [['in', 'Entrate', IN_COL, s.inc], ['out', 'Uscite', OUT_COL, s.out]].map(x => '<button data-hp="' + x[0] + '" aria-pressed="' + (ora === x[0]) + '"><span class="label">' + x[1] + '</span><b style="color:' + scrC(x[2]) + '">' + eur(x[3]) + '</b></button>').join('') + '</div><div class="carousel" id="hs-c">' + ['in', 'out'].map(t => '<div class="slide" data-ht="' + t + '">' + hsSlide(t, s) + '</div>').join('') + '</div></div>';
+function bindHs(s){
+  const c = document.getElementById('hs-c'), tab = [...view.querySelectorAll('[data-hp]')], vai = (t, m) => { const e = c.querySelector('[data-ht="' + t + '"]'); c.scrollTo({left:e.offsetLeft - c.children[0].offsetLeft, behavior:m}); };
+  let ora = hsPag(s); const segna = t => { if (t !== ora) { ora = HSP = t; try { localStorage.setItem('b4f-soldi', t); } catch(e) {} } tab.forEach(b => b.setAttribute('aria-pressed', b.dataset.hp === t)); };
+  if (ora === 'out') vai('out', 'instant');
+  c.addEventListener('scroll', () => { if (c.clientWidth) segna(c.scrollLeft > c.clientWidth / 2 ? 'out' : 'in'); }, {passive:true});
+  tab.forEach(b => b.onclick = () => vai(b.dataset.hp, 'smooth'));
+  c.addEventListener('click', e => { const x = e.target.closest('[data-hs]'); if (!x) return; const l = x.closest('.slide'), t = l.dataset.ht; HSS[t] = HSS[t] === x.dataset.hs ? null : x.dataset.hs; l.innerHTML = hsSlide(t, s); });
+}
 function renderHome(){
   if (!S.setup) return nav({screen:'welcome'});
   const s = viewYM > curYM() ? fcStats(viewYM) : stats(viewYM), mv = nextMove(), ins = insights(viewYM);
@@ -2565,13 +2591,12 @@ function renderHome(){
   const MOSSA = '<div class="sec" id="h-mossa" style="gap:8px"><span class="label">La tua prossima mossa</span><button class="mossa" ' + nav$(mv.go) + '><span><b>' + mv.t + '</b><span class="muted small">' + mv.d + '</span></span>' + ic('right') + '</button>' +
     (sp.length ? '<span class="small"><b>Sul conto hai ' + eur(sp.reduce((t, x) => t + x.v, 0)) + ' oltre la soglia di liquidità che hai scelto.</b></span><details class="histbox"><summary>Un esempio di ripartizione</summary><div class="sec" style="gap:6px"><span class="small">Segue l\'ordine dei 4 pilastri:</span><div class="split small">' + sp.map(x => '<div><span><i class="dot" style="background:' + destColor(x.k) + '"></i>' + esc(x.label) + '</span><b>' + eur(x.v) + '</b></div>').join('') + '</div><p class="small muted">Decidi tu se e come spostarli. Se lo fai in banca, registralo qui.</p><div class="row"><button class="btn ghost sm" ' + nav$({screen:'add', type:'xfer'}) + '>Registra un trasferimento</button><button class="textlink" id="sp-go">Registra questo esempio</button></div></div></details>' : '') + '</div>';
   view.innerHTML = '<div class="sec" style="gap:20px">' + demoBar() + monthNav() + (AVV === 'rev' ? reviewTop() : '') + rateHero(s) + (AVV === 'rec' ? oldRecNotice() : AVV === 'bk' ? backupNotice() : '') +
-    '<div class="card" id="h-soldi"><span class="label">Dove vanno i tuoi soldi</span><div class="catscroll">' + catBars(s, 3) + '</div><button class="textlink small" data-allout style="align-self:flex-start">Vedi tutte le uscite del mese</button></div>' +
-    goalsCarousel() + wbCard() + coachHTML(MOSSA) +
+    hsCard(s) + goalsCarousel() + coachHTML(MOSSA) +
     '<div class="sec" id="h-oggi" style="gap:12px"><span class="label">Oggi</span>' + todayList() + '</div></div>';
   bindMonth(); bindDemo(); bindOldRec(); bindBackupNotice();
   S.since = S.since || today(); if (viewYM === curYM()) setTimeout(() => { if (R.screen === 'home' && payAsk()) POPD = true; }, 900);
   const rl = document.getElementById('rv-later'); if (rl) rl.onclick = () => { S.reviewLater = addMonths(curYM(), -1); save(); renderHome(); };
-  view.querySelectorAll('.catscroll .hbar:not([data-dnp]), [data-allout]').forEach(b => { b.removeAttribute('data-nav'); b.onclick = () => { txFilter = 'out'; nav({screen:'tx'}); }; });
+  bindHs(s);
   const spg = document.getElementById('sp-go'); if (spg) spg.onclick = () => { sp.forEach(x => transfer('liq', x.k, x.v)); save(); toast('Fatto: soldi spostati nei pilastri'); renderHome(); };
 }
 
@@ -4703,9 +4728,10 @@ function wbIndex(){
   return {score, parts, needQ:!W[curYM()] || !W[curYM()].q || !W[curYM()].q.every(Boolean)};
 }
 function wbBand(x){ return x >= 80 ? ['#22A45D', 'Solido'] : x >= 60 ? ['#e3a008', 'Buono'] : x >= 40 ? ['#d95926', 'In costruzione'] : ['#E5484D', 'Fragile']; }
-function wbCard(){
-  const w = wbIndex(), b = wbBand(w.score);
-  return '<button class="readcard wbcard" ' + nav$({screen:'wbi'}) + '><span class="t"><span class="label">Benessere finanziario</span><b><span class="wbnum" style="color:' + scrC(b[0]) + '">' + w.score + '</span><span class="muted" style="font-weight:600">/100 · ' + b[1] + '</span></b><span class="wbbar"><i style="width:' + w.score + '%;background:' + b[0] + '"></i></span>' + (w.needQ ? '<span>3 domande di questo mese ti aspettano</span>' : '') + '</span>' + ic('right') + '</button>';
+/* benessere finanziario in Home: un cerchietto sotto la coccarda (28/12/2026, idea di Lorenzo), prima era una scheda. Il puntino giallo = le domande del mese aspettano */
+function wbRing(){
+  const w = wbIndex(), b = wbBand(w.score), C = 2 * Math.PI * 18;
+  return '<button class="hwb" id="h-wb" ' + nav$({screen:'wbi'}) + ' aria-label="Benessere finanziario: ' + w.score + ' su 100, ' + b[1] + (w.needQ ? '. 3 domande di questo mese ti aspettano' : '') + '"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5"><circle cx="24" cy="24" r="18" stroke="var(--soft2)"/><circle cx="24" cy="24" r="18" stroke="' + b[0] + '" stroke-linecap="round" stroke-dasharray="' + (C * w.score / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 24 24)"' + (w.score ? '' : ' opacity="0"') + '/></g><text x="24" y="' + (w.score > 99 ? 28 : 29) + '" text-anchor="middle" font-size="' + (w.score > 99 ? 12 : 15) + '" fill="var(--fg)">' + w.score + '</text>' + (w.needQ ? '<circle cx="40" cy="8" r="6" fill="var(--yellow)" stroke="var(--soft)" stroke-width="2"/>' : '') + '</svg></button>';
 }
 function renderWbi(){
   S.wbi = S.wbi || {};
@@ -6139,7 +6165,6 @@ const INFO = [
   ['Il tuo obiettivo', 'Il colore dice se, al ritmo degli ultimi 3 mesi, arrivi entro la scadenza. Tocca E se…? per vedere cosa cambia con qualche euro in più.'],
   ['La tua prossima mossa', 'Un\'azione concreta scelta guardando i tuoi numeri di questo mese. Sei tu a decidere se e quando farla.'],
   ['Oggi', 'Le piccole cose della giornata: palestra, domanda del giorno, spese da registrare, passi, respirazione e scadenze vicine.'],
-  ['Dove vanno i tuoi soldi', 'Le uscite del mese divise per categoria. Tocca una categoria per vedere i movimenti.'],
   ['Patrimonio nei pilastri', 'La somma dei saldi dei 4 pilastri. Immobili e debiti restano fuori: li trovi in «Tutto il patrimonio». Tocca una colonna per lo storico.'],
   ['Patrimonio nei 4 pilastri', 'La somma dei saldi dei 4 pilastri a fine periodo. Scorri il riquadro per vederla in cerchio.'],
   ['Riepilogo', 'Entrate, uscite e risparmio del periodo. Scorri il riquadro per vedere il cerchio: quanto delle entrate è andato in spese e quanto è rimasto.'],

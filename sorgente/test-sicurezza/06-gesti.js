@@ -39,9 +39,9 @@ const {BASE, ok, fine} = require('./comune');
   z = await p.evaluate(() => ({y:Math.round(scrollY), s:document.querySelector('.dnpin').scrollTop, r:+(document.querySelector('#dnpop .drot').dataset.r || 0)}));
   ok('nella finestra il cerchio gira senza muovere quello che c\'è sotto', z.y === a.y && z.s === a.s && z.r !== 0, JSON.stringify([a, z]));
   await p.evaluate(() => document.getElementById('dnpop').remove());
-  // barra di una categoria in Home → finestra veloce
+  // voce di una categoria in Home → finestra veloce
   await p.evaluate(() => nav({screen:'home'})); await p.waitForTimeout(600); await p.evaluate(() => document.querySelectorAll('.psheet').forEach(x => x.remove()));
-  const bar = await p.$('.catscroll .hbar[data-dnp]'); await bar.scrollIntoViewIfNeeded(); await bar.click(); await p.waitForTimeout(500);
+  const bar = await p.$('#h-soldi [data-dnp]'); await bar.scrollIntoViewIfNeeded(); await bar.click(); await p.waitForTimeout(500);
   ok('Home: toccando una categoria si apre la finestra veloce', await p.evaluate(() => !!document.getElementById('dnpop')));
   await p.evaluate(() => document.getElementById('dnpop').remove());
   // fumetti delle novità: tester con novità non viste sì, nuova installazione no

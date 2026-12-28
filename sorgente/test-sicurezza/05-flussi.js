@@ -105,12 +105,13 @@ const {OUT, ok, fine, apri, demo, fs} = require('./comune');
   await p.evaluate(() => nav({screen:'home'})); await p.waitForTimeout(400);
   ok('tasso: in Home la scala dei gradini e il prossimo gradino', await p.evaluate(() => !!document.querySelector('.hero .slbl') && (!(Math.max(fcStats(curYM()).inc, stats(curYM()).inc) > 0) || !!document.getElementById('stepn'))), await p.evaluate(() => (document.querySelector('.hero') || {}).innerText));
   // previsione con un'entrata ricorrente (senza «Il mio stipendio»): in Statistiche le barre a righe, e «Stipendio in arrivo» invece del rosso
-  const fcT = await p.evaluate(() => { const bk = JSON.stringify({tx:S.tx, rec:S.rec, pays:S.pays}); const oc = S.tx.find(x => x.t === 'out').c;
+  // il giorno è fissato al 10 del mese: lo stipendio del 28 deve ancora arrivare anche quando le prove girano a fine mese
+  const fcT = await p.evaluate(() => { const D0 = Date, n0 = new D0(), qui = new D0(n0.getFullYear(), n0.getMonth(), 10, 12).getTime(); window.Date = class extends D0 { constructor(...a){ if (a.length) super(...a); else super(qui); } static now(){ return qui; } }; const bk = JSON.stringify({tx:S.tx, rec:S.rec, pays:S.pays}); const oc = S.tx.find(x => x.t === 'out').c;
     S.pays = []; S.tx = S.tx.filter(x => ymOf(x.d) !== curYM()); S.tx.push({id:'fcx1', t:'in', a:100, c:'altro_in', d:today(), n:'x'}, {id:'fcx2', t:'out', a:600, c:oc, d:today(), n:'x'});
     S.rec = S.rec.filter(r => r.t !== 'in').concat({id:'fcxr', t:'in', a:3000, c:'stipendio', day:28, n:'Stipendio', from:dayOffset(today(), -60)});
     const f = fcNow(curYM()), b = f ? bandNow(stats(curYM()), f) : null; nav({screen:'stats'});
     const v = document.getElementById('view'), r = {f:!!f && f.inc > 1000, l:b && b.l, bars:!!v.querySelector('.fctrack'), pill:/Stipendio in arrivo/.test(v.innerText)};
-    const o = JSON.parse(bk); S.tx = o.tx; S.rec = o.rec; S.pays = o.pays; save(); return r; });
+    const o = JSON.parse(bk); S.tx = o.tx; S.rec = o.rec; S.pays = o.pays; window.Date = D0; save(); return r; });
   ok('previsione con i movimenti programmati anche in Statistiche, «Stipendio in arrivo» al posto del rosso', fcT.f && fcT.l === 'Stipendio in arrivo' && fcT.bars && fcT.pill, JSON.stringify(fcT));
 
   // 4. tutte le schermate si aprono senza errori

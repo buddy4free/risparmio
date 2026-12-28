@@ -10,7 +10,7 @@ const V = {
   'home-risparmio':[{screen:'home'}, null, '.hero'], 'home-spese':[{screen:'home'}, null, '#h-soldi'], 'home-coach':[{screen:'home'}, null, '.coach'],
   'movimenti':[{screen:'tx'}, null, 540], 'ricorrenti':[{screen:'rec'}, null, H, 'Ogni mese, in media'], 'scadenze':[{screen:'dues'}, null, H], 'garanzie':[{screen:'gar'}, null, H],
   'statistiche':[{screen:'stats'}, null, 560], 'analisi':[{screen:'an'}, null, H], 'confronta':[{screen:'cmp'}, null, 560], 'revisione':[{screen:'review'}, null, H],
-  'pilastri':[{screen:'pillars'}, null, 560], 'investimenti':[{screen:'pillar', id:'inv'}, null, 500], 'obiettivo':[{screen:'goal'}, null, 480, 'Viaggio · entro'], 'ese':[{screen:'whatif'}, null, H],
+  'pilastri':[{screen:'pillars'}, null, 560], 'investimenti':[{screen:'pillar', id:'inv'}, null, 530], 'obiettivo':[{screen:'goal'}, null, 480, 'Viaggio · entro'], 'ese':[{screen:'whatif'}, null, H],
   'futuro':[{screen:'futuro', v:'manca'}, null, H], 'finanziamenti':[{screen:'debts', sim:1}, null, H, '=Conosci il TAEG'], 'palestra':[{screen:'gym'}, null, H], 'impara':[{screen:'learn'}, null, H], 'benessere':[{screen:'well'}, null, H],
   'importa':[{screen:'import'}, null, 414], 'impostazioni':[{screen:'settings', sec:'sicurezza'}, null, H]
 };

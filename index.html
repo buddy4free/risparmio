@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612280909">
+<meta name="b4f-build" content="202612280915">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+4wrg5nEZmC+99l2lMFaEa7zGojwFDqAo102vAg7f0w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WPBIaa/eqTi6IPEU71pBBabZUfPhxOlCzlnbdKPPM94='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -3218,7 +3218,7 @@ function targetBox(k){
     (custom ? '' : '<div class="row small"><span class="muted">Quanti mesi coprire?</span>' + opts.map(m => '<button class="chip" data-tm="' + k + ':' + m + '" style="' + (months === m ? 'background:var(--yellow);color:#000' : '') + '">' + m + '</button>').join('') + '<button class="chip" data-tmo="' + k + '" style="' + (!opts.includes(months) ? 'background:var(--yellow);color:#000' : '') + '">' + (!opts.includes(months) ? String(Math.round(months * 10) / 10).replace('.', ',') : 'Altro') + '</button><button class="textlink" data-tgt-own="' + k + '">Scegli tu la cifra</button></div>') +
     '<div id="tgt-' + k + '"></div></div>';
 }
-function renderPillars(){
+function renderPillars(){ PILID = null;
   const total = PILLARS.reduce((t, p) => t + pilBalance(p.id), 0);
   view.innerHTML = '<div class="sec" style="gap:22px">' + demoBar() + '<div class="intro"><div class="spread"><h2>I 4 pilastri</h2><button class="btn sm" ' + nav$({screen:'add', xfer:true}) + '>' + ic('repeat') + 'Sposta soldi</button></div><p class="muted">Si riempiono in ordine: prima la liquidità, poi il fondo di emergenza, poi il salvadanaio degli obiettivi, poi gli investimenti.</p></div>' +
     '<div class="txlinks pilx"><button ' + nav$({screen:'sim'}) + '>' + ic('chart') + '<span class="t"><b>Simulatore</b></span></button><button class="debtcard" ' + nav$({screen:'debts'}) + '>' + ic('bank') + '<span class="t"><b>Debiti</b></span></button></div>' +
@@ -3342,7 +3342,8 @@ function invPer(m0, m1){ const a = invPaidAt(m0), b = invPaidAt(m1); if (a === n
 const invYear = () => { const M = perMesi({k:'y'}, invFirst()).M; return invPer(M[0], M[M.length - 1]); };
 const pcTxt = r => r === null ? '—' : (r >= 0 ? '+' : '−') + Math.abs(r).toFixed(1).replace('.', ',') + '%';
 /* la veste dei pilastri (28/12/2026, Lorenzo): in alto un riquadro che riassume, con il periodo da toccare; poi solo grafici; il resto chiuso. Il periodo è uno per tutta la pagina */
-let IVP = {k:'1'}, IVG = null;
+let IVP = {k:'y'}, IVG = null;
+const nf0 = v => String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+$)/g, '.');
 const pilFirst = id => pillarMoves(id).map(m => ymOf(m.d)).sort()[0] || curYM(), invFirst = () => pilFirst('inv');
 function pilSerie(id, M){ const mv = pillarMoves(id).slice().sort((a, b) => a.d.localeCompare(b.d)); let i = 0, v = pilBalance(id) - mv.reduce((t, m) => t + m.a, 0);
   return M.map(ym => { while (i < mv.length && ymOf(mv[i].d) <= ym) v += mv[i++].a; return {ym, v:ym === curYM() ? pilBalance(id) : v, p:id === 'inv' ? invPaidAt(ym) : null}; }); }
@@ -3363,10 +3364,10 @@ function pilCifre(id, PR, L){ const n = L.length, m0 = PR.da, m1 = L[n - 1].ym, 
 function pilSpark(L, c){ const n = L.length, hi = Math.max(...L.map(x => x.v)), lo = Math.min(...L.map(x => x.v)), P = L.map((x, i) => (3 + i / (n - 1) * 82).toFixed(1) + ',' + (hi - lo < 1 ? 28 : 46 - (x.v - lo) / (hi - lo) * 38).toFixed(1));
   return '<button class="ivs" id="iv-pk" aria-haspopup="dialog" aria-label="Periodo: ' + perCorto(IVP) + '. Tocca per cambiarlo"><svg viewBox="0 0 92 52" aria-hidden="true"><polygon points="' + P.join(' ') + ' 85,52 3,52" fill="' + c + '" opacity=".18"/><polyline points="' + P.join(' ') + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="85" cy="' + P[n - 1].split(',')[1] + '" r="4" fill="' + c + '"/></svg><span>' + perCorto(IVP) + ic('right') + '</span></button>'; }
 function pilTrend(p){ const id = p.id; if (!pillarMoves(id).length) return ''; const PR = perMesi(IVP, pilFirst(id)), L = pilSerie(id, PR.M), n = L.length, lungo = n > 14, vm = Math.max(1, ...L.map(x => x.v)), t = id !== 'inv' && pilTarget(id) > 0 && pilTarget(id) <= vm * 2.5 ? pilTarget(id) : 0;
-  const all = L.flatMap(x => x.p === null ? [x.v] : [x.v, x.p]).concat(t || []), hi = Math.max(1, ...all), lo0 = Math.min(...all), lo = lo0 < 0 ? lo0 : hi - lo0 > hi * .5 ? 0 : Math.max(0, lo0 - (hi - lo0) * .3), X = i => 34 + i / (n - 1) * 260, H = v => 96 - (v - lo) / (hi - lo || 1) * 86, pts = f => L.map((x, i) => f(x) === null ? null : X(i).toFixed(1) + ',' + H(f(x)).toFixed(1)).filter(Boolean).join(' '), pp = pts(x => x.p); IVG = {L, X, H, n};
+  const all = L.flatMap(x => x.p === null ? [x.v] : [x.v, x.p]).concat(t || []), hi = Math.max(1, ...all), lo0 = Math.min(...all), lo = lo0 < 0 ? lo0 : hi - lo0 > hi * .5 || hi - lo0 < 1 ? 0 : Math.max(0, lo0 - (hi - lo0) * .3), X = i => 34 + i / (n - 1) * 260, H = v => 96 - (v - lo) / (hi - lo || 1) * 86, pts = f => L.map((x, i) => f(x) === null ? null : X(i).toFixed(1) + ',' + H(f(x)).toFixed(1)).filter(Boolean).join(' '), pp = pts(x => x.p); IVG = {L, X, H, n};
   const lab = [...new Set([0, .33, .67, 1].map(k => Math.round(k * (n - 1))))], z = H(Math.max(lo, 0)).toFixed(1);
   return '<div class="card" id="iv-tr"><div class="ivhd"><b>Nel tempo</b>' + perRow(IVP, 'iv-per') + '</div><p class="small muted grrd" id="iv-rd">' + (q => q[0].toUpperCase() + q.slice(1))(perNome(IVP, PR)) + ': <span class="num">' + eur(Math.round(L[0].v)) + ' → ' + eur(Math.round(L[n - 1].v)) + '</span></p>' +
-    '<svg id="iv-sv" viewBox="0 0 300 112" role="img" aria-label="' + p.short + ' nel tempo">' + [0, .5, 1].map(k => { const v = lo + (hi - lo) * k, y = H(v).toFixed(1); return '<line x1="34" x2="296" y1="' + y + '" y2="' + y + '" stroke="var(--line)" stroke-width=".7"/><text x="30" y="' + (+y + 3) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + (v < 0 ? '−' : '') + invK(Math.abs(v), hi - lo < 6000 || (hi >= 1e6 && hi - lo < 6e5)) + '</text>'; }).join('') +
+    '<svg id="iv-sv" viewBox="0 0 300 112" role="img" aria-label="' + p.short + ' nel tempo">' + [0, .5, 1].map(k => { const v = lo + (hi - lo) * k, y = H(v).toFixed(1); return '<line x1="34" x2="296" y1="' + y + '" y2="' + y + '" stroke="var(--line)" stroke-width=".7"/><text x="30" y="' + (+y + 3) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + (v < 0 ? '−' : '') + (hi - lo < 400 && hi >= 1e3 && hi < 1e4 && !S.hide ? nf0(v) : invK(Math.abs(v), hi - lo < 6000 || (hi >= 1e6 && hi - lo < 6e5))) + '</text>'; }).join('') +
     '<polygon points="' + pts(x => x.v) + ' ' + X(n - 1).toFixed(1) + ',' + z + ' 34,' + z + '" fill="' + p.c + '" opacity=".2"/>' + (pp ? '<polyline points="' + pp + '" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>' : '') + (t ? '<line x1="34" x2="296" y1="' + H(t).toFixed(1) + '" y2="' + H(t).toFixed(1) + '" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>' : '') + '<polyline points="' + pts(x => x.v) + '" fill="none" stroke="' + p.c + '" stroke-width="2.6" stroke-linejoin="round"/>' +
     lab.map((i, j) => '<text x="' + X(i).toFixed(1) + '" y="109" text-anchor="' + (!j ? 'start' : j === lab.length - 1 ? 'end' : 'middle') + '" font-size="10" fill="var(--muted)">' + ymLabel(L[i].ym, lungo ? {month:'short', year:'2-digit'} : {month:'short'}) + '</text>').join('') + '<g id="iv-ln" style="display:none"><line y1="8" y2="96" stroke="var(--fg)" stroke-width="1"/><circle r="4" fill="' + p.c + '" stroke="var(--fg)"/></g></svg>' +
     (pp || t ? '<div class="ivl"><span><i style="background:' + p.c + '"></i>' + (pp ? 'Valore' : 'Saldo') + '</span><span><i class="ivdash"></i>' + (pp ? 'Messo da te' : 'Obiettivo ' + eur(t)) + '</span></div>' : '') + '</div>'; }
@@ -3444,7 +3445,7 @@ function invDivPop(){ const L = invDiv(), U = []; if (L) for (let i = 0, m = cur
 /* uguale per tutti e quattro: saldo e strada fatta, pulsanti, grafico; poi obiettivi, ultimi movimenti e, chiuse in fondo, le cose che si toccano una volta ogni tanto */
 let PILD = {}, PILM = false, PILID = null;
 function renderPillar(){
-  if (PILID !== R.id) { IVS = null; PILD = {}; PILM = false; PILID = R.id; } if (R.hist) PILD.st = 1;
+  if (PILID !== R.id) { IVP = {k:'y'}; IVS = null; PILD = {}; PILM = false; PILID = R.id; } if (R.hist) PILD.st = 1;
   const p = PILLARS.find(x => x.id === R.id); if (!p) return nav({screen:'pillars'});
   const moves = pillarMoves(p.id).slice().sort((a, b) => a.d.localeCompare(b.d));
   const mv = moves.filter(m => !m.hk).reverse(), vis = PILM ? mv : mv.slice(0, 5);

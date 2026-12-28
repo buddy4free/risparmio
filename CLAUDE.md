@@ -9,7 +9,7 @@ Prima di qualsiasi modifica sostanziale (dati salvati, calcoli, struttura delle 
 2. Le modifiche devono restare **compatibili con i dati già salvati** e con i backup vecchi (niente perdita o reinterpretazione silenziosa dei dati).
 3. Se cambia qualcosa che i tester notano, proporre un breve messaggio da mandare loro.
 4. Le modifiche al pacchetto Android (icona, browser, nome) richiedono una nuova versione sul Play Store: raggrupparle (vedi `store/ANDROID.md`).
-5. Prima di pubblicare: test di sicurezza (`sh sorgente/test-sicurezza/esegui.sh`) e prova del flusso toccato.
+5. Prima di pubblicare: test di sicurezza (`sh sorgente/test-sicurezza/esegui.sh`) e prova del flusso toccato. Le prove girano sempre con la data del 16/12/2026 (`comune.js`): con quella vera fallivano a fine mese e a capodanno. Per un altro giorno `B4F_GIORNO=2027-01-01 node <prova>`: utile per ciò che dipende dal calendario.
 
 ## Regola di Lorenzo (22/11/2026)
 - Non compilare MAI versioni Android se Lorenzo non lo chiede esplicitamente ("compila"). Alle domande si risponde e basta, senza avviare lavori non richiesti.

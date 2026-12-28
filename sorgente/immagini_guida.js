@@ -7,7 +7,7 @@ const H = 870 / 600 * 360; // altezza normale di un'immagine, in punti
 const V = {
   'aggiungi':[{screen:'home'}, async p => { await p.click('#fab'); await p.waitForTimeout(450); }, 'pagina'],
   'categorie-scelta':[{screen:'home'}, async p => { await p.click('#fab'); await p.waitForTimeout(250); await p.click('[data-dial="out"]'); await p.waitForTimeout(350); }, 505],
-  'home-risparmio':[{screen:'home'}, null, '.hero'], 'home-spese':[{screen:'home'}, null, '#h-soldi'], 'home-coach':[{screen:'home'}, null, '.coach'],
+  'home-risparmio':[{screen:'home'}, null, '.hero'], 'home-spese':[{screen:'home'}, null, '#h-soldi'], 'home-coach':[{screen:'home'}, async p => { await p.evaluate(() => { document.getElementById('h-det').open = true; }); await p.waitForTimeout(150); }, '.coach'],
   'movimenti':[{screen:'tx'}, null, 540], 'ricorrenti':[{screen:'rec'}, null, H, 'Ogni mese, in media'], 'scadenze':[{screen:'dues'}, null, H], 'garanzie':[{screen:'gar'}, null, H],
   'statistiche':[{screen:'stats'}, null, 560], 'analisi':[{screen:'an'}, null, H], 'confronta':[{screen:'cmp'}, null, 560], 'revisione':[{screen:'review'}, null, H],
   'pilastri':[{screen:'pillars'}, async p => { await p.evaluate(() => { const d = S.debts; S.debts = []; nav({screen:'pillars'}); S.debts = d; }); await p.waitForTimeout(200); }, 560], 'investimenti':[{screen:'pillar', id:'inv'}, null, 530], 'obiettivo':[{screen:'goal'}, null, 480, 'Viaggio · entro'], 'ese':[{screen:'whatif'}, null, H],

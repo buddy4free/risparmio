@@ -1289,6 +1289,12 @@ function sane(d){ const F0 = Object.assign(freshState(), {debts:[], dues:[], gar
   if (d.mis) { if (!ISOBJ(d.mis.active)) d.mis.active = {}; if (!Array.isArray(d.mis.done)) d.mis.done = []; } if (d.gym && !Array.isArray(d.gym.log)) d.gym.log = [];
   ['newsSeen', 'discX', 'catDel', 'subDel'].forEach(k => { if (k in d && !Array.isArray(d[k])) delete d[k]; });
   return d; }
+/* quello che serve a migrate() sta qui sopra: all'avvio parte subito e più in basso non sarebbe ancora pronto (si fermava a metà, corretto il 28/12/2026) */
+let MIGE = '';
+const ISDAY = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v + 'T12:00:00'));
+const INVT = [['etf', 'ETF', '#9085e9', 'chart'], ['azi', 'Azioni', '#3987e5', 'bag'], ['obb', 'Obbligazioni', '#d95926', 'bank'], ['fon', 'Fondo', '#199e70', 'coins'], ['pens', 'Fondo pensione', '#d55181', 'umbrella'], ['cri', 'Cripto', '#0b93a3', 'bolt'], ['oro', 'Oro', '#c98500', 'star'], ['alt', 'Altro', '#7d7a70', 'dots']];
+const invT = t => INVT.find(x => x[0] === t) || INVT[7], r2 = n => Math.round(n * 100) / 100;
+const FU_END = 95, futFin = () => S.fut && S.fut.fin || FU_END, FU_SC = {pt:{n:'Part-time', i:-350}, casa:{n:'Comprare casa', pz:180000, an:36000, yy:25, ts:3.5, sc:10000, af:null, o:50, vn:0}, figlio:{n:'Un figlio', o:400, y:20}, auto:{n:'Auto a rate', o:230, y:5}, lav:{n:'Lavoro nuovo', i:200}, citta:{n:'Fuori città', o:-200, u:3000}};
 function migrate(){
   ['in','out'].forEach(t => { const D = t === 'in' ? DEF_IN : DEF_OUT; const cd = S.catDel || [], sd = S.subDel || []; D.forEach(d => { if (cd.includes(t + ':' + d.id)) return; const c = S.cats[t].find(x => x.id === d.id); if (!c) S.cats[t].push(t === 'out' ? {...d, subs:d.subs.filter(sb => !sd.includes(t + ':' + d.id + ':' + sb))} : {...d}); else { if (d.g && !c.gx) c.g = d.g; if (d.disc && !c.gx) c.disc = true; if (d.subs) d.subs.forEach(sb => { c.subs = c.subs || []; if (!c.subs.includes(sb) && !sd.includes(t + ':' + d.id + ':' + sb)) c.subs.push(sb); }); } }); });
   S.cats.out.forEach(c => { if (!c.g) c.g = c.id === 'famiglia' ? 'famiglia' : c.id === 'finanza' ? 'finanza' : 'altro'; });
@@ -1306,7 +1312,7 @@ function migrate(){
     const pp = (Array.isArray(S.pays) ? S.pays : []).filter(P => P && typeof P === 'object' && +P.net > 0).slice(0, 6).map(payNorm); S.pays = pp; } catch(e) { if (!Array.isArray(S.pays)) S.pays = []; /* in caso di errore non si cancella mai niente */ }
   try { if (S.tagDefs !== undefined) S.tagDefs = (Array.isArray(S.tagDefs) ? S.tagDefs : []).filter(d => d && typeof d.n === 'string' && d.n.trim()).slice(0, 200).map(d => { const o = {n:d.n.trim().slice(0, 40)}; if (/^\d{4}-\d{2}-\d{2}$/.test(d.from || '')) o.from = d.from; if (/^\d{4}-\d{2}-\d{2}$/.test(d.to || '')) o.to = d.to; return o; }); } catch(e) {}
 }
-try { const raw = localStorage.getItem(LS_KEY); if (raw) { S = Object.assign(freshState(), sane(clean(JSON.parse(raw)))); migrate(); } } catch(e) {}
+try { const raw = localStorage.getItem(LS_KEY); if (raw) { S = Object.assign(freshState(), sane(clean(JSON.parse(raw)))); migrate(); } } catch(e) { MIGE = e.message; }
 let R = S.setup ? {screen:'home'} : {screen:'welcome'};
 try { if (!localStorage.getItem('b4f-first')) localStorage.setItem('b4f-first', new Date().toISOString()); localStorage.setItem('b4f-opens', String(+(localStorage.getItem('b4f-opens') || 0) + 1)); } catch(e) {}
 /* riaprendo l'app torni dove eri (entro 2 ore) */
@@ -3275,8 +3281,6 @@ function invBox(){
 /* ---------- cosa c'è negli investimenti (facoltativo): S.invs = [{id, t tipo, n nome, v valore, p messo (o null)}].
    Il saldo del pilastro resta quello di sempre e comanda lui: qui si dice solo come si divide. S.invR = la parte che l'utente ha lasciato non divisa;
    quello che si aggiunge dopo (versamenti, ricorrenti) è «nuovo» finché non si aggiornano i valori. Nessun prezzo preso da fuori, nessun giudizio. ---------- */
-const INVT = [['etf', 'ETF', '#9085e9', 'chart'], ['azi', 'Azioni', '#3987e5', 'bag'], ['obb', 'Obbligazioni', '#d95926', 'bank'], ['fon', 'Fondo', '#199e70', 'coins'], ['pens', 'Fondo pensione', '#d55181', 'umbrella'], ['cri', 'Cripto', '#0b93a3', 'bolt'], ['oro', 'Oro', '#c98500', 'star'], ['alt', 'Altro', '#7d7a70', 'dots']];
-const invT = t => INVT.find(x => x[0] === t) || INVT[7], r2 = n => Math.round(n * 100) / 100;
 function invSane(L){ const N = x => Number.isFinite(+x) ? r2(+x) : 0; return (Array.isArray(L) ? L : []).filter(x => x && typeof x === 'object' && typeof x.id === 'string').slice(0, 60).map(x => ({id:x.id.slice(0, 40), t:invT(x.t)[0], n:String(x.n || invT(x.t)[1]).slice(0, 40), v:Math.max(0, N(x.v)), p:x.p === null || x.p === undefined ? null : N(x.p), ...(N(x.m) > 0 ? {m:N(x.m)} : {})})); }
 const invSum = () => r2(S.invs.reduce((t, x) => t + x.v, 0)), invRest = () => { const d = r2(pilBalance('inv') - invSum()); return Math.abs(d) < .5 ? 0 : d; };
 /* soldi entrati o usciti dopo l'ultima divisione e non ancora assegnati */
@@ -4227,7 +4231,6 @@ function renderSim(){
 }
 
 /* ---------- il tuo futuro: quanto manca per smettere di lavorare, cambiare vita, senza stipendio. Tutto in euro di oggi; S.fut tiene solo età, pensione e ipotesi ---------- */
-const FU_END = 95, futFin = () => S.fut && S.fut.fin || FU_END, FU_SC = {pt:{n:'Part-time', i:-350}, casa:{n:'Comprare casa', pz:180000, an:36000, yy:25, ts:3.5, sc:10000, af:null, o:50, vn:0}, figlio:{n:'Un figlio', o:400, y:20}, auto:{n:'Auto a rate', o:230, y:5}, lav:{n:'Lavoro nuovo', i:200}, citta:{n:'Fuori città', o:-200, u:3000}};
 const FU_INF = 2; /* inflazione usata per le rate fisse, che in euro di oggi pesano un po' meno ogni anno */
 const FU_LIM = {nato:[1930, 2015], pa:[60, 75], st:[14, 50], nasM:[0, 24]};
 function futSane(f){ f = f && typeof f === 'object' && !Array.isArray(f) ? f : {}; const n = (k, a, b, d) => typeof f[k] === 'number' && isFinite(f[k]) ? Math.min(b, Math.max(a, f[k])) : d, sc = {}, c = f.sc && typeof f.sc === 'object' ? f.sc : {};
@@ -4376,7 +4379,6 @@ const upcomingDues = () => (S.dues || []).filter(d => dueDays(d) <= 30).sort((a,
 function dueCal(d){ const r = dayOffset(d.date, -30) < today() ? dayOffset(today(), 1) : dayOffset(d.date, -30), x = r.replace(/-/g, '');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Buddy4Free: scade ' + d.n) + '&details=' + encodeURIComponent('Il ' + dshort(d.date) + ' scade ' + d.n + ' (' + eur2(d.a) + '). In Buddy4Free Risparmio trovi quanto costa all\'anno.') + '&dates=' + x + '/' + dayOffset(r, 1).replace(/-/g, ''); }
 /* ---------- garanzie e resi: S.gar, un elenco a parte. tx = movimento collegato (facoltativo); rk/gk = scelta (giorni o anni, 'x' = data a mano), res/gar = date ---------- */
-const ISDAY = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v + 'T12:00:00'));
 function garSane(L){ return (Array.isArray(L) ? L : []).filter(g => g && typeof g === 'object' && !Array.isArray(g) && typeof g.id === 'string').map(g => ({id:g.id.slice(0, 40), tx:typeof g.tx === 'string' ? g.tx : '', n:String(g.n || 'Acquisto').slice(0, 60), a:+g.a > 0 ? +g.a : 0, d:ISDAY(g.d) ? g.d : today(),
   rk:['14', '30', 'x'].includes(g.rk) ? g.rk : '', res:ISDAY(g.res) ? g.res : '', gk:['2', '3', 'x'].includes(g.gk) ? g.gk : '', gar:ISDAY(g.gar) ? g.gar : '', dove:String(g.dove || '').slice(0, 60)})); }
 const dlong = d => dtf({day:'numeric', month:'short', year:'numeric'}, new Date(d + 'T12:00:00'));

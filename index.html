@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612281837">
+<meta name="b4f-build" content="202612281839">
 <meta name="color-scheme" content="dark only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-av2uFZK5cdj+8o8SloMH6P5nswIwhXrZ49o004mrju4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0TtbM4VwQqhcNDDUa7eZdggSB0LlsJ3T8d1s2ZHb7W8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <meta name="description" content="Buddy4Free Risparmio: traccia entrate e uscite, riempi i 4 pilastri e raggiungi i tuoi obiettivi. Gratuita, senza pubblicità.">
@@ -3740,20 +3740,20 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const [t, k, a, z, m0] = b.dataset.dnp.split('|'), months = []; for (let m = a; m <= z; m = addMonths(m, 1)) months.push(m);
   dnPop(t, k, m0 || 'auto', null, {months, label:a === z ? ymLabel(a) : ymLabel(a, {month:'short', year:'numeric'}) + ' – ' + ymLabel(z, {month:'short', year:'numeric'})}); }, true);
 const dnp$ = (t, k, a, z, m) => 'data-dnp="' + t + '|' + esc(k) + '|' + a + '|' + (z || a) + (m ? '|' + m : '') + '"';
-/* 'auto' = toccando una voce si apre prima il Dettaglio, cioè il colpo d'occhio, e i movimenti restano a un tocco (28/12, Lorenzo: «i movimenti non mi servono a nulla visti immediatamente»). Se la voce ha una parte sola il cerchio sarebbe tutto pieno: allora l'andamento con i movimenti.
+/* 'auto' = toccando una voce si apre prima il Dettaglio, cioè il colpo d'occhio, e i movimenti restano a un tocco (28/12, Lorenzo: «i movimenti non mi servono a nulla visti immediatamente»). Anche con una parte sola (uno stipendio): cerchio pieno con il suo nome.
    finestra sopra le statistiche: "Dettaglio" = un altro cerchio con le parti della voce, "Movimenti" = solo i movimenti di quella voce, con andamento */
 function dnPop(t, k, mode, part, per){
   /* k = una categoria, oppure "a:id1,id2,…" = la fetta "Altro" che raccoglie più categorie, oppure "tg:nome" = un'etichetta (per categoria) */
   /* "d:2026-12-22" = le spese di un giorno */
   const tg = k.startsWith('tg:') ? k.slice(3) : null, day = /^d:\d{4}-\d{2}-\d{2}$/.test(k) ? k.slice(2) : null, own = tg !== null || day !== null, grp = k.startsWith('a:') || own, ids = k.startsWith('a:') ? k.slice(2).split(',') : [k], P = per || stPeriod(), cat = tg !== null ? {id:'_', n:tg, i:'tag', col:'#3987e5'} : day ? {id:'_', n:dLabel(day).replace(/^./, c => c.toUpperCase()), i:'calendar', col:'#3987e5'} : grp ? {id:'_', n:'Altro', i:'dots', col:'#8a8a84'} : catOf(t, k), col = own ? '#3987e5' : grp ? '#8a8a84' : catColor(t, cat), all0 = [].concat(...P.months.map(ym => monthTx(ym))).filter(x => !x.plan && (tg !== null ? x.tag === tg : day ? x.d === day : ids.includes(x.c))), all = all0.filter(x => x.t === t), both = tg !== null && part == null && all0.some(x => x.t !== t);
   const subs = new Set(all.map(x => x.s || '')), bySub = !grp && (subs.size > 1 || (subs.size === 1 && !subs.has(''))), keyOf = x => grp ? catOf(t, x.c).n : bySub ? (x.s || 'Senza sottocategoria') : ((x.n || '').trim() || 'Senza nota'), tileOf = x => grp ? catTile(t, catOf(t, x.c)) : catTile(t, cat), idOf = {}; if (grp) all.forEach(x => { idOf[catOf(t, x.c).n] = x.c; });
-  const L = part != null ? all.filter(x => keyOf(x) === part) : all; if (mode === 'auto') mode = new Set(all.map(keyOf)).size > 1 ? 'see' : 'list'; const tot = L.reduce((a, x) => a + x.a, 0), close = () => { const o = document.getElementById('dnpop'); if (o) o.remove(); };
+  const L = part != null ? all.filter(x => keyOf(x) === part) : all; if (mode === 'auto') mode = all.length ? 'see' : 'list'; const tot = L.reduce((a, x) => a + x.a, 0), close = () => { const o = document.getElementById('dnpop'); if (o) o.remove(); };
   let body, leggi = () => {};
   if (mode === 'see') {
     const g = {}; all.forEach(x => { const q = keyOf(x); g[q] = (g[q] || 0) + x.a; });
-    const rows = Object.entries(g).sort((a, b) => b[1] - a[1]).map(([n, v], i) => ({n, v, c:grp ? catColor(t, catOf(t, idOf[n])) : i ? CAT_COLS[(CAT_COLS.indexOf(col) + i * 5 + CAT_COLS.length) % CAT_COLS.length] : col}));
-    body = '<span class="small muted">' + (own ? 'Per categoria' : grp ? 'Le categorie raccolte in Altro' : bySub ? 'Per sottocategoria' : 'Per nota dei movimenti') + ' · tocca una riga per ' + (grp && !own ? 'aprirla' : 'i suoi movimenti') + '</span>' + (tot > 0 ? donutHTML(rows, tot) : '') +
-      '<div class="dnrows">' + rows.map(r => '<button data-part="' + esc(r.n) + '"><i style="background:' + r.c + '"></i><span>' + esc(r.n) + '</span><small>' + Math.round(r.v / tot * 100) + '%</small><b>' + eur2(r.v) + '</b></button>').join('') + '</div>';
+    const rows = Object.entries(g).sort((a, b) => b[1] - a[1]).map(([n, v], i, A) => ({k:n, n:A.length === 1 && /^Senza (nota|sottocategoria)$/.test(n) ? cat.n : n, v, c:grp ? catColor(t, catOf(t, idOf[n])) : i ? CAT_COLS[(CAT_COLS.indexOf(col) + i * 5 + CAT_COLS.length) % CAT_COLS.length] : col}));
+    body = '<span class="small muted">' + (rows.length === 1 ? '' : own ? 'Per categoria' : grp ? 'Le categorie raccolte in Altro' : bySub ? 'Per sottocategoria' : 'Per nota dei movimenti') + (rows.length === 1 ? 'Tocca la riga per ' : ' · tocca una riga per ') + (grp && !own ? 'aprirla' : 'i suoi movimenti') + '</span>' + (tot > 0 ? donutHTML(rows, tot) : '') +
+      '<div class="dnrows">' + rows.map(r => '<button data-part="' + esc(r.k) + '"><i style="background:' + r.c + '"></i><span>' + esc(r.n) + '</span><small>' + Math.round(r.v / tot * 100) + '%</small><b>' + eur2(r.v) + '</b></button>').join('') + '</div>';
   } else {
     const sorted = L.slice().sort((a, b) => a.d.localeCompare(b.d)), last = P.months[P.months.length - 1], d0 = tg !== null && sorted.length ? sorted[0].d : P.months[0] + '-01', dEnd = tg !== null && sorted.length ? (sorted[sorted.length - 1].d > d0 ? sorted[sorted.length - 1].d : d0) : last === curYM() ? today() : last + '-' + pad(new Date(+last.slice(0, 4), +last.slice(5), 0).getDate());
     const T0 = new Date(d0 + 'T12:00'), span = Math.max(1, (new Date(dEnd + 'T12:00') - T0) / 864e5), X = d => 30 + (new Date(d + 'T12:00') - T0) / 864e5 / span * 300, Y = v => 112 - v / Math.max(1, tot) * 96;

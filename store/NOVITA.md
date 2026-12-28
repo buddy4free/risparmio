@@ -3,3 +3,4 @@
 Qui si raccolgono, una per riga con "- ", le novità che i tester noteranno (solo quelle visibili, non le correzioni interne).
 Alla pubblicazione automatica (vedi `.github/workflows/pubblica.yml`) diventano una issue su GitHub, così Lorenzo riceve la notifica con il testo pronto da inoltrare; poi le righe si svuotano.
 
+- Immobili: ora vedi quanto hai incassato di affitti anno per anno e il totale «valore più affitti». In Modifica puoi aggiungere anche notaio, agenzia, tasse, lavori e interessi del mutuo: l'app ti dice quanto ti è costata davvero la casa e la differenza con quello che vale oggi. Tutto facoltativo.

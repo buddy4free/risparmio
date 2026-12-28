@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="b4f-build" content="202612281133">
+<meta name="b4f-build" content="202612281416">
 <meta name="color-scheme" content="dark only">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iaKLmUEGqjD5iwfHWl/78JfDOgnIKEVRYJH3QAZfDyc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
@@ -700,7 +700,8 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 .esebtn.sm{width:auto;flex:1;padding:8px 12px;border-width:2px;gap:8px}
 .esebtn.sm .marker{font-size:1rem}
 .catscroll6{max-height:318px}
-.catscroll{max-height:212px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;padding-right:4px}
+/* mai overscroll-behavior:contain su un elenco dentro la pagina: Chrome recente lo applica anche se l'elenco non ha niente da scorrere, e col dito lì sopra la pagina resta ferma */
+.catscroll{max-height:212px;overflow-y:auto;overflow-x:hidden;padding-right:4px}
 .addgoal{align-items:center;justify-content:center;color:var(--muted);min-height:200px;background:none;border-style:dashed}
 .donut{display:flex;flex-direction:column;align-items:center;gap:12px}
 .donut svg{width:100%;max-width:380px;height:auto}

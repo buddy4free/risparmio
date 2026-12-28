@@ -685,7 +685,8 @@ body.locked #view, body.locked #tabs, body.locked #fab, body.locked header{visib
 .esebtn.sm{width:auto;flex:1;padding:8px 12px;border-width:2px;gap:8px}
 .esebtn.sm .marker{font-size:1rem}
 .catscroll6{max-height:318px}
-.catscroll{max-height:212px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;padding-right:4px}
+/* mai overscroll-behavior:contain su un elenco dentro la pagina: Chrome recente lo applica anche se l'elenco non ha niente da scorrere, e col dito lì sopra la pagina resta ferma */
+.catscroll{max-height:212px;overflow-y:auto;overflow-x:hidden;padding-right:4px}
 .addgoal{align-items:center;justify-content:center;color:var(--muted);min-height:200px;background:none;border-style:dashed}
 .donut{display:flex;flex-direction:column;align-items:center;gap:12px}
 .donut svg{width:100%;max-width:380px;height:auto}
